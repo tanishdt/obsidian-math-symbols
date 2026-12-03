@@ -88,3 +88,6 @@ The plugin makes no network requests. Your custom symbols are stored in the plug
 
 ## Author
 Tanish Vijayvargiya, [work.tanish.digital](https://work.tanish.digital)
+
+## License
+[MIT](LICENSE)
