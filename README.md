@@ -1,1 +1,90 @@
-# obsidian-math-symbols
+# Math Symbols for Obsidian
+
+Type `/therefore`, press Enter, get ∴. No more copying symbols from Google.
+
+## What it does
+
+| Feature | What you get |
+|---|---|
+| Slash dropdown | Type `/` and a word, pick a symbol, press Enter |
+| Popup picker | A searchable grid with category tabs and recently used symbols |
+| Your own symbols | Add, edit and delete custom entries |
+| Merged menu | Symbols appear in the same list as other `/` menus (see limits below) |
+| LaTeX aware | Inside `$...$` or `$$...$$` it inserts `\therefore` instead of ∴ |
+
+114 symbols are built in: logic, relations, operators, sets, Greek letters, arrows, geometry, fractions and powers, and currencies.
+
+## Examples
+
+| You type | You get |
+|---|---|
+| `/therefore` | ∴ |
+| `/because` | ∵ |
+| `/approx` | ≈ |
+| `/delta` | Δ |
+| `/forall` | ∀ |
+| `/sum` | ∑ |
+| `/rupee` | ₹ |
+
+The trigger works at the start of a line or after a space, so links such as `https://` are ignored.
+
+## Installation
+
+1. Download `main.js`, `manifest.json` and `styles.css`.
+2. In your vault, open the hidden folder `.obsidian/plugins/` (create `plugins` if it is missing).
+3. Create a folder named `math-symbols-slash` and put the three files in it.
+4. In Obsidian, open **Settings > Community plugins**, turn off Restricted mode if needed, reload the list and enable **Math Symbols**.
+
+## How to use
+
+### Slash dropdown
+Type `/` followed by a name or keyword. Use the arrow keys and press Enter.
+
+### Popup picker
+Click the sigma icon in the ribbon, or run **Math Symbols: Open symbol picker** from the command palette. You can assign it a hotkey in **Settings > Hotkeys**. Search, use the arrow keys and press Enter, or click a symbol. If no note is open for editing, the symbol is copied to your clipboard.
+
+### Adding your own symbols
+Click **+ Add symbol** in the popup, or use the plugin settings.
+
+| Field | Required | Purpose |
+|---|---|---|
+| Symbol | Yes | The text to insert |
+| Name | Yes | What you type to find it |
+| LaTeX | No | Inserted inside math blocks |
+| Keywords | No | Extra search words, separated by spaces |
+| Category | No | Tab in the popup (default: Custom) |
+
+## Settings
+
+| Setting | Default | Description |
+|---|---|---|
+| Slash dropdown | On | Turns the typing menu on or off |
+| Trigger | `/` | Change it, for example to `;;` |
+| Merge with other menus | On | One combined list |
+| Symbols first while searching | On | Off keeps other items on top |
+| Maximum symbols in dropdown | 8 | From 3 to 30 |
+| Use LaTeX inside math | On | LaTeX inside `$` and `$$` |
+| Add every symbol as a command | Off | Fallback for menus that cannot be merged |
+
+## Working with other slash plugins
+
+Merge mode works with menus built on Obsidian's editor suggestion system. It relies on an internal, undocumented Obsidian list, so a future Obsidian update could break it. Menus built another way will not merge. In that case:
+
+- turn on **Add every symbol as a command** for menus that list commands, or
+- change the trigger to `;;` to keep a separate menu.
+
+If several other plugins respond to `/`, only the first one found is merged with the symbols.
+
+## Troubleshooting
+
+| Problem | Fix |
+|---|---|
+| Dropdown does not appear | Check the plugin and **Slash dropdown** are on, and that there is a space before `/` |
+| Symbols show twice | Turn off **Add every symbol as a command** |
+| Other menu items are missing | Turn **Merge with other menus** off and use the `;;` trigger |
+
+## Privacy
+The plugin makes no network requests. Your custom symbols are stored in the plugin's `data.json` inside your vault.
+
+## Author
+Tanish Vijayvargiya, [work.tanish.digital](https://work.tanish.digital)

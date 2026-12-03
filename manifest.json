@@ -1,0 +1,10 @@
+{
+  "id": "math-symbols-slash",
+  "name": "Math Symbols",
+  "version": "1.0.0",
+  "minAppVersion": "1.4.0",
+  "description": "Insert math symbols from a slash dropdown or a popup picker, add your own, and merge with other slash menus.",
+  "author": "Tanish Vijayvargiya",
+  "authorUrl": "https://work.tanish.digital",
+  "isDesktopOnly": false
+}
