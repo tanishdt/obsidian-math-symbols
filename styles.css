@@ -11,3 +11,8 @@
 .msym-grid button.msym-cell.is-selected { outline: 2px solid var(--interactive-accent); background: var(--background-modifier-hover); }
 .msym-footer { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: 10px; }
 .msym-hint { color: var(--text-muted); font-size: var(--font-ui-small); }
+.msym-pop { padding: 0 8px; border-radius: 4px; cursor: pointer; color: var(--text-muted); }
+.msym-pop:hover { background: var(--background-modifier-hover); color: var(--text-accent); }
+.msym-eq-arrow { padding: 0 8px; height: 22px; cursor: pointer; }
+.msym-eq-input { width: 100%; font-family: var(--font-monospace); resize: vertical; }
+.msym-eq-preview { min-height: 60px; padding: 8px; overflow-x: auto; text-align: center; }

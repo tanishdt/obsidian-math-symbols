@@ -28,6 +28,34 @@ Type `/therefore`, press Enter, get ∴. No more copying symbols from Google.
 
 The trigger works at the start of a line or after a space, so links such as `https://` are ignored.
 
+## Equations (new in 1.1.0)
+
+Type your math, add `/equation` and press Enter. The line becomes an equation block and you keep typing on the keyboard, with no dialogue box.
+
+Before:
+
+```
+E = mc^2 /equation
+```
+
+After:
+
+```
+$$
+E = mc^2
+$$
+```
+
+| You want | Do this |
+|---|---|
+| Convert the current line | Type `/equation` on it |
+| Start an empty equation | Type `/equation` on an empty line |
+| Convert a whole paragraph | Type `/equation block`. Several lines are aligned on `=` |
+| Convert selected lines | Run **Math Symbols: Convert line or selection to equation** |
+| Open the popup editor | Click the small ↗ arrow above the equation, or the ↗ beside `/equation` in the dropdown |
+
+The popup has a live preview, quick buttons (fraction, root, sum, integral, matrix and more) and saves with Ctrl/Cmd + Enter. Symbols already in your text, such as ∴ or ≈, are converted to LaTeX. Inside a table, `/equation` inserts inline `$ $` math. For keyboard-only access to the popup, assign a hotkey to **Math Symbols: Open equation in popup editor**.
+
 ## Installation
 
 1. Download `main.js`, `manifest.json` and `styles.css`.
@@ -65,6 +93,7 @@ Click **+ Add symbol** in the popup, or use the plugin settings.
 | Maximum symbols in dropdown | 8 | From 3 to 30 |
 | Use LaTeX inside math | On | LaTeX inside `$` and `$$` |
 | Add every symbol as a command | Off | Fallback for menus that cannot be merged |
+| Popup arrow in equations | On | Shows ↗ while editing a `$$` block |
 
 ## Working with other slash plugins
 

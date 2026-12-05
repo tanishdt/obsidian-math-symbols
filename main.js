@@ -1,5 +1,7 @@
 'use strict';
-const { Plugin, EditorSuggest, Modal, PluginSettingTab, Setting, Notice, MarkdownView, prepareFuzzySearch } = require('obsidian');
+const { Plugin, EditorSuggest, Modal, PluginSettingTab, Setting, Notice, MarkdownView, prepareFuzzySearch, renderMath, finishRenderMath } = require('obsidian');
+const { StateField } = require('@codemirror/state');
+const { showTooltip } = require('@codemirror/view');
 
 // Format: symbol | name | LaTeX | search keywords
 const RAW = {
@@ -149,6 +151,7 @@ const DEFAULTS = {
   maxResults: 8,
   latexInMath: true,
   registerCommands: false,
+  popupArrow: true,
   custom: [],
   recent: []
 };
@@ -189,6 +192,228 @@ function matchTrigger(before, trigger) {
   return { query: m[1], startCh: before.length - m[1].length - trigger.length };
 }
 
+// ---------- Equation blocks ----------
+
+const QUOTE = /^\s*(?:>\s*)*/;
+const LIST = /^(?:[-*+]|\d+[.)])\s+(?:\[.\]\s+)?/;
+const HEADING = /^#{1,6}\s+/;
+
+// first: what stays before the opening $$, rest: what every following line needs
+function parsePrefix(line) {
+  const quote = line.match(QUOTE)[0];
+  let after = line.slice(quote.length);
+  const list = after.match(LIST);
+  if (list) return { first: quote + list[0], rest: quote + ' '.repeat(list[0].length), body: after.slice(list[0].length) };
+  after = after.replace(HEADING, '');
+  return { first: quote, rest: quote, body: after };
+}
+
+function toLatex(text, symbols) {
+  let t = text.trim();
+  const wrapped = t.match(/^\$([^$]+)\$$/);
+  if (wrapped) t = wrapped[1].trim();
+  const map = new Map();
+  for (const i of symbols) {
+    if (i.latex && !i.latex.includes('{}') && Array.from(i.symbol).length === 1 && i.symbol.charCodeAt(0) > 127 && !map.has(i.symbol)) map.set(i.symbol, i.latex);
+  }
+  // % starts a comment in LaTeX and a lone $ would break the block
+  t = t.replace(/(?<!\\)([%$])/g, '\\$1');
+  const chars = Array.from(t);
+  return chars.map((c, n) => {
+    const latex = map.get(c);
+    if (!latex) return c;
+    return latex + (/[A-Za-z]$/.test(latex) && /[A-Za-z0-9]/.test(chars[n + 1] || '') ? ' ' : '');
+  }).join('');
+}
+
+function buildBlock(sources, prefix, symbols) {
+  let body = sources.map(l => toLatex(l, symbols)).filter(Boolean);
+  let cursorLine = 0;
+  if (body.length > 1) {
+    body = body.map((l, n) => l.replace('=', '&=') + (n < body.length - 1 ? ' \\\\' : ''));
+    cursorLine = body.length;
+    body = ['\\begin{aligned}', ...body, '\\end{aligned}'];
+  }
+  if (!body.length) body = [''];
+  const lines = [prefix.first + '$$', ...body.map(l => prefix.rest + l), prefix.rest + '$$'];
+  return { lines, cursor: { line: cursorLine + 1, ch: prefix.rest.length + body[cursorLine].length } };
+}
+
+function inCode(textBefore) {
+  const fences = textBefore.match(/^\s*(?:>\s*)*(```|~~~)/gm);
+  return !!fences && fences.length % 2 === 1;
+}
+
+function paragraphRange(editor, line) {
+  const plain = n => {
+    const l = editor.getLine(n);
+    const after = l.slice(l.match(QUOTE)[0].length);
+    return after.trim() !== '' && !LIST.test(after) && !HEADING.test(after) && !/^(\||```|~~~|\$\$|---)/.test(after);
+  };
+  const depth = n => editor.getLine(n).match(QUOTE)[0].replace(/\s/g, '').length;
+  let a = line, b = line;
+  if (plain(line)) {
+    while (a > 0 && plain(a - 1) && depth(a - 1) === depth(line) && !inMath(editor.getRange({ line: 0, ch: 0 }, { line: a, ch: 0 }))) a--;
+    while (b < editor.lineCount() - 1 && plain(b + 1) && depth(b + 1) === depth(line)) b++;
+  }
+  return [a, b];
+}
+
+// Returns the $$ block surrounding the offset, or null
+function findEquation(text, pos) {
+  const lines = text.split('\n');
+  let offset = 0, fence = false, open = null;
+  for (const line of lines) {
+    const quote = line.match(QUOTE)[0];
+    const list = line.slice(quote.length).match(LIST);
+    const start = quote.length + (list ? list[0].length : 0);
+    const after = line.slice(start);
+    const trimmed = after.trimEnd();
+    if (!open) {
+      if (/^(```|~~~)/.test(after)) fence = !fence;
+      else if (!fence && after.startsWith('$$')) {
+        const from = offset + start;
+        const rest = quote + ' '.repeat(start - quote.length);
+        if (trimmed.length >= 4 && trimmed.endsWith('$$')) {
+          const to = from + trimmed.length;
+          if (pos >= from && pos <= to) return { from, to, rest, body: trimmed.slice(2, -2).trim() };
+        } else open = { from, rest, parts: [after.slice(2)] };
+      }
+    } else {
+      const inner = line.startsWith(open.rest) ? line.slice(open.rest.length) : line.slice(quote.length);
+      const end = inner.trimEnd();
+      if (end.endsWith('$$')) {
+        const to = offset + line.trimEnd().length;
+        open.parts.push(end.slice(0, -2));
+        if (pos >= open.from && pos <= to) {
+          return { from: open.from, to, rest: open.rest, body: open.parts.join('\n').replace(/^\s*\n|\n\s*$/g, '').trim() };
+        }
+        open = null;
+      } else open.parts.push(inner);
+    }
+    offset += line.length + 1;
+  }
+  return null;
+}
+
+function formatEquation(body, rest) {
+  // Blank lines would split the block
+  const lines = body.split('\n').filter(l => l.trim() !== '');
+  return ['$$', ...(lines.length ? lines : ['']).map(l => rest + l), rest + '$$'].join('\n');
+}
+
+const SNIPPETS = [
+  ['a/b', '\\frac{¦}{}'], ['√', '\\sqrt{¦}'], ['xⁿ', '^{¦}'], ['xₙ', '_{¦}'],
+  ['∑', '\\sum_{¦}^{}'], ['∫', '\\int_{¦}^{}'], ['lim', '\\lim_{¦ \\to }'], ['( )', '\\left( ¦ \\right)'],
+  ['matrix', '\\begin{bmatrix} ¦ &  \\\\  &  \\end{bmatrix}'], ['aligned', '\\begin{aligned}\n¦ &= \n\\end{aligned}'],
+  ['≈', '\\approx '], ['∴', '\\therefore '], ['Δ', '\\Delta ']
+];
+
+class EquationModal extends Modal {
+  // target: { text(), replace(from, to, insert) }
+  constructor(plugin, target, block) {
+    super(plugin.app);
+    this.target = target;
+    this.block = block;
+    this.original = target.text().slice(block.from, block.to);
+  }
+
+  onOpen() {
+    this.modalEl.addClass('msym-modal');
+    this.titleEl.setText('Equation editor');
+    const el = this.contentEl;
+    const bar = el.createDiv({ cls: 'msym-tabs' });
+    this.input = el.createEl('textarea', { cls: 'msym-eq-input', attr: { rows: '6', placeholder: 'Type LaTeX, for example E = mc^2' } });
+    this.input.value = this.block.body;
+    this.preview = el.createDiv({ cls: 'msym-eq-preview' });
+    for (const [label, snippet] of SNIPPETS) {
+      const b = bar.createEl('button', { text: label });
+      b.onclick = () => this.addSnippet(snippet);
+    }
+    const footer = el.createDiv({ cls: 'msym-footer' });
+    footer.createSpan({ cls: 'msym-hint', text: 'Ctrl/Cmd + Enter to save, Esc to cancel' });
+    footer.createEl('button', { text: 'Save', cls: 'mod-cta' }).onclick = () => this.save();
+    this.input.oninput = () => this.render();
+    this.input.onkeydown = e => {
+      if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); this.save(); }
+    };
+    this.render();
+    this.input.focus();
+  }
+
+  addSnippet(snippet) {
+    const i = this.input;
+    const selected = i.value.slice(i.selectionStart, i.selectionEnd);
+    const mark = snippet.indexOf('¦');
+    const text = snippet.replace('¦', selected);
+    const caret = i.selectionStart + (mark < 0 ? text.length : mark + selected.length);
+    i.setRangeText(text, i.selectionStart, i.selectionEnd, 'end');
+    i.setSelectionRange(caret, caret);
+    i.focus();
+    this.render();
+  }
+
+  async render() {
+    this.preview.empty();
+    if (!this.input.value.trim()) return;
+    try {
+      this.preview.appendChild(renderMath(this.input.value, true));
+      await finishRenderMath();
+    } catch (e) { this.preview.setText('Preview not available yet'); }
+  }
+
+  save() {
+    if (this.target.text().slice(this.block.from, this.block.to) !== this.original) {
+      new Notice('The note changed while the popup was open. Your LaTeX has been copied.');
+      navigator.clipboard.writeText(this.input.value);
+    } else {
+      this.target.replace(this.block.from, this.block.to, formatEquation(this.input.value, this.block.rest));
+    }
+    this.close();
+  }
+
+  onClose() { this.contentEl.empty(); }
+}
+
+function equationArrow(plugin) {
+  const create = view => {
+    const dom = document.createElement('button');
+    dom.className = 'msym-eq-arrow';
+    dom.textContent = '↗';
+    dom.setAttribute('aria-label', 'Open equation in popup');
+    dom.onmousedown = e => e.preventDefault();
+    dom.onclick = () => {
+      const block = findEquation(view.state.doc.toString(), view.state.selection.main.head);
+      if (!block) return;
+      new EquationModal(plugin, {
+        text: () => view.state.doc.toString(),
+        replace: (from, to, insert) => { view.dispatch({ changes: { from, to, insert } }); view.focus(); }
+      }, block).open();
+    };
+    return { dom };
+  };
+  const compute = state => {
+    if (!plugin.settings.popupArrow) return null;
+    const block = findEquation(state.doc.toString(), state.selection.main.head);
+    return block ? { pos: block.from, above: true, create } : null;
+  };
+  return StateField.define({
+    create: compute,
+    update: (value, tr) => (tr.docChanged || tr.selection ? compute(tr.state) : value),
+    provide: field => showTooltip.from(field)
+  });
+}
+
+const EQUATIONS = [
+  { equation: 'line', symbol: '∑=', name: 'equation', hint: 'turn this line into an equation' },
+  { equation: 'block', symbol: '∑≡', name: 'equation block', hint: 'turn this paragraph into an equation' }
+];
+
+function matchEquations(query) {
+  const q = query.toLowerCase().replace(/\s+/g, ' ').trim();
+  return EQUATIONS.filter(e => e.name.startsWith(q));
+}
+
 class SymbolSuggest extends EditorSuggest {
   constructor(plugin) {
     super(plugin.app);
@@ -203,9 +428,12 @@ class SymbolSuggest extends EditorSuggest {
     const m = matchTrigger(editor.getLine(cursor.line).slice(0, cursor.ch), s.trigger);
     if (!m) return null;
 
+    const above = editor.getRange({ line: 0, ch: 0 }, { line: cursor.line, ch: m.startCh });
+    this.canEquation = !inMath(above) && !inCode(above);
+
     if (s.mergeEnabled) this.host = this.findHost(cursor, editor, file);
     // With no host menu and nothing to show, stay out of the way
-    if (!this.host && this.plugin.search(m.query).length === 0) return null;
+    if (!this.host && this.plugin.search(m.query).length === 0 && !(this.canEquation && matchEquations(m.query).length)) return null;
 
     return { start: { line: cursor.line, ch: m.startCh }, end: cursor, query: m.query };
   }
@@ -223,7 +451,8 @@ class SymbolSuggest extends EditorSuggest {
 
   async getSuggestions(context) {
     const s = this.plugin.settings;
-    const mine = this.plugin.search(context.query).slice(0, s.maxResults).map(item => ({ mine: true, item }));
+    const equations = this.canEquation ? matchEquations(context.query) : [];
+    const mine = equations.concat(this.plugin.search(context.query).slice(0, s.maxResults)).map(item => ({ mine: true, item }));
     const host = this.host;
     if (!host) return mine;
     let theirs = [];
@@ -244,6 +473,13 @@ class SymbolSuggest extends EditorSuggest {
       return;
     }
     el.addClass('msym-suggestion');
+    if (entry.item.equation) {
+      el.createSpan({ cls: 'msym-glyph', text: entry.item.symbol });
+      el.createSpan({ cls: 'msym-name', text: entry.item.name });
+      el.createSpan({ cls: 'msym-latex', text: entry.item.hint });
+      el.createSpan({ cls: 'msym-pop', text: '↗', attr: { 'aria-label': 'Open in popup' } });
+      return;
+    }
     el.createSpan({ cls: 'msym-glyph', text: entry.item.symbol });
     el.createSpan({ cls: 'msym-name', text: entry.item.name });
     el.createSpan({ cls: 'msym-latex', text: entry.item.latex || '' });
@@ -255,6 +491,10 @@ class SymbolSuggest extends EditorSuggest {
     if (!entry.mine) {
       entry.host.suggest.context = entry.host.context;
       entry.host.suggest.selectSuggestion(entry.item, evt);
+    } else if (entry.item.equation) {
+      const target = evt && evt.target;
+      const popup = !!(target && target.closest && target.closest('.msym-pop'));
+      this.plugin.makeEquation(ctx.editor, { mode: entry.item.equation, from: ctx.start, to: ctx.end, popup });
     } else {
       this.plugin.insert(ctx.editor, entry.item, ctx.start, ctx.end);
     }
@@ -405,6 +645,8 @@ class MathSettings extends PluginSettingTab {
     toggle('Use LaTeX inside math', 'Inside $ or $$, insert \\therefore instead of ∴', 'latexInMath');
     toggle('Add every symbol as a command', 'Fallback for slash menus that cannot be merged. Leave off if merging works, or you may see duplicates.', 'registerCommands', () => this.plugin.syncCommands());
 
+    toggle('Popup arrow in equations', 'Show a small arrow while the cursor is inside a $$ block. Reopen the note after changing this, or move the cursor.', 'popupArrow');
+
     new Setting(el).setName('Your symbols').setHeading();
     new Setting(el).addButton(b => b.setButtonText('Add symbol').setCta().onClick(() => new EditModal(this.plugin, null, () => this.display()).open()));
     for (const item of s.custom) {
@@ -436,6 +678,11 @@ class MathSymbolsPlugin extends Plugin {
     this.addCommand({ id: 'add-symbol', name: 'Add a new symbol', callback: () => new EditModal(this, null).open() });
     this.addRibbonIcon('sigma', 'Math symbols', () => this.openPicker());
     this.syncCommands();
+
+    this.registerEditorExtension(equationArrow(this));
+    this.addCommand({ id: 'make-equation', name: 'Convert line or selection to equation', editorCallback: editor => this.makeEquation(editor, { mode: 'line' }) });
+    this.addCommand({ id: 'make-equation-block', name: 'Convert paragraph to equation', editorCallback: editor => this.makeEquation(editor, { mode: 'block' }) });
+    this.addCommand({ id: 'edit-equation', name: 'Open equation in popup editor', editorCallback: editor => this.editEquation(editor) });
 
     // Other plugins may load after this one, so keep our suggester in front
     this.app.workspace.onLayoutReady(() => this.prioritise());
@@ -492,6 +739,52 @@ class MathSymbolsPlugin extends Plugin {
     this.saveSettings();
   }
 
+  // from and to mark the typed "/equation", which is removed
+  makeEquation(editor, { mode, from, to, popup }) {
+    const selected = !from && editor.somethingSelected();
+    const cursor = from || editor.getCursor(selected ? 'from' : 'head');
+    const above = editor.getRange({ line: 0, ch: 0 }, cursor);
+    if (inMath(above) || inCode(above)) { new Notice('Already inside math or code'); return; }
+
+    let first = cursor.line, last = cursor.line;
+    if (selected) {
+      const end = editor.getCursor('to');
+      last = end.ch === 0 && end.line > first ? end.line - 1 : end.line;
+    } else if (mode === 'block') [first, last] = paragraphRange(editor, cursor.line);
+
+    const lines = [];
+    for (let n = first; n <= last; n++) {
+      let l = editor.getLine(n);
+      if (from && n === from.line) l = (l.slice(0, from.ch).trimEnd() + ' ' + l.slice(to.ch).trimStart()).trimEnd();
+      lines.push(l);
+    }
+    const prefix = parsePrefix(lines[0]);
+    if (lines.some(l => l.includes('$$') || /^\s*(?:>\s*)*(```|~~~)/.test(l))) { new Notice('This text already has a math or code block'); return; }
+    if (prefix.body.startsWith('|')) {
+      // A block cannot live inside a table, so use inline math there
+      const a = from || editor.getCursor('from'), b = to || editor.getCursor('to');
+      editor.replaceRange('$$', a, b);
+      editor.setCursor({ line: a.line, ch: a.ch + 1 });
+      return;
+    }
+    const sources = [prefix.body, ...lines.slice(1).map(l => parsePrefix(l).body)];
+    const block = buildBlock(sources, prefix, this.allSymbols());
+    // Leave a line below so the cursor can get out of the block
+    const tail = last === editor.lineCount() - 1 ? '\n' + prefix.rest : '';
+    editor.replaceRange(block.lines.join('\n') + tail, { line: first, ch: 0 }, { line: last, ch: editor.getLine(last).length });
+    editor.setCursor({ line: first + block.cursor.line, ch: block.cursor.ch });
+    if (popup) this.editEquation(editor);
+  }
+
+  editEquation(editor) {
+    const block = findEquation(editor.getValue(), editor.posToOffset(editor.getCursor()));
+    if (!block) { new Notice('Put the cursor inside a $$ equation first'); return; }
+    new EquationModal(this, {
+      text: () => editor.getValue(),
+      replace: (from, to, insert) => { editor.replaceRange(insert, editor.offsetToPos(from), editor.offsetToPos(to)); editor.focus(); }
+    }, block).open();
+  }
+
   openPicker() {
     const view = this.app.workspace.getActiveViewOfType(MarkdownView);
     const editor = view && view.getMode() === 'source' ? view.editor : null;
@@ -514,4 +807,4 @@ class MathSymbolsPlugin extends Plugin {
 }
 
 module.exports = MathSymbolsPlugin;
-module.exports._test = { BUILTINS, score, inMath, matchTrigger, SymbolSuggest };
+module.exports._test = { BUILTINS, score, inMath, matchTrigger, SymbolSuggest, toLatex, findEquation, formatEquation, equationArrow };
