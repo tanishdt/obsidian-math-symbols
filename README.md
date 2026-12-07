@@ -116,7 +116,7 @@ If several other plugins respond to `/`, only the first one found is merged with
 The plugin makes no network requests. Your custom symbols are stored in the plugin's `data.json` inside your vault.
 
 ## Author
-Tanish Vijayvargiya, [work.tanish.digital](https://work.tanish.digital)
+Tanish Vijayvargiya, [tanish.digital](https://tanish.digital)
 
 ## License
 [MIT](LICENSE)
