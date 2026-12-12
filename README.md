@@ -120,3 +120,7 @@ Tanish Vijayvargiya, [tanish.digital](https://tanish.digital)
 
 ## License
 [MIT](LICENSE)
+
+## Usage guide
+
+[Type math symbols and Greek letters](https://tools.tanish.digital/blog/obsidian/obsidian-math-symbols/type-math-symbols-and-greek-letters/). Shows how to enter symbols with slash shortcuts.
