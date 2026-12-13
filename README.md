@@ -1,153 +1,386 @@
 # Math Symbols for Obsidian
 
-Type `/therefore`, press Enter, get ∴. No more copying symbols from Google.
+**Type the name, pick the symbol, keep writing.** Start a line with `/therefore` and press Enter for **∴**. Use it inside a math block and the same shortcut inserts `\therefore` instead. Or add your own notation once and give it a shortcut you’ll remember.
 
-## What it does
+Math Symbols gives you **134 built-in entries**, a **searchable symbol picker**, **custom symbols and snippets**, and tools to **turn a line or paragraph into a LaTeX equation**. It inserts notation and templates; it doesn’t calculate the answer.
 
-| Feature | What you get |
-|---|---|
-| Slash dropdown | Type `/` and a word, pick a symbol, press Enter |
-| Popup picker | A searchable grid with category tabs and recently used symbols |
-| Your own symbols | Add, edit and delete custom entries |
-| Merged menu | Symbols appear in the same list as other `/` menus (see limits below) |
-| LaTeX aware | Inside `$...$` or `$$...$$` it inserts `\therefore` instead of ∴ |
+- [Start here](#start-here)
+- [Add your own symbols](#add-your-own-symbols)
+- [Write and edit equations](#write-and-edit-equations)
+- [Every built-in symbol](#every-built-in-symbol)
+- [Commands and hotkeys](#commands-and-hotkeys)
+- [Every setting](#every-setting)
+- [Installation](#installation)
+- [Troubleshooting and compatibility](#troubleshooting-and-compatibility)
 
-Built-in symbols cover logic, relations, operators, sets, Greek letters, arrows, geometry, fractions and powers, statistics, probability, and currencies.
+## Start here
 
-## Examples
+1. **Type a shortcut in an editable note.** At the start of a line or after whitespace, type `/` and a name, keyword or LaTeX command name (without the backslash). Use ↑/↓ and Enter to choose, or click a result. The menu shows the glyph, its name and its LaTeX form. For example:
 
-| You type | You get |
-|---|---|
-| `/therefore` | ∴ |
-| `/because` | ∵ |
-| `/approx` | ≈ |
-| `/delta` | Δ |
-| `/forall` | ∀ |
-| `/sum` | ∑ |
-| `/rupee` | ₹ |
-| `/xbar` or `/x bar` | x̄ |
-| `/ybar` or `/y bar` | ȳ |
+   | You type | In ordinary text | In math |
+   |---|---|---|
+   | `/therefore` | ∴ | `\therefore` |
+   | `/xbar` | x̄ | `\bar{x}` |
+   | `/ybar` | ȳ | `\bar{y}` |
+   | `/conditional probability` | P(A∣B) | `\Pr(A\mid B)` |
+   | `/ncr` | nCr | `\binom{n}{r}` |
 
-In regular text these shortcuts insert Unicode. Inside math, they insert `\bar{x}` and `\bar{y}` if **Use LaTeX inside math** is on.
+   **Use LaTeX inside math** is on by default and applies inside inline `$...$` and display `$$...$$` math. Leave a space before the shortcut, including just after an opening math delimiter. If an entry has no LaTeX value, the plugin inserts its plain-text value. A slash in the middle of a word or URL won’t trigger the menu.
 
-The trigger works at the start of a line or after a space, so links such as `https://` are ignored.
+2. **Browse if you don’t know the name.** Click the sigma ribbon icon (**Math symbols**) or run **Math Symbols: Open symbol picker**. Use **All**, any category tab, or **Recent** to revisit up to 16 entries. Search spans all categories while the search box contains text. Hover to see the symbol’s name and LaTeX; use all four arrow keys to move through the grid, then Enter or click to choose. The picker inserts at the cursor (or replaces the selection) in an editable note. If it was opened without an editable note, it copies the plain-text symbol to the clipboard.
 
-## Probability notation
+3. **Keep your own notation.** Add a custom entry for a symbol, a recurring expression, or a whole short text snippet. It becomes searchable in the same dropdown and picker as the built-ins. [See the example below](#add-your-own-symbols).
 
-Find these in the **Probability** tab of the symbol picker or use the slash menu:
+## Add your own symbols
 
-| Type this | Plain-text result |
-|---|---|
-| `/probability` | P(A) |
-| `/conditional probability` | P(A∣B) |
-| `/given` | ∣ |
-| `/event complement` | Aᶜ |
-| `/independent events` | A ⫫ B |
-| `/indicator` | 𝟙(A) |
-| `/expectation` | 𝔼[X] |
-| `/conditional expectation` | 𝔼[X∣Y] |
-| `/variance` or `/covariance` | Var(X) or Cov(X,Y) |
-| `/pmf`, `/pdf`, `/cdf` | p(x), f(x), F(x) |
-| `/ncr`, `/npr`, `/factorial` | nCr, nPr, n! |
-| `/normal distribution` or `/binomial distribution` | X ∼ 𝒩(μ,σ²) or X ∼ Bin(n,p) |
+**Math Symbols is the plugin that lets you add, edit and delete your own entries.** For example, create a shortcut for a stylized portfolio return:
 
-The same shortcuts insert LaTeX when used inside math with **Use LaTeX inside math** enabled. The existing `/sample space` (Ω), `/union` (∪), `/intersection` (∩), and `/empty set` (∅) symbols are searchable too.
+1. Open the picker and choose **+ Add symbol**, go to **Settings → Math Symbols → Your symbols → Add symbol**, or run **Math Symbols: Add a new symbol** from the command palette.
+2. Fill in the fields below and click **Save**.
 
-## Equations (new in 1.1.0)
+   | Field | Required? | Example | What it does |
+   |---|---|---|---|
+   | **Symbol** | Yes | ℛ | Text to insert in a regular note. This can be one glyph or several characters. |
+   | **Name** | Yes | Portfolio return | The name you search for. It must be unique, ignoring capitalization. |
+   | **LaTeX** | No | `\mathcal{R}` | What to insert inside math when LaTeX insertion is enabled. |
+   | **Keywords** | No | `portfolio return script-r` | Space-separated search words. |
+   | **Category** | No | My Finance | The picker tab. Leave it blank for **Custom**, or reuse a built-in category. |
 
-Type your math, add `/equation` and press Enter. The line becomes an equation block and you keep typing on the keyboard, with no dialogue box.
+3. Type `/portfolio return` and choose **Portfolio return**. You get **ℛ** in text, or `\mathcal{R}` inside math. Use letters, numbers, spaces or hyphens in the shortcut name if you want to type it after the slash.
+4. Return to **Your symbols** to **Edit** or **Delete** an entry. That changes the shortcut, not the text you’ve already inserted in existing notes. The built-in entries stay unchanged.
 
-Before:
+> For frequently typed notation, use a memorable name and short keywords. For example, `wavg` can be a keyword for a custom **Weighted average** entry.
 
-```
-E = mc^2 /equation
-```
+## Write and edit equations
 
-After:
+**Type `E = mc^2 /equation` and press Enter.** The current line becomes:
 
-```
+```latex
 $$
 E = mc^2
 $$
 ```
 
-| You want | Do this |
+| To do this | Use this |
 |---|---|
-| Convert the current line | Type `/equation` on it |
-| Start an empty equation | Type `/equation` on an empty line |
-| Convert a whole paragraph | Type `/equation block`. Several lines are aligned on `=` |
-| Convert selected lines | Run **Math Symbols: Convert line or selection to equation** |
-| Open the popup editor | Click the small ↗ arrow above the equation, or the ↗ beside `/equation` in the dropdown |
+| Start a blank display equation | Type `/equation` on an empty line. The caret lands inside the new block. |
+| Convert the current line | Type `/equation` after your expression, or run **Math Symbols: Convert line or selection to equation**. |
+| Convert selected lines | Highlight the lines and run **Math Symbols: Convert line or selection to equation**. |
+| Convert a paragraph | Type `/equation block` or run **Math Symbols: Convert paragraph to equation**. A multiline result uses an `aligned` block, aligning on the first `=` per line. |
+| Start inline math in a Markdown table | Use `/equation` in the row. It inserts two dollar signs with the caret between them instead of creating a display block. |
+| Create and open in one step | Click the **↗** beside the equation item in the slash dropdown. |
+| Edit an existing display equation | Put the caret inside its `$$...$$` block and click **↗** above it, or run **Math Symbols: Open equation in popup editor**. |
 
-The popup has a live preview, quick buttons (fraction, root, sum, integral, matrix and more) and saves with Ctrl/Cmd + Enter. Symbols already in your text, such as ∴ or ≈, are converted to LaTeX. Inside a table, `/equation` inserts inline `$ $` math. For keyboard-only access to the popup, assign a hotkey to **Math Symbols: Open equation in popup editor**.
+When converting a line or selection, recognized glyphs such as **∴**, **≈**, **α**, **x̄** and **ȳ** are converted to LaTeX. The converter recognizes single Unicode symbols and the marked x/y forms; it isn’t a general converter for pasted, multi-character expressions. For those, use the shortcut directly inside math.
+
+### Equation editor popup
+
+Type LaTeX with a **live rendered preview**. The buttons below insert templates at the selection; the `▯` marks where the caret lands, or where your selected text goes. It isn’t inserted as a literal character. **Save** or **Ctrl/⌘ + Enter** applies the edit; **Esc** closes without saving. If the note has changed at the equation’s original location while you were editing, the popup copies your LaTeX to the clipboard rather than overwriting the changed text.
+
+| Button | Inserts | Use |
+|---|---|---|
+| `a/b` | `\frac{▯}{}` | Fraction |
+| √ | `\sqrt{▯}` | Square root |
+| xⁿ | `^{▯}` | Superscript |
+| xₙ | `_{▯}` | Subscript |
+| ∑ | `\sum_{▯}^{}` | Sum with bounds |
+| ∫ | `\int_{▯}^{}` | Integral with bounds |
+| lim | `\lim_{▯ \to }` | Limit |
+| ( ) | `\left( ▯ \right)` | Scalable parentheses |
+| matrix | `\begin{bmatrix} ▯ &  \\  &  \end{bmatrix}` | Bracketed matrix |
+| aligned | `\begin{aligned}`, new line `▯ &=`, new line `\end{aligned}` | Aligned equations |
+| ≈ | `\approx` | Approximately equal |
+| ∴ | `\therefore` | Therefore |
+| Δ | `\Delta` | Uppercase delta |
+
+## Every built-in symbol
+
+Open a category for **every shipped entry**. Type the exact name in the first column to find that entry in the slash dropdown. The last column shows additional indexed search words; broad searches can match more than one entry. The LaTeX column shows the literal notation inserted inside math when enabled (the editor may add a separating space).
+
+**Topics:** Logic · Relations · Operators · Sets · Greek · Arrows · Geometry · Fractions and powers · Statistics · Probability · Finance
+
+<details>
+<summary><strong>Logic</strong> (12)</summary>
+
+| Slash shortcut | Plain text | LaTeX inside math | Other search terms |
+|---|---|---|---|
+| `/therefore` | `∴` | `\therefore` | `hence`, `so` |
+| `/because` | `∵` | `\because` | `since` |
+| `/implies` | `⇒` | `\Rightarrow` | `then` |
+| `/if and only if` | `⇔` | `\Leftrightarrow` | `iff`, `equivalent` |
+| `/not` | `¬` | `\neg` | `negation` |
+| `/and` | `∧` | `\land` | `conjunction` |
+| `/or` | `∨` | `\lor` | `disjunction` |
+| `/xor` | `⊕` | `\oplus` | `exclusive` |
+| `/for all` | `∀` | `\forall` | `forall`, `every` |
+| `/there exists` | `∃` | `\exists` | `exist` |
+| `/does not exist` | `∄` | `\nexists` | — |
+| `/end of proof` | `∎` | `\blacksquare` | `qed` |
+
+</details>
+
+<details>
+<summary><strong>Relations</strong> (11)</summary>
+
+| Slash shortcut | Plain text | LaTeX inside math | Other search terms |
+|---|---|---|---|
+| `/approximately` | `≈` | `\approx` | `approx`, `almost`, `equal` |
+| `/not equal` | `≠` | `\neq` | `unequal` |
+| `/identical` | `≡` | `\equiv` | `congruent`, `equivalent` |
+| `/congruent` | `≅` | `\cong` | `isomorphic` |
+| `/similar` | `∼` | `\sim` | `tilde` |
+| `/proportional` | `∝` | `\propto` | `varies` |
+| `/less than or equal` | `≤` | `\leq` | `lte` |
+| `/greater than or equal` | `≥` | `\geq` | `gte` |
+| `/much less than` | `≪` | `\ll` | — |
+| `/much greater than` | `≫` | `\gg` | — |
+| `/defined as` | `≜` | `\triangleq` | `definition` |
+
+</details>
+
+<details>
+<summary><strong>Operators</strong> (21)</summary>
+
+| Slash shortcut | Plain text | LaTeX inside math | Other search terms |
+|---|---|---|---|
+| `/plus minus` | `±` | `\pm` | — |
+| `/minus plus` | `∓` | `\mp` | — |
+| `/times` | `×` | `\times` | `multiply`, `cross` |
+| `/divide` | `÷` | `\div` | `division` |
+| `/dot` | `·` | `\cdot` | `multiply` |
+| `/square root` | `√` | `\sqrt{}` | `sqrt` |
+| `/cube root` | `∛` | `\sqrt[3]{}` | — |
+| `/summation` | `∑` | `\sum` | `sum`, `sigma` |
+| `/product` | `∏` | `\prod` | — |
+| `/integral` | `∫` | `\int` | `integration` |
+| `/double integral` | `∬` | `\iint` | — |
+| `/contour integral` | `∮` | `\oint` | — |
+| `/partial derivative` | `∂` | `\partial` | — |
+| `/nabla` | `∇` | `\nabla` | `del`, `gradient` |
+| `/infinity` | `∞` | `\infty` | `infinite` |
+| `/degree` | `°` | `^\circ` | — |
+| `/prime` | `′` | `'` | `derivative` |
+| `/per mille` | `‰` | `\permil` | `thousand` |
+| `/percent` | `%` | `\%` | — |
+| `/absolute value` | <code>&#124;x&#124;</code> | `\lvert x \rvert` | `modulus` |
+| `/compose` | `∘` | `\circ` | `composition` |
+
+</details>
+
+<details>
+<summary><strong>Sets</strong> (15)</summary>
+
+| Slash shortcut | Plain text | LaTeX inside math | Other search terms |
+|---|---|---|---|
+| `/element of` | `∈` | `\in` | `belongs` |
+| `/not element of` | `∉` | `\notin` | — |
+| `/proper subset` | `⊂` | `\subset` | — |
+| `/subset or equal` | `⊆` | `\subseteq` | — |
+| `/superset` | `⊃` | `\supset` | — |
+| `/superset or equal` | `⊇` | `\supseteq` | — |
+| `/union` | `∪` | `\cup` | `eventunion` |
+| `/intersection` | `∩` | `\cap` | `eventintersection` |
+| `/empty set` | `∅` | `\emptyset` | `null`, `impossibleevent` |
+| `/set difference` | `∖` | `\setminus` | — |
+| `/natural numbers` | `ℕ` | `\mathbb{N}` | — |
+| `/integers` | `ℤ` | `\mathbb{Z}` | — |
+| `/rationals` | `ℚ` | `\mathbb{Q}` | — |
+| `/real numbers` | `ℝ` | `\mathbb{R}` | — |
+| `/complex numbers` | `ℂ` | `\mathbb{C}` | — |
+
+</details>
+
+<details>
+<summary><strong>Greek</strong> (28)</summary>
+
+| Slash shortcut | Plain text | LaTeX inside math | Other search terms |
+|---|---|---|---|
+| `/alpha` | `α` | `\alpha` | — |
+| `/beta` | `β` | `\beta` | — |
+| `/gamma` | `γ` | `\gamma` | — |
+| `/delta small` | `δ` | `\delta` | — |
+| `/delta` | `Δ` | `\Delta` | `change`, `capital` |
+| `/epsilon` | `ε` | `\epsilon` | — |
+| `/zeta` | `ζ` | `\zeta` | — |
+| `/eta` | `η` | `\eta` | — |
+| `/theta` | `θ` | `\theta` | — |
+| `/theta capital` | `Θ` | `\Theta` | — |
+| `/kappa` | `κ` | `\kappa` | — |
+| `/lambda` | `λ` | `\lambda` | — |
+| `/lambda capital` | `Λ` | `\Lambda` | — |
+| `/mu` | `μ` | `\mu` | `mean`, `micro` |
+| `/nu` | `ν` | `\nu` | — |
+| `/xi` | `ξ` | `\xi` | — |
+| `/pi` | `π` | `\pi` | — |
+| `/pi capital` | `Π` | `\Pi` | — |
+| `/rho` | `ρ` | `\rho` | `correlation` |
+| `/sigma small` | `σ` | `\sigma` | `standard`, `deviation` |
+| `/sigma capital` | `Σ` | `\Sigma` | — |
+| `/tau` | `τ` | `\tau` | — |
+| `/phi` | `φ` | `\phi` | — |
+| `/phi capital` | `Φ` | `\Phi` | — |
+| `/chi` | `χ` | `\chi` | — |
+| `/psi` | `ψ` | `\psi` | — |
+| `/omega small` | `ω` | `\omega` | `outcome` |
+| `/omega` | `Ω` | `\Omega` | `ohm`, `capital`, `sample`, `samplespace` |
+
+</details>
+
+<details>
+<summary><strong>Arrows</strong> (8)</summary>
+
+| Slash shortcut | Plain text | LaTeX inside math | Other search terms |
+|---|---|---|---|
+| `/right arrow` | `→` | `\rightarrow` | `to` |
+| `/left arrow` | `←` | `\leftarrow` | — |
+| `/left right arrow` | `↔` | `\leftrightarrow` | — |
+| `/up arrow` | `↑` | `\uparrow` | `increase` |
+| `/down arrow` | `↓` | `\downarrow` | `decrease` |
+| `/maps to` | `↦` | `\mapsto` | — |
+| `/long right arrow` | `⟶` | `\longrightarrow` | — |
+| `/implied by` | `⇐` | `\Leftarrow` | — |
+
+</details>
+
+<details>
+<summary><strong>Geometry</strong> (5)</summary>
+
+| Slash shortcut | Plain text | LaTeX inside math | Other search terms |
+|---|---|---|---|
+| `/angle` | `∠` | `\angle` | — |
+| `/perpendicular` | `⊥` | `\perp` | `orthogonal` |
+| `/parallel` | `∥` | `\parallel` | — |
+| `/triangle` | `△` | `\triangle` | — |
+| `/square` | `□` | `\square` | — |
+
+</details>
+
+<details>
+<summary><strong>Fractions and powers</strong> (9)</summary>
+
+| Slash shortcut | Plain text | LaTeX inside math | Other search terms |
+|---|---|---|---|
+| `/one half` | `½` | `\frac{1}{2}` | — |
+| `/one third` | `⅓` | `\frac{1}{3}` | — |
+| `/one quarter` | `¼` | `\frac{1}{4}` | — |
+| `/three quarters` | `¾` | `\frac{3}{4}` | — |
+| `/squared` | `²` | `^2` | `superscript` |
+| `/cubed` | `³` | `^3` | `superscript` |
+| `/power n` | `ⁿ` | `^n` | `superscript` |
+| `/subscript one` | `₁` | `_1` | — |
+| `/subscript two` | `₂` | `_2` | — |
+
+</details>
+
+<details>
+<summary><strong>Statistics</strong> (2)</summary>
+
+| Slash shortcut | Plain text | LaTeX inside math | Other search terms |
+|---|---|---|---|
+| `/x bar` | `x̄` | `\bar{x}` | `xbar`, `x-bar`, `sample`, `mean`, `average` |
+| `/y bar` | `ȳ` | `\bar{y}` | `ybar`, `y-bar`, `sample`, `mean`, `average` |
+
+</details>
+
+<details>
+<summary><strong>Probability</strong> (18)</summary>
+
+| Slash shortcut | Plain text | LaTeX inside math | Other search terms |
+|---|---|---|---|
+| `/probability` | `P(A)` | `\Pr(A)` | `event`, `chance`, `probability`, `notation` |
+| `/conditional probability` | `P(A∣B)` | `\Pr(A\mid B)` | `conditional`, `given`, `pconditional` |
+| `/given` | `∣` | `\mid` | `condition`, `conditioning`, `conditionalbar` |
+| `/event complement` | `Aᶜ` | `A^{\mathrm{c}}` | `complement`, `not`, `inverseevent` |
+| `/independent events` | `A ⫫ B` | `A\perp\!\!\perp B` | `independence`, `independent`, `mutuallyindependent` |
+| `/event indicator` | `𝟙(A)` | `\mathbf{1}_{A}` | `indicator`, `eventindicator`, `indicatorfunction` |
+| `/expectation` | `𝔼[X]` | `\mathbb{E}[X]` | `mean`, `expectedvalue`, `expected`, `value` |
+| `/conditional expectation` | `𝔼[X∣Y]` | `\mathbb{E}[X\mid Y]` | `conditionalexpectation`, `conditionalmean` |
+| `/variance` | `Var(X)` | `\operatorname{Var}(X)` | `var`, `dispersion` |
+| `/covariance` | `Cov(X,Y)` | `\operatorname{Cov}(X,Y)` | `cov`, `comovement` |
+| `/probability mass function` | `p(x)` | `p(x)` | `pmf`, `discrete`, `mass` |
+| `/probability density function` | `f(x)` | `f(x)` | `pdf`, `continuous`, `density` |
+| `/cumulative distribution function` | `F(x)` | `F(x)` | `cdf`, `cumulative`, `distribution` |
+| `/normal distribution` | `X ∼ 𝒩(μ,σ²)` | `X\sim\mathcal{N}(\mu,\sigma^{2})` | `normal`, `gaussian`, `distribution` |
+| `/binomial distribution` | `X ∼ Bin(n,p)` | `X\sim\operatorname{Bin}(n,p)` | `binomial`, `bernoullitrials`, `distribution` |
+| `/combinations` | `nCr` | `\binom{n}{r}` | `choose`, `combination`, `ncr`, `binomialcoefficient` |
+| `/permutations` | `nPr` | `{}_{n}P_{r}` | `permutation`, `arrange`, `npr` |
+| `/factorial` | `n!` | `n!` | `factorial`, `counting` |
+
+</details>
+
+<details>
+<summary><strong>Finance</strong> (5)</summary>
+
+| Slash shortcut | Plain text | LaTeX inside math | Other search terms |
+|---|---|---|---|
+| `/rupee` | `₹` | `\text{₹}` | `inr` |
+| `/dollar` | `$` | `\$` | `usd` |
+| `/euro` | `€` | `\text{€}` | `eur` |
+| `/pound` | `£` | `\pounds` | `gbp` |
+| `/yen` | `¥` | `\yen` | `jpy`, `yuan` |
+
+</details>
+
+**Useful short searches:** `/xbar` and `/ybar` find the two Statistics symbols; `/pmf`, `/pdf`, `/cdf`, `/ncr` and `/npr` find Probability entries. Related event symbols already appear under Sets (`/union`, `/intersection`, `/empty set`) or Greek (`/sample space` finds **Ω**).
+
+## Commands and hotkeys
+
+Open the Obsidian command palette and search **Math Symbols**. Add your own keyboard shortcuts in **Settings → Hotkeys**.
+
+| Command | Effect |
+|---|---|
+| **Open symbol picker** | Browse, search, insert or copy symbols. |
+| **Add a new symbol** | Open the custom symbol editor. |
+| **Convert line or selection to equation** | Convert the current line, or selected lines when there’s a selection. |
+| **Convert paragraph to equation** | Convert the surrounding paragraph when there’s no selection. |
+| **Open equation in popup editor** | Preview and edit the display equation under the caret. |
+| **[glyph] [symbol name]** | Optional per-entry command for every built-in and custom entry. Enable **Add every symbol as a command** to use these in the palette or assign individual hotkeys. |
+
+## Every setting
+
+Go to **Settings → Math Symbols**.
+
+| Setting | Default | Effect |
+|---|---|---|
+| **Slash dropdown** | On | Show the symbol and equation menu as you type the trigger. The picker and palette commands still work when off. |
+| **Trigger** | `/` | Change the trigger, for example to `;;` for an independent menu. Clearing this field resets it to `/`. |
+| **Merge with other menus** | On | Combine results with the first compatible editor suggestion menu that responds. |
+| **Symbols first while searching** | On | Put Math Symbols items first when there’s a nonempty query; opening the menu without a query keeps the other menu first. Turn it off to keep other items first while searching too. |
+| **Maximum symbols in dropdown** | 8 | Show 3–30 matching symbols; equation actions and merged results are separate. This does not limit the popup picker. |
+| **Use LaTeX inside math** | On | Insert the entry’s LaTeX value in math or fall back to plain text when no LaTeX is set. |
+| **Add every symbol as a command** | Off | Register built-in and custom symbol commands. Useful for keyboard shortcuts or slash plugins that list palette commands but can’t merge. |
+| **Popup arrow in equations** | On | Show ↗ when editing a display equation. After changing this setting, move the caret or reopen the note. |
+| **Your symbols** | Empty on a fresh install | Add, edit or delete custom entries. |
 
 ## Installation
 
-Add [this repository](https://github.com/tanishdt/obsidian-math-symbols) in BRAT for updates. For manual installation:
+**With BRAT:** In Obsidian, enable BRAT and run **BRAT: Add a beta plugin for testing**. Paste `https://github.com/tanishdt/obsidian-math-symbols`, select the current release if prompted, and enable **Math Symbols** under **Settings → Community plugins**. Use BRAT to get future updates.
 
-1. Download `main.js`, `manifest.json` and `styles.css`.
-2. In your vault, open the hidden folder `.obsidian/plugins/` (create `plugins` if it is missing).
-3. Create a folder named `math-symbols-slash` and put the three files in it.
-4. In Obsidian, open **Settings > Community plugins**, turn off Restricted mode if needed, reload the list and enable **Math Symbols**.
+**Manual install:**
 
-## How to use
+1. Download `main.js`, `manifest.json` and `styles.css` from the [latest GitHub release](https://github.com/tanishdt/obsidian-math-symbols/releases/latest).
+2. Put those three files in `.obsidian/plugins/math-symbols-slash/` in your vault. Create the folder if needed.
+3. In Obsidian, open **Settings → Community plugins**, allow community plugins if you choose, reload the plugin list and enable **Math Symbols**.
 
-### Slash dropdown
-Type `/` followed by a name or keyword. Use the arrow keys and press Enter.
+The plugin manifest specifies Obsidian **1.4.0 or later** and does not restrict installation to desktop.
 
-### Popup picker
-Click the sigma icon in the ribbon, or run **Math Symbols: Open symbol picker** from the command palette. You can assign it a hotkey in **Settings > Hotkeys**. Search, use the arrow keys and press Enter, or click a symbol. If no note is open for editing, the symbol is copied to your clipboard.
+## Troubleshooting and compatibility
 
-### Adding your own symbols
-Click **+ Add symbol** in the popup, or use the plugin settings.
-
-| Field | Required | Purpose |
-|---|---|---|
-| Symbol | Yes | The text to insert |
-| Name | Yes | What you type to find it |
-| LaTeX | No | Inserted inside math blocks |
-| Keywords | No | Extra search words, separated by spaces |
-| Category | No | Tab in the popup (default: Custom) |
-
-## Settings
-
-| Setting | Default | Description |
-|---|---|---|
-| Slash dropdown | On | Turns the typing menu on or off |
-| Trigger | `/` | Change it, for example to `;;` |
-| Merge with other menus | On | One combined list |
-| Symbols first while searching | On | Off keeps other items on top |
-| Maximum symbols in dropdown | 8 | From 3 to 30 |
-| Use LaTeX inside math | On | LaTeX inside `$` and `$$` |
-| Add every symbol as a command | Off | Fallback for menus that cannot be merged |
-| Popup arrow in equations | On | Shows ↗ while editing a `$$` block |
-
-## Working with other slash plugins
-
-Merge mode works with menus built on Obsidian's editor suggestion system. It relies on an internal, undocumented Obsidian list, so a future Obsidian update could break it. Menus built another way will not merge. In that case:
-
-- turn on **Add every symbol as a command** for menus that list commands, or
-- change the trigger to `;;` to keep a separate menu.
-
-If several other plugins respond to `/`, only the first one found is merged with the symbols.
-
-## Troubleshooting
-
-| Problem | Fix |
+| Problem | What to check |
 |---|---|
-| Dropdown does not appear | Check the plugin and **Slash dropdown** are on, and that there is a space before `/` |
-| Symbols show twice | Turn off **Add every symbol as a command** |
-| Other menu items are missing | Turn **Merge with other menus** off and use the `;;` trigger |
+| No slash suggestions | Make sure the note is editable, the plugin and **Slash dropdown** are enabled, and the trigger is at the start of a line or after whitespace. |
+| A symbol appears twice | Try turning **Add every symbol as a command** off; another slash menu may include those commands as well. |
+| Another plugin’s menu items don’t appear | Turn off **Merge with other menus** and use `;;` for Math Symbols, or turn on the per-symbol commands if the other menu supports them. |
+| Plain text appears where you expected LaTeX | Check that the caret is inside a math block, the shortcut starts after whitespace, **Use LaTeX inside math** is on, and the entry has a LaTeX value. |
+| No ↗ arrow on an equation | Move the caret into a display equation and check **Popup arrow in equations**. The popup command works without the arrow. |
+| A probability formula is missing | Math Symbols supplies notation and some expression templates. For example, it inserts `P(A∣B)` as notation; it doesn’t compute the probability or expand it into Bayes’ theorem. |
 
-## Privacy
-The plugin makes no network requests. Your custom symbols are stored in the plugin's `data.json` inside your vault.
+Merge mode uses Obsidian’s internal editor suggestion list. It merges only the first compatible suggester that answers, not every slash menu. Other menu frameworks and future Obsidian changes may not be compatible. You can always use the separate picker, rename the trigger, or use palette commands instead.
 
-## Author
-Tanish Vijayvargiya, [tanish.digital](https://tanish.digital)
+## Privacy, help and license
 
-## License
-[MIT](LICENSE)
+The plugin makes no network requests. Custom entries, settings and recent symbols are stored in the plugin’s local `data.json` in your vault.
 
-## Usage guide
-
-[Type math symbols and Greek letters](https://tools.tanish.digital/blog/obsidian/obsidian-math-symbols/type-math-symbols-and-greek-letters/). Shows how to enter symbols with slash shortcuts.
+- [Usage guide: Type math symbols and Greek letters](https://tools.tanish.digital/blog/obsidian/obsidian-math-symbols/type-math-symbols-and-greek-letters/)
+- By Tanish Vijayvargiya · [tanish.digital](https://tanish.digital)
+- [MIT license](LICENSE)
