@@ -15,6 +15,8 @@ Math Symbols gives you **134 built-in entries**, a **searchable symbol picker**,
 
 ## Start here
 
+The screenshots below use the plugin’s own menus in a browser demo, not a personal vault.
+
 1. **Type a shortcut in an editable note.** At the start of a line or after whitespace, type `/` and a name, keyword or LaTeX command name (without the backslash). Use ↑/↓ and Enter to choose, or click a result. The menu shows the glyph, its name and its LaTeX form. For example:
 
    | You type | In ordinary text | In math |
@@ -27,7 +29,11 @@ Math Symbols gives you **134 built-in entries**, a **searchable symbol picker**,
 
    **Use LaTeX inside math** is on by default and applies inside inline `$...$` and display `$$...$$` math. Leave a space before the shortcut, including just after an opening math delimiter. If an entry has no LaTeX value, the plugin inserts its plain-text value. A slash in the middle of a word or URL won’t trigger the menu.
 
+   ![Typing /conditional brings up conditional probability, conditional expectation, and the given symbol, with glyphs and LaTeX side by side](docs/screenshots/slash-probability.webp)
+
 2. **Browse if you don’t know the name.** Click the sigma ribbon icon (**Math symbols**) or run **Math Symbols: Open symbol picker**. Use **All**, any category tab, or **Recent** to revisit up to 16 entries. Search spans all categories while the search box contains text. Hover to see the symbol’s name and LaTeX; use all four arrow keys to move through the grid, then Enter or click to choose. The picker inserts at the cursor (or replaces the selection) in an editable note. If it was opened without an editable note, it copies the plain-text symbol to the clipboard.
+
+   ![Math Symbols picker with the Greek tab open, alpha selected, and category tabs and Add symbol visible](docs/screenshots/symbol-picker.webp)
 
 3. **Keep your own notation.** Add a custom entry for a symbol, a recurring expression, or a whole short text snippet. It becomes searchable in the same dropdown and picker as the built-ins. [See the example below](#add-your-own-symbols).
 
@@ -45,6 +51,8 @@ Math Symbols gives you **134 built-in entries**, a **searchable symbol picker**,
    | **LaTeX** | No | `\mathcal{R}` | What to insert inside math when LaTeX insertion is enabled. |
    | **Keywords** | No | `portfolio return script-r` | Space-separated search words. |
    | **Category** | No | My Finance | The picker tab. Leave it blank for **Custom**, or reuse a built-in category. |
+
+   ![Custom Portfolio return symbol editor with the script R glyph, LaTeX, search keywords, category and Save button](docs/screenshots/custom-symbol-editor.webp)
 
 3. Type `/portfolio return` and choose **Portfolio return**. You get **ℛ** in text, or `\mathcal{R}` inside math. Use letters, numbers, spaces or hyphens in the shortcut name if you want to type it after the slash.
 4. Return to **Your symbols** to **Edit** or **Delete** an entry. That changes the shortcut, not the text you’ve already inserted in existing notes. The built-in entries stay unchanged.
