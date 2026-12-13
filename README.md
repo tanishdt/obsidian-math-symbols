@@ -12,7 +12,7 @@ Type `/therefore`, press Enter, get ∴. No more copying symbols from Google.
 | Merged menu | Symbols appear in the same list as other `/` menus (see limits below) |
 | LaTeX aware | Inside `$...$` or `$$...$$` it inserts `\therefore` instead of ∴ |
 
-114 symbols are built in: logic, relations, operators, sets, Greek letters, arrows, geometry, fractions and powers, and currencies.
+Built-in symbols cover logic, relations, operators, sets, Greek letters, arrows, geometry, fractions and powers, statistics, and currencies.
 
 ## Examples
 
@@ -25,6 +25,10 @@ Type `/therefore`, press Enter, get ∴. No more copying symbols from Google.
 | `/forall` | ∀ |
 | `/sum` | ∑ |
 | `/rupee` | ₹ |
+| `/xbar` or `/x bar` | x̄ |
+| `/ybar` or `/y bar` | ȳ |
+
+In regular text these shortcuts insert Unicode. Inside math, they insert `\bar{x}` and `\bar{y}` if **Use LaTeX inside math** is on.
 
 The trigger works at the start of a line or after a space, so links such as `https://` are ignored.
 
@@ -57,6 +61,8 @@ $$
 The popup has a live preview, quick buttons (fraction, root, sum, integral, matrix and more) and saves with Ctrl/Cmd + Enter. Symbols already in your text, such as ∴ or ≈, are converted to LaTeX. Inside a table, `/equation` inserts inline `$ $` math. For keyboard-only access to the popup, assign a hotkey to **Math Symbols: Open equation in popup editor**.
 
 ## Installation
+
+Add [this repository](https://github.com/tanishdt/obsidian-math-symbols) in BRAT for updates. For manual installation:
 
 1. Download `main.js`, `manifest.json` and `styles.css`.
 2. In your vault, open the hidden folder `.obsidian/plugins/` (create `plugins` if it is missing).

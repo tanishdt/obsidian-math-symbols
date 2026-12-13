@@ -122,6 +122,9 @@ const RAW = {
 ⁿ|power n|^n|superscript
 ₁|subscript one|_1|
 ₂|subscript two|_2|`,
+  'Statistics': `
+x̄|x bar|\\bar{x}|xbar x-bar sample mean average
+ȳ|y bar|\\bar{y}|ybar y-bar sample mean average`,
   'Finance': `
 ₹|rupee|\\text{₹}|inr
 $|dollar|\\$|usd
@@ -218,6 +221,8 @@ function toLatex(text, symbols) {
   }
   // % starts a comment in LaTeX and a lone $ would break the block
   t = t.replace(/(?<!\\)([%$])/g, '\\$1');
+  // x̄ has no precomposed Unicode character; also accept a decomposed ȳ.
+  t = t.replace(/([xy])\u0304/g, (_, variable) => '\\bar{' + variable + '}');
   const chars = Array.from(t);
   return chars.map((c, n) => {
     const latex = map.get(c);
