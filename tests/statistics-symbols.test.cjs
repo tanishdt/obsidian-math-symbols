@@ -53,3 +53,178 @@ test('compact, spaced, and hyphenated statistics slash aliases insert the right 
 test('existing marked letters convert correctly when turning notes into equations', () => {
   assert.equal(toLatex('x̄+ȳ+ȳ+α', BUILTINS), '\\bar{x}+\\bar{y}+\\bar{y}+\\alpha');
 });
+
+test('probability slash autocomplete shows and inserts Unicode or LaTeX via the editor handlers', async () => {
+  const plugin = new Plugin();
+  plugin.settings = { trigger: '/', slashEnabled: true, mergeEnabled: false, maxResults: 8, latexInMath: true, recent: [], custom: [] };
+  plugin.remember = () => {};
+  const suggester = new SymbolSuggest(plugin);
+
+  const cases = [
+  [
+    "probability",
+    "P(A)",
+    "\\Pr(A)"
+  ],
+  [
+    "conditional probability",
+    "P(A∣B)",
+    "\\Pr(A\\mid B)"
+  ],
+  [
+    "given",
+    "∣",
+    "\\mid"
+  ],
+  [
+    "event complement",
+    "Aᶜ",
+    "A^{\\mathrm{c}}"
+  ],
+  [
+    "independent events",
+    "A ⫫ B",
+    "A\\perp\\!\\!\\perp B"
+  ],
+  [
+    "event indicator",
+    "𝟙(A)",
+    "\\mathbf{1}_{A}"
+  ],
+  [
+    "expectation",
+    "𝔼[X]",
+    "\\mathbb{E}[X]"
+  ],
+  [
+    "conditional expectation",
+    "𝔼[X∣Y]",
+    "\\mathbb{E}[X\\mid Y]"
+  ],
+  [
+    "variance",
+    "Var(X)",
+    "\\operatorname{Var}(X)"
+  ],
+  [
+    "covariance",
+    "Cov(X,Y)",
+    "\\operatorname{Cov}(X,Y)"
+  ],
+  [
+    "probability mass function",
+    "p(x)",
+    "p(x)"
+  ],
+  [
+    "probability density function",
+    "f(x)",
+    "f(x)"
+  ],
+  [
+    "cumulative distribution function",
+    "F(x)",
+    "F(x)"
+  ],
+  [
+    "normal distribution",
+    "X ∼ 𝒩(μ,σ²)",
+    "X\\sim\\mathcal{N}(\\mu,\\sigma^{2})"
+  ],
+  [
+    "binomial distribution",
+    "X ∼ Bin(n,p)",
+    "X\\sim\\operatorname{Bin}(n,p)"
+  ],
+  [
+    "combinations",
+    "nCr",
+    "\\binom{n}{r}"
+  ],
+  [
+    "permutations",
+    "nPr",
+    "{}_{n}P_{r}"
+  ],
+  [
+    "factorial",
+    "n!",
+    "n!"
+  ],
+  [
+    "pmf",
+    "p(x)",
+    "p(x)"
+  ],
+  [
+    "pdf",
+    "f(x)",
+    "f(x)"
+  ],
+  [
+    "cdf",
+    "F(x)",
+    "F(x)"
+  ],
+  [
+    "sample space",
+    "Ω",
+    "\\Omega"
+  ],
+  [
+    "ncr",
+    "nCr",
+    "\\binom{n}{r}"
+  ],
+  [
+    "npr",
+    "nPr",
+    "{}_{n}P_{r}"
+  ],
+  [
+    "indicator",
+    "𝟙(A)",
+    "\\mathbf{1}_{A}"
+  ],
+  [
+    "union",
+    "∪",
+    "\\cup"
+  ],
+  [
+    "intersection",
+    "∩",
+    "\\cap"
+  ]
+];
+  assert.equal(BUILTINS.filter(item => item.category === 'Probability').length, 18);
+  for (const [shortcut, plain, latex] of cases) {
+    for (const [prefix, settingsOn] of [['', true], ['Inside a sentence: ', true], ['$a + ', true], ['$$\na + ', true], ['$a + ', false]]) {
+      let value = prefix + '/' + shortcut, caret;
+      const line = value.includes('\n') ? 1 : 0;
+      const offset = line ? value.indexOf('\n') + 1 : 0;
+      const pos = (p) => p.line === 0 ? p.ch : offset + p.ch;
+      const editor = {
+        getLine: (n) => value.split('\n')[n],
+        getRange: (a, b) => value.slice(pos(a), pos(b)),
+        replaceRange: (inserted, a, b) => { value = value.slice(0, pos(a)) + inserted + value.slice(pos(b)); },
+        posToOffset: pos, offsetToPos: (n) => ({ line, ch: n - offset }),
+        setCursor: (p) => { caret = pos(p); },
+      };
+      plugin.settings.latexInMath = settingsOn;
+      const ctx = suggester.onTrigger({line, ch: value.length - offset}, editor, null);
+      assert.ok(ctx, shortcut);
+      suggester.context = { ...ctx, editor };
+      const [suggestion] = await suggester.getSuggestions(suggester.context);
+      assert.equal(suggestion.item.symbol, plain, shortcut);
+      const preview = [];
+      suggester.renderSuggestion(suggestion, {addClass() {}, createSpan(o) { preview.push(o.text); }});
+      assert.equal(preview[0], plain, shortcut);
+      assert.equal(preview[2], latex, shortcut);
+      suggester.selectSuggestion(suggestion, {});
+      const commandSpace = /[A-Za-z]$/.test(latex) ? ' ' : '';
+      assert.equal(value, prefix + (settingsOn && prefix.startsWith('$') ? latex + commandSpace : plain), shortcut);
+      assert.equal(caret, value.length);
+    }
+  }
+});

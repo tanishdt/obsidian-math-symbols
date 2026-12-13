@@ -12,7 +12,7 @@ Type `/therefore`, press Enter, get ∴. No more copying symbols from Google.
 | Merged menu | Symbols appear in the same list as other `/` menus (see limits below) |
 | LaTeX aware | Inside `$...$` or `$$...$$` it inserts `\therefore` instead of ∴ |
 
-Built-in symbols cover logic, relations, operators, sets, Greek letters, arrows, geometry, fractions and powers, statistics, and currencies.
+Built-in symbols cover logic, relations, operators, sets, Greek letters, arrows, geometry, fractions and powers, statistics, probability, and currencies.
 
 ## Examples
 
@@ -31,6 +31,27 @@ Built-in symbols cover logic, relations, operators, sets, Greek letters, arrows,
 In regular text these shortcuts insert Unicode. Inside math, they insert `\bar{x}` and `\bar{y}` if **Use LaTeX inside math** is on.
 
 The trigger works at the start of a line or after a space, so links such as `https://` are ignored.
+
+## Probability notation
+
+Find these in the **Probability** tab of the symbol picker or use the slash menu:
+
+| Type this | Plain-text result |
+|---|---|
+| `/probability` | P(A) |
+| `/conditional probability` | P(A∣B) |
+| `/given` | ∣ |
+| `/event complement` | Aᶜ |
+| `/independent events` | A ⫫ B |
+| `/indicator` | 𝟙(A) |
+| `/expectation` | 𝔼[X] |
+| `/conditional expectation` | 𝔼[X∣Y] |
+| `/variance` or `/covariance` | Var(X) or Cov(X,Y) |
+| `/pmf`, `/pdf`, `/cdf` | p(x), f(x), F(x) |
+| `/ncr`, `/npr`, `/factorial` | nCr, nPr, n! |
+| `/normal distribution` or `/binomial distribution` | X ∼ 𝒩(μ,σ²) or X ∼ Bin(n,p) |
+
+The same shortcuts insert LaTeX when used inside math with **Use LaTeX inside math** enabled. The existing `/sample space` (Ω), `/union` (∪), `/intersection` (∩), and `/empty set` (∅) symbols are searchable too.
 
 ## Equations (new in 1.1.0)
 

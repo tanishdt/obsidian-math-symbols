@@ -59,9 +59,9 @@ const RAW = {
 ⊆|subset or equal|\\subseteq|
 ⊃|superset|\\supset|
 ⊇|superset or equal|\\supseteq|
-∪|union|\\cup|
-∩|intersection|\\cap|
-∅|empty set|\\emptyset|null
+∪|union|\\cup|eventunion
+∩|intersection|\\cap|eventintersection
+∅|empty set|\\emptyset|null impossibleevent
 ∖|set difference|\\setminus|
 ℕ|natural numbers|\\mathbb{N}|
 ℤ|integers|\\mathbb{Z}|
@@ -95,8 +95,8 @@ const RAW = {
 Φ|phi capital|\\Phi|
 χ|chi|\\chi|
 ψ|psi|\\psi|
-ω|omega small|\\omega|
-Ω|omega|\\Omega|ohm capital`,
+ω|omega small|\\omega|outcome
+Ω|omega|\\Omega|ohm capital sample samplespace`,
   'Arrows': `
 →|right arrow|\\rightarrow|to
 ←|left arrow|\\leftarrow|
@@ -125,6 +125,25 @@ const RAW = {
   'Statistics': `
 x̄|x bar|\\bar{x}|xbar x-bar sample mean average
 ȳ|y bar|\\bar{y}|ybar y-bar sample mean average`,
+  'Probability': `
+P(A)|probability|\\Pr(A)|event chance probability notation
+P(A∣B)|conditional probability|\\Pr(A\\mid B)|conditional given pconditional
+∣|given|\\mid|condition conditioning conditionalbar
+Aᶜ|event complement|A^{\\mathrm{c}}|complement not inverseevent
+A ⫫ B|independent events|A\\perp\\!\\!\\perp B|independence independent mutuallyindependent
+𝟙(A)|event indicator|\\mathbf{1}_{A}|indicator eventindicator indicatorfunction
+𝔼[X]|expectation|\\mathbb{E}[X]|mean expectedvalue expected value
+𝔼[X∣Y]|conditional expectation|\\mathbb{E}[X\\mid Y]|conditionalexpectation conditionalmean
+Var(X)|variance|\\operatorname{Var}(X)|var dispersion
+Cov(X,Y)|covariance|\\operatorname{Cov}(X,Y)|cov comovement
+p(x)|probability mass function|p(x)|pmf discrete mass
+f(x)|probability density function|f(x)|pdf continuous density
+F(x)|cumulative distribution function|F(x)|cdf cumulative distribution
+X ∼ 𝒩(μ,σ²)|normal distribution|X\\sim\\mathcal{N}(\\mu,\\sigma^{2})|normal gaussian distribution
+X ∼ Bin(n,p)|binomial distribution|X\\sim\\operatorname{Bin}(n,p)|binomial bernoullitrials distribution
+nCr|combinations|\\binom{n}{r}|choose combination ncr binomialcoefficient
+nPr|permutations|{}_{n}P_{r}|permutation arrange npr
+n!|factorial|n!|factorial counting`,
   'Finance': `
 ₹|rupee|\\text{₹}|inr
 $|dollar|\\$|usd
@@ -168,7 +187,7 @@ function score(item, query, fuzzy) {
   if (name === q) return 100;
   if (latex === q) return 95;
   if (name.startsWith(q)) return 80;
-  if (words.some(w => w.startsWith(q))) return 70;
+  if (words.some(w => w.startsWith(q) || w.startsWith(q.replace(/\s+/g, '')))) return 70;
   if (latex.startsWith(q)) return 60;
   if (name.includes(q) || name.replace(/\s/g, '').startsWith(q)) return 50;
   if (item.symbol === query.trim()) return 90;
@@ -190,7 +209,7 @@ function inMath(textBefore) {
 
 function matchTrigger(before, trigger) {
   const esc = trigger.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-  const m = before.match(new RegExp('(?:^|\\s)' + esc + '([A-Za-z0-9][A-Za-z0-9 \\-]{0,30}|)$'));
+  const m = before.match(new RegExp('(?:^|\\s)' + esc + '([A-Za-z0-9][A-Za-z0-9 \\-]{0,48}|)$'));
   if (!m) return null;
   return { query: m[1], startCh: before.length - m[1].length - trigger.length };
 }
