@@ -13,6 +13,12 @@ Math Symbols gives you **134 built-in entries**, a **searchable symbol picker**,
 - [Installation](#installation)
 - [Troubleshooting and compatibility](#troubleshooting-and-compatibility)
 
+## Latest release
+
+[1.2.1](https://github.com/tanishdt/obsidian-math-symbols/releases/tag/1.2.1)
+
+Type `/<=` or `/>=` after whitespace or at the start of a line, then press **Enter**. `/≤` and `/≥` also work. The dropdown inserts Unicode in ordinary text and LaTeX in math when that option is enabled. For probability notation and the existing `/xbar` and `/ybar` shortcuts, see [the quick start](#start-here).
+
 ## Start here
 
 The screenshots below use the plugin’s own menus in a browser demo, not a personal vault.
@@ -24,6 +30,8 @@ The screenshots below use the plugin’s own menus in a browser demo, not a pers
    | `/therefore` | ∴ | `\therefore` |
    | `/xbar` | x̄ | `\bar{x}` |
    | `/ybar` | ȳ | `\bar{y}` |
+   | `/<=` or `/≤` | ≤ | `\leq` |
+   | `/>=` or `/≥` | ≥ | `\geq` |
    | `/conditional probability` | P(A∣B) | `\Pr(A\mid B)` |
    | `/ncr` | nCr | `\binom{n}{r}` |
 
