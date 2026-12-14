@@ -228,3 +228,50 @@ test('probability slash autocomplete shows and inserts Unicode or LaTeX via the 
     }
   }
 });
+
+test('literal comparisons own their slash dropdown and replace only the shortcut on selection', async () => {
+  const plugin = new Plugin();
+  const config = {trigger:'/',slashEnabled:true,mergeEnabled:true,maxResults:8,latexInMath:true,recent:[],custom:[]};
+  plugin.settings = config;
+  plugin.remember = () => {};
+  plugin.otherSuggests = () => { throw new Error('A comparison must not call another slash menu'); };
+  const suggest = new SymbolSuggest(plugin);
+  for (const [tokens, glyph, latex] of [[['<','<=','≤'],'≤','\\leq '],[['>','>=','≥'],'≥','\\geq ']]) {
+    for (const token of tokens) for (const prefix of ['', 'Return is ', '$x ', '$']) for (const preferLatex of [false,true]) {
+      config.latexInMath = preferLatex;
+      let value = prefix + '/' + token + ' tail';
+      let caret;
+      const editor = {
+        getLine:() => value,
+        getRange:(a,b) => value.slice(a.ch,b.ch),
+        replaceRange:(s,a,b) => { value=value.slice(0,a.ch)+s+value.slice(b.ch); },
+        posToOffset:p=>p.ch, offsetToPos:ch=>({line:0,ch}),
+        setCursor:p=>{caret=p.ch;},
+      };
+      const ctx = suggest.onTrigger({line:0,ch:prefix.length+1+token.length},editor,null);
+      assert(ctx, 'Comparison trigger must open');
+      assert.equal(ctx.query,token);
+      assert.equal(ctx.start.ch,prefix.length);
+      suggest.context = {...ctx,editor};
+      const options=await suggest.getSuggestions(suggest.context);
+      assert.equal(options.length,1);
+      assert.equal(options[0].item.symbol,glyph);
+      const displayed=[];
+      suggest.renderSuggestion(options[0],{addClass(){},createSpan(o){displayed.push(o);}});
+      assert.equal(displayed[0].text,glyph);
+      suggest.selectSuggestion(options[0],{key:'Enter'});
+      const inserted = prefix.startsWith('$') && preferLatex ? latex : glyph;
+      assert.equal(value,prefix+inserted+' tail');
+      assert.equal(caret,prefix.length+inserted.length);
+    }
+  }
+});
+
+test('comparison prefixes do not recognize paths, mixed punctuation or bare operators', () => {
+  const {matchTrigger}=Plugin._test;
+  for (const input of ['x<=','path/<=','https://example.test/<=','/<=x','/<<','/>==']) {
+    assert.equal(matchTrigger(input,'/'),null,input);
+  }
+  assert.equal(matchTrigger('A !>=','!').query,'>=');
+  assert.equal(matchTrigger(' /conditional probability','/').query,'conditional probability');
+});

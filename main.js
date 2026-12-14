@@ -25,8 +25,8 @@ const RAW = {
 ≅|congruent|\\cong|isomorphic
 ∼|similar|\\sim|tilde
 ∝|proportional|\\propto|varies
-≤|less than or equal|\\leq|lte
-≥|greater than or equal|\\geq|gte
+≤|less than or equal|\\leq|lte <=
+≥|greater than or equal|\\geq|gte >=
 ≪|much less than|\\ll|
 ≫|much greater than|\\gg|
 ≜|defined as|\\triangleq|definition`,
@@ -207,9 +207,12 @@ function inMath(textBefore) {
   return (line.split('$').length - 1) % 2 === 1;
 }
 
+const COMPARISONS = new Map([['<', '≤'], ['<=', '≤'], ['≤', '≤'], ['>', '≥'], ['>=', '≥'], ['≥', '≥']]);
+
 function matchTrigger(before, trigger) {
   const esc = trigger.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-  const m = before.match(new RegExp('(?:^|\\s)' + esc + '([A-Za-z0-9][A-Za-z0-9 \\-]{0,48}|)$'));
+  const comparison = before.match(new RegExp('(?:^|\\s|\\$)' + esc + '([<>]=?|[≤≥])$'));
+  const m = comparison || before.match(new RegExp('(?:^|\\s)' + esc + '([A-Za-z0-9][A-Za-z0-9 \\-]{0,48}|)$'));
   if (!m) return null;
   return { query: m[1], startCh: before.length - m[1].length - trigger.length };
 }
@@ -455,7 +458,8 @@ class SymbolSuggest extends EditorSuggest {
     const above = editor.getRange({ line: 0, ch: 0 }, { line: cursor.line, ch: m.startCh });
     this.canEquation = !inMath(above) && !inCode(above);
 
-    if (s.mergeEnabled) this.host = this.findHost(cursor, editor, file);
+    // A literal comparison always owns its dropdown, so Enter can't run another slash command.
+    if (s.mergeEnabled && !COMPARISONS.has(m.query)) this.host = this.findHost(cursor, editor, file);
     // With no host menu and nothing to show, stay out of the way
     if (!this.host && this.plugin.search(m.query).length === 0 && !(this.canEquation && matchEquations(m.query).length)) return null;
 
@@ -735,6 +739,8 @@ class MathSymbolsPlugin extends Plugin {
   allSymbols() { return this.settings.custom.concat(BUILTINS); }
 
   search(query) {
+    const comparison = COMPARISONS.get(query.trim());
+    if (comparison) return BUILTINS.filter(item => item.category === 'Relations' && item.symbol === comparison);
     const fuzzy = query.trim() && prepareFuzzySearch ? prepareFuzzySearch(query.trim()) : null;
     const recent = this.settings.recent;
     const boost = i => { const at = recent.indexOf(i.name); return at < 0 ? 0 : (20 - at) / 4; };

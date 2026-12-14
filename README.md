@@ -130,6 +130,8 @@ Open a category for **every shipped entry**. Type the exact name in the first co
 <details>
 <summary><strong>Relations</strong> (11)</summary>
 
+**Quick comparisons:** Type `/<=` or `/>=` and press **Enter** to insert **≤** or **≥**. Inside math, the existing LaTeX preference still applies.
+
 | Slash shortcut | Plain text | LaTeX inside math | Other search terms |
 |---|---|---|---|
 | `/approximately` | `≈` | `\approx` | `approx`, `almost`, `equal` |
@@ -138,8 +140,8 @@ Open a category for **every shipped entry**. Type the exact name in the first co
 | `/congruent` | `≅` | `\cong` | `isomorphic` |
 | `/similar` | `∼` | `\sim` | `tilde` |
 | `/proportional` | `∝` | `\propto` | `varies` |
-| `/less than or equal` | `≤` | `\leq` | `lte` |
-| `/greater than or equal` | `≥` | `\geq` | `gte` |
+| `/less than or equal` | `≤` | `\leq` | `lte`, `<=` |
+| `/greater than or equal` | `≥` | `\geq` | `gte`, `>=` |
 | `/much less than` | `≪` | `\ll` | — |
 | `/much greater than` | `≫` | `\gg` | — |
 | `/defined as` | `≜` | `\triangleq` | `definition` |
