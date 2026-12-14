@@ -390,5 +390,9 @@ Merge mode uses Obsidian’s internal editor suggestion list. It merges only the
 The plugin makes no network requests. Custom entries, settings and recent symbols are stored in the plugin’s local `data.json` in your vault.
 
 - [Usage guide: Type math symbols and Greek letters](https://tools.tanish.digital/blog/obsidian/obsidian-math-symbols/type-math-symbols-and-greek-letters/)
-- By Tanish Vijayvargiya · [tanish.digital](https://tanish.digital)
+- By Tanish Vijay · [tanish.digital](https://tanish.digital)
 - [MIT license](LICENSE)
+
+## Reuse and attribution
+
+This plugin was created by [Tanish Vijay](https://tanish.digital/). Under the [MIT License](LICENSE), retain the original copyright and license notices in copies and substantial portions of the software.
