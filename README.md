@@ -15,7 +15,9 @@ Math Symbols gives you **134 built-in entries**, a **searchable symbol picker**,
 
 ## Latest release
 
-[1.2.1](https://github.com/tanishdt/obsidian-math-symbols/releases/tag/1.2.1)
+[1.2.2](https://github.com/tanishdt/obsidian-math-symbols/releases/tag/1.2.2)
+
+Type `/sqrt`, `/root` or `/√`, then press **Enter** to insert **√**. Inside math, the same shortcuts insert `\sqrt{}` when **Use LaTeX inside math** is on.
 
 Type `/<=` or `/>=` after whitespace or at the start of a line, then press **Enter**. `/≤` and `/≥` also work. The dropdown inserts Unicode in ordinary text and LaTeX in math when that option is enabled. For probability notation and the existing `/xbar` and `/ybar` shortcuts, see [the quick start](#start-here).
 
@@ -166,7 +168,7 @@ Open a category for **every shipped entry**. Type the exact name in the first co
 | `/times` | `×` | `\times` | `multiply`, `cross` |
 | `/divide` | `÷` | `\div` | `division` |
 | `/dot` | `·` | `\cdot` | `multiply` |
-| `/square root` | `√` | `\sqrt{}` | `sqrt` |
+| `/square root` | `√` | `\sqrt{}` | `sqrt`, `root`, `radical` |
 | `/cube root` | `∛` | `\sqrt[3]{}` | — |
 | `/summation` | `∑` | `\sum` | `sum`, `sigma` |
 | `/product` | `∏` | `\prod` | — |

@@ -36,7 +36,7 @@ const RAW = {
 ×|times|\\times|multiply cross
 ÷|divide|\\div|division
 ·|dot|\\cdot|multiply
-√|square root|\\sqrt{}|sqrt
+√|square root|\\sqrt{}|sqrt root radical
 ∛|cube root|\\sqrt[3]{}|
 ∑|summation|\\sum|sum sigma
 ∏|product|\\prod|
@@ -209,10 +209,13 @@ function inMath(textBefore) {
 
 const COMPARISONS = new Map([['<', '≤'], ['<=', '≤'], ['≤', '≤'], ['>', '≥'], ['>=', '≥'], ['≥', '≥']]);
 
+const ROOT_ALIASES = new Set(['sqrt', 'root', '√']);
+
 function matchTrigger(before, trigger) {
   const esc = trigger.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
   const comparison = before.match(new RegExp('(?:^|\\s|\\$)' + esc + '([<>]=?|[≤≥])$'));
-  const m = comparison || before.match(new RegExp('(?:^|\\s)' + esc + '([A-Za-z0-9][A-Za-z0-9 \\-]{0,48}|)$'));
+  const root = before.match(new RegExp('(?:^|\\s|\\$)' + esc + '(sqrt|root|√)$', 'i'));
+  const m = comparison || root || before.match(new RegExp('(?:^|\\s)' + esc + '([A-Za-z0-9][A-Za-z0-9 \\-]{0,48}|)$'));
   if (!m) return null;
   return { query: m[1], startCh: before.length - m[1].length - trigger.length };
 }
@@ -458,8 +461,8 @@ class SymbolSuggest extends EditorSuggest {
     const above = editor.getRange({ line: 0, ch: 0 }, { line: cursor.line, ch: m.startCh });
     this.canEquation = !inMath(above) && !inCode(above);
 
-    // A literal comparison always owns its dropdown, so Enter can't run another slash command.
-    if (s.mergeEnabled && !COMPARISONS.has(m.query)) this.host = this.findHost(cursor, editor, file);
+    // Exact symbol shortcuts own their dropdown, so Enter can't run another slash command.
+    if (s.mergeEnabled && !COMPARISONS.has(m.query) && !ROOT_ALIASES.has(m.query.toLowerCase())) this.host = this.findHost(cursor, editor, file);
     // With no host menu and nothing to show, stay out of the way
     if (!this.host && this.plugin.search(m.query).length === 0 && !(this.canEquation && matchEquations(m.query).length)) return null;
 
@@ -741,6 +744,7 @@ class MathSymbolsPlugin extends Plugin {
   search(query) {
     const comparison = COMPARISONS.get(query.trim());
     if (comparison) return BUILTINS.filter(item => item.category === 'Relations' && item.symbol === comparison);
+    if (ROOT_ALIASES.has(query.trim().toLowerCase())) return BUILTINS.filter(item => item.symbol === '√');
     const fuzzy = query.trim() && prepareFuzzySearch ? prepareFuzzySearch(query.trim()) : null;
     const recent = this.settings.recent;
     const boost = i => { const at = recent.indexOf(i.name); return at < 0 ? 0 : (20 - at) / 4; };

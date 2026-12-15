@@ -275,3 +275,36 @@ test('comparison prefixes do not recognize paths, mixed punctuation or bare oper
   assert.equal(matchTrigger('A !>=','!').query,'>=');
   assert.equal(matchTrigger(' /conditional probability','/').query,'conditional probability');
 });
+
+test('square root slash aliases select the existing root symbol with Enter in text or math', async () => {
+  const plugin = new Plugin();
+  plugin.settings = {trigger:'/',slashEnabled:true,mergeEnabled:true,symbolsFirst:false,maxResults:8,latexInMath:true,recent:[],custom:[]};
+  plugin.remember = () => {};
+  plugin.otherSuggests = () => { throw Error('An exact root shortcut must not open another menu'); };
+  assert.equal(BUILTINS.filter(item => item.symbol === '√').length, 1);
+  const suggest = new SymbolSuggest(plugin);
+  for (const alias of ['sqrt', 'root', 'ROOT', '√']) for (const prefix of ['', 'A sentence ', '$', '$x + ']) for (const preferLatex of [false, true]) {
+    let value = prefix + '/' + alias + ' tail', caret;
+    plugin.settings.latexInMath = preferLatex;
+    const editor = {
+      getLine: () => value,
+      getRange: (a, b) => value.slice(a.ch,b.ch),
+      replaceRange: (s,a,b) => { value = value.slice(0,a.ch)+s+value.slice(b.ch); },
+      posToOffset: p => p.ch, offsetToPos: ch => ({line:0,ch}),
+      setCursor: p => { caret = p.ch; },
+    };
+    const ctx = suggest.onTrigger({line:0,ch:prefix.length+1+alias.length},editor,null);
+    assert.ok(ctx, alias);
+    assert.equal(ctx.start.ch,prefix.length);
+    suggest.context = {...ctx,editor};
+    const options = await suggest.getSuggestions(suggest.context);
+    assert.equal(options.length,1);
+    assert.equal(options[0].item.symbol,'√');
+    suggest.selectSuggestion(options[0],{key:'Enter'});
+    const inserted = prefix.startsWith('$') && preferLatex ? '\\sqrt{}' : '√';
+    assert.equal(value,prefix+inserted+' tail');
+    assert.equal(caret,prefix.length+inserted.length);
+  }
+  assert.equal(Plugin._test.matchTrigger('https://example.com/√','/'),null);
+  assert.equal(Plugin._test.matchTrigger(' !√','!').query,'√');
+});
