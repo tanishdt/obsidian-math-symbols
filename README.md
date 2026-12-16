@@ -2,7 +2,7 @@
 
 **Type the name, pick the symbol, keep writing.** Start a line with `/therefore` and press Enter for **∴**. Use it inside a math block and the same shortcut inserts `\therefore` instead. Or add your own notation once and give it a shortcut you’ll remember.
 
-Math Symbols gives you **156 built-in entries**, a **searchable symbol picker**, **custom symbols and snippets**, and tools to **turn a line or paragraph into a LaTeX equation**. It inserts notation and templates; it doesn’t calculate the answer.
+Math Symbols gives you **157 built-in entries**, a **searchable symbol picker**, **custom symbols and snippets**, and tools to **turn a line or paragraph into a LaTeX equation**. It inserts notation and templates; it doesn’t calculate the answer.
 
 - [Start here](#start-here)
 - [Add your own symbols](#add-your-own-symbols)
@@ -15,7 +15,11 @@ Math Symbols gives you **156 built-in entries**, a **searchable symbol picker**,
 
 ## Latest release
 
-[1.3.0](https://github.com/tanishdt/obsidian-math-symbols/releases/tag/1.3.0)
+[1.3.1](https://github.com/tanishdt/obsidian-math-symbols/releases/tag/1.3.1)
+
+Type `/n choose k` and choose **Binomial Coefficient** to insert `C(n,k)` in plain text or `\binom{n}{k}` inside math. The existing `/ncr` shortcut is unchanged.
+
+Previous: [1.3.0](https://github.com/tanishdt/obsidian-math-symbols/releases/tag/1.3.0)
 
 Added 22 probability and counting entries. Try `/joint`, `/atmost`, `/poisson`, `/multichoose`, `/multinomial` or `/circularpermutation`. The original `/npr`, `/ncr` and `/factorial` still work. Symbols insert as readable text in a normal note, or as LaTeX inside math when enabled.
 
@@ -307,7 +311,7 @@ Open a category for **every shipped entry**. Type the exact name in the first co
 </details>
 
 <details>
-<summary><strong>Probability</strong> (40)</summary>
+<summary><strong>Probability</strong> (41)</summary>
 
 | Slash shortcut | Plain text | LaTeX inside math | Other search terms |
 |---|---|---|---|
@@ -327,6 +331,7 @@ Open a category for **every shipped entry**. Type the exact name in the first co
 | `/normal distribution` | `X ∼ 𝒩(μ,σ²)` | `X\sim\mathcal{N}(\mu,\sigma^{2})` | `normal`, `gaussian`, `distribution` |
 | `/binomial distribution` | `X ∼ Bin(n,p)` | `X\sim\operatorname{Bin}(n,p)` | `binomial`, `bernoullitrials`, `distribution` |
 | `/combinations` | `nCr` | `\binom{n}{r}` | `choose`, `combination`, `ncr`, `binomialcoefficient` |
+| `/n choose k` | `C(n,k)` | `\binom{n}{k}` | `nchoosek`, `choosek` |
 | `/permutations` | `nPr` | `{}_{n}P_{r}` | `permutation`, `arrange`, `npr` |
 | `/factorial` | `n!` | `n!` | `factorial`, `counting`, `factorialnotation` |
 | `/probability of complement` | `P(Aᶜ)` | `\Pr(A^{\mathrm{c}})` | `pcomplement`, `complementrule` |

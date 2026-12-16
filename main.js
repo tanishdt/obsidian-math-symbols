@@ -142,6 +142,7 @@ F(x)|cumulative distribution function|F(x)|cdf cumulative distribution
 X ∼ 𝒩(μ,σ²)|normal distribution|X\\sim\\mathcal{N}(\\mu,\\sigma^{2})|normal gaussian distribution
 X ∼ Bin(n,p)|binomial distribution|X\\sim\\operatorname{Bin}(n,p)|binomial bernoullitrials distribution
 nCr|combinations|\\binom{n}{r}|choose combination ncr binomialcoefficient
+C(n,k)|Binomial Coefficient|\\binom{n}{k}|nchoosek choosek
 nPr|permutations|{}_{n}P_{r}|permutation arrange npr
 n!|factorial|n!|factorial counting factorialnotation
 P(Aᶜ)|probability of complement|\\Pr(A^{\\mathrm{c}})|pcomplement complementrule

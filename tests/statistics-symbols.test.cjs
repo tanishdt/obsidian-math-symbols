@@ -61,6 +61,8 @@ test('probability slash autocomplete shows and inserts Unicode or LaTeX via the 
   const suggester = new SymbolSuggest(plugin);
 
   const cases = [
+    ["n choose k","C(n,k)","\\binom{n}{k}"],
+    ["Binomial Coefficient","C(n,k)","\\binom{n}{k}"],
     ["probability of complement","P(Aᶜ)","\\Pr(A^{\\mathrm{c}})"],
     ["pcomplement","P(Aᶜ)","\\Pr(A^{\\mathrm{c}})"],
     ["joint probability","P(A∩B)","\\Pr(A\\cap B)"],
@@ -241,7 +243,7 @@ test('probability slash autocomplete shows and inserts Unicode or LaTeX via the 
     "\\cap"
   ]
 ];
-  assert.equal(BUILTINS.filter(item => item.category === 'Probability').length, 40);
+  assert.equal(BUILTINS.filter(item => item.category === 'Probability').length, 41);
   for (const [shortcut, plain, latex] of cases) {
     for (const [prefix, settingsOn] of [['', true], ['Inside a sentence: ', true], ['$a + ', true], ['$$\na + ', true], ['$a + ', false]]) {
       let value = prefix + '/' + shortcut, caret;
@@ -261,6 +263,7 @@ test('probability slash autocomplete shows and inserts Unicode or LaTeX via the 
       suggester.context = { ...ctx, editor };
       const [suggestion] = await suggester.getSuggestions(suggester.context);
       assert.equal(suggestion.item.symbol, plain, shortcut);
+      if (shortcut === "n choose k") assert.equal(suggestion.item.name, "Binomial Coefficient");
       const preview = [];
       suggester.renderSuggestion(suggestion, {addClass() {}, createSpan(o) { preview.push(o.text); }});
       assert.equal(preview[0], plain, shortcut);
