@@ -61,6 +61,50 @@ test('probability slash autocomplete shows and inserts Unicode or LaTeX via the 
   const suggester = new SymbolSuggest(plugin);
 
   const cases = [
+    ["probability of complement","P(Aᶜ)","\\Pr(A^{\\mathrm{c}})"],
+    ["pcomplement","P(Aᶜ)","\\Pr(A^{\\mathrm{c}})"],
+    ["joint probability","P(A∩B)","\\Pr(A\\cap B)"],
+    ["joint","P(A∩B)","\\Pr(A\\cap B)"],
+    ["union probability","P(A∪B)","\\Pr(A\\cup B)"],
+    ["unionprob","P(A∪B)","\\Pr(A\\cup B)"],
+    ["mutually exclusive events","P(A∩B) = 0","\\Pr(A\\cap B)=0"],
+    ["disjoint","P(A∩B) = 0","\\Pr(A\\cap B)=0"],
+    ["independence condition","P(A∩B) = P(A)P(B)","\\Pr(A\\cap B)=\\Pr(A)\\Pr(B)"],
+    ["independencerule","P(A∩B) = P(A)P(B)","\\Pr(A\\cap B)=\\Pr(A)\\Pr(B)"],
+    ["exact probability","P(X = x)","\\Pr(X=x)"],
+    ["pointprobability","P(X = x)","\\Pr(X=x)"],
+    ["at or below probability","P(X ≤ x)","\\Pr(X\\leq x)"],
+    ["atmost","P(X ≤ x)","\\Pr(X\\leq x)"],
+    ["at or above probability","P(X ≥ x)","\\Pr(X\\geq x)"],
+    ["atleast","P(X ≥ x)","\\Pr(X\\geq x)"],
+    ["interval probability","P(a ≤ X ≤ b)","\\Pr(a\\leq X\\leq b)"],
+    ["between","P(a ≤ X ≤ b)","\\Pr(a\\leq X\\leq b)"],
+    ["Poisson distribution","X ∼ Poi(λ)","X\\sim\\operatorname{Poi}(\\lambda)"],
+    ["poisson","X ∼ Poi(λ)","X\\sim\\operatorname{Poi}(\\lambda)"],
+    ["Bernoulli distribution","X ∼ Bern(p)","X\\sim\\operatorname{Bern}(p)"],
+    ["bernoulli","X ∼ Bern(p)","X\\sim\\operatorname{Bern}(p)"],
+    ["uniform distribution","X ∼ U(a,b)","X\\sim\\operatorname{U}(a,b)"],
+    ["uniform","X ∼ U(a,b)","X\\sim\\operatorname{U}(a,b)"],
+    ["standard normal distribution","Z ∼ N(0,1)","Z\\sim\\mathcal{N}(0,1)"],
+    ["standardnormal","Z ∼ N(0,1)","Z\\sim\\mathcal{N}(0,1)"],
+    ["lognormal distribution","X ∼ Lognormal(μ,σ²)","X\\sim\\operatorname{Lognormal}(\\mu,\\sigma^{2})"],
+    ["lognormal","X ∼ Lognormal(μ,σ²)","X\\sim\\operatorname{Lognormal}(\\mu,\\sigma^{2})"],
+    ["standard normal CDF","Φ(z)","\\Phi(z)"],
+    ["normalcdf","Φ(z)","\\Phi(z)"],
+    ["standard normal PDF","φ(z)","\\phi(z)"],
+    ["normalpdf","φ(z)","\\phi(z)"],
+    ["correlation coefficient","ρ(X,Y)","\\rho(X,Y)"],
+    ["correlation","ρ(X,Y)","\\rho(X,Y)"],
+    ["event cardinality","#A","\\lvert A\\rvert"],
+    ["cardinality","#A","\\lvert A\\rvert"],
+    ["ordered selections with repetition","nʳ","n^{r}"],
+    ["orderedrepeat","nʳ","n^{r}"],
+    ["combinations with repetition","C(n+r−1,r)","\\binom{n+r-1}{r}"],
+    ["multichoose","C(n+r−1,r)","\\binom{n+r-1}{r}"],
+    ["multinomial coefficient","n!/(n₁!⋯nₖ!)","\\frac{n!}{n_{1}!\\cdots n_{k}!}"],
+    ["multinomial","n!/(n₁!⋯nₖ!)","\\frac{n!}{n_{1}!\\cdots n_{k}!}"],
+    ["circular permutations","(n−1)!","\\left(n-1\\right)!"],
+    ["circularpermutation","(n−1)!","\\left(n-1\\right)!"],
   [
     "probability",
     "P(A)",
@@ -197,7 +241,7 @@ test('probability slash autocomplete shows and inserts Unicode or LaTeX via the 
     "\\cap"
   ]
 ];
-  assert.equal(BUILTINS.filter(item => item.category === 'Probability').length, 18);
+  assert.equal(BUILTINS.filter(item => item.category === 'Probability').length, 40);
   for (const [shortcut, plain, latex] of cases) {
     for (const [prefix, settingsOn] of [['', true], ['Inside a sentence: ', true], ['$a + ', true], ['$$\na + ', true], ['$a + ', false]]) {
       let value = prefix + '/' + shortcut, caret;

@@ -1,0 +1,30 @@
+name: Publish Math Symbols 1.3.0
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/release-1.3.0.yml']
+permissions:
+  contents: write
+jobs:
+  release:
+    if: github.repository == 'tanishdt/obsidian-math-symbols'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Test slash suggestions
+        run: |
+          node --check main.js
+          node --test tests/*.test.cjs
+          node -e 'if (require("./manifest.json").version !== "1.3.0") process.exit(1)'
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh release view 1.3.0 --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then exit 0; fi
+          gh release create 1.3.0 main.js manifest.json styles.css --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "Math Symbols 1.3.0" --latest --notes 'Adds 22 probability and counting entries, including joint and interval probability, common distribution notation, multichoose, multinomial and circular permutations. Existing /npr, /ncr and /factorial shortcuts are unchanged. Normal text and LaTeX modes are both supported.'

@@ -2,7 +2,7 @@
 
 **Type the name, pick the symbol, keep writing.** Start a line with `/therefore` and press Enter for **∴**. Use it inside a math block and the same shortcut inserts `\therefore` instead. Or add your own notation once and give it a shortcut you’ll remember.
 
-Math Symbols gives you **134 built-in entries**, a **searchable symbol picker**, **custom symbols and snippets**, and tools to **turn a line or paragraph into a LaTeX equation**. It inserts notation and templates; it doesn’t calculate the answer.
+Math Symbols gives you **156 built-in entries**, a **searchable symbol picker**, **custom symbols and snippets**, and tools to **turn a line or paragraph into a LaTeX equation**. It inserts notation and templates; it doesn’t calculate the answer.
 
 - [Start here](#start-here)
 - [Add your own symbols](#add-your-own-symbols)
@@ -15,7 +15,11 @@ Math Symbols gives you **134 built-in entries**, a **searchable symbol picker**,
 
 ## Latest release
 
-[1.2.2](https://github.com/tanishdt/obsidian-math-symbols/releases/tag/1.2.2)
+[1.3.0](https://github.com/tanishdt/obsidian-math-symbols/releases/tag/1.3.0)
+
+Added 22 probability and counting entries. Try `/joint`, `/atmost`, `/poisson`, `/multichoose`, `/multinomial` or `/circularpermutation`. The original `/npr`, `/ncr` and `/factorial` still work. Symbols insert as readable text in a normal note, or as LaTeX inside math when enabled.
+
+Previous: [1.2.2](https://github.com/tanishdt/obsidian-math-symbols/releases/tag/1.2.2)
 
 Type `/sqrt`, `/root` or `/√`, then press **Enter** to insert **√**. Inside math, the same shortcuts insert `\sqrt{}` when **Use LaTeX inside math** is on.
 
@@ -303,7 +307,7 @@ Open a category for **every shipped entry**. Type the exact name in the first co
 </details>
 
 <details>
-<summary><strong>Probability</strong> (18)</summary>
+<summary><strong>Probability</strong> (40)</summary>
 
 | Slash shortcut | Plain text | LaTeX inside math | Other search terms |
 |---|---|---|---|
@@ -324,7 +328,29 @@ Open a category for **every shipped entry**. Type the exact name in the first co
 | `/binomial distribution` | `X ∼ Bin(n,p)` | `X\sim\operatorname{Bin}(n,p)` | `binomial`, `bernoullitrials`, `distribution` |
 | `/combinations` | `nCr` | `\binom{n}{r}` | `choose`, `combination`, `ncr`, `binomialcoefficient` |
 | `/permutations` | `nPr` | `{}_{n}P_{r}` | `permutation`, `arrange`, `npr` |
-| `/factorial` | `n!` | `n!` | `factorial`, `counting` |
+| `/factorial` | `n!` | `n!` | `factorial`, `counting`, `factorialnotation` |
+| `/probability of complement` | `P(Aᶜ)` | `\Pr(A^{\mathrm{c}})` | `pcomplement`, `complementrule` |
+| `/joint probability` | `P(A∩B)` | `\Pr(A\cap B)` | `joint`, `both`, `pand`, `intersectionprobability` |
+| `/union probability` | `P(A∪B)` | `\Pr(A\cup B)` | `unionprob`, `por`, `either` |
+| `/mutually exclusive events` | `P(A∩B) = 0` | `\Pr(A\cap B)=0` | `disjoint`, `exclusive`, `impossibleintersection` |
+| `/independence condition` | `P(A∩B) = P(A)P(B)` | `\Pr(A\cap B)=\Pr(A)\Pr(B)` | `independencerule`, `independentproduct` |
+| `/exact probability` | `P(X = x)` | `\Pr(X=x)` | `pointprobability`, `discreteexact` |
+| `/at or below probability` | `P(X ≤ x)` | `\Pr(X\leq x)` | `atmost`, `lefttail`, `lowerprobability`, `cumulativeprobability` |
+| `/at or above probability` | `P(X ≥ x)` | `\Pr(X\geq x)` | `atleast`, `righttail`, `upperprobability` |
+| `/interval probability` | `P(a ≤ X ≤ b)` | `\Pr(a\leq X\leq b)` | `between`, `probabilityrange` |
+| `/Poisson distribution` | `X ∼ Poi(λ)` | `X\sim\operatorname{Poi}(\lambda)` | `poisson`, `countdistribution` |
+| `/Bernoulli distribution` | `X ∼ Bern(p)` | `X\sim\operatorname{Bern}(p)` | `bernoulli`, `binarytrial` |
+| `/uniform distribution` | `X ∼ U(a,b)` | `X\sim\operatorname{U}(a,b)` | `uniform`, `continuousuniform` |
+| `/standard normal distribution` | `Z ∼ N(0,1)` | `Z\sim\mathcal{N}(0,1)` | `standardnormal`, `zdistribution` |
+| `/lognormal distribution` | `X ∼ Lognormal(μ,σ²)` | `X\sim\operatorname{Lognormal}(\mu,\sigma^{2})` | `lognormal`, `lognormaldistribution` |
+| `/standard normal CDF` | `Φ(z)` | `\Phi(z)` | `normalcdf`, `ztable` |
+| `/standard normal PDF` | `φ(z)` | `\phi(z)` | `normalpdf`, `zdensity` |
+| `/correlation coefficient` | `ρ(X,Y)` | `\rho(X,Y)` | `correlation`, `rho`, `xycorrelation` |
+| `/event cardinality` | `#A` | `\lvert A\rvert` | `cardinality`, `countoutcomes`, `eventcount` |
+| `/ordered selections with repetition` | `nʳ` | `n^{r}` | `orderedrepeat`, `repetitionpermutation`, `withreplacementpermutation` |
+| `/combinations with repetition` | `C(n+r−1,r)` | `\binom{n+r-1}{r}` | `multichoose`, `starsandbars`, `combinationwithrepetition`, `nchr` |
+| `/multinomial coefficient` | `n!/(n₁!⋯nₖ!)` | `\frac{n!}{n_{1}!\cdots n_{k}!}` | `multinomial`, `repeateditems`, `distinguishablepermutations` |
+| `/circular permutations` | `(n−1)!` | `\left(n-1\right)!` | `circularpermutation`, `roundtable`, `rotations` |
 
 </details>
 

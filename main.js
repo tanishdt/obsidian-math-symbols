@@ -143,7 +143,29 @@ X ∼ 𝒩(μ,σ²)|normal distribution|X\\sim\\mathcal{N}(\\mu,\\sigma^{2})|nor
 X ∼ Bin(n,p)|binomial distribution|X\\sim\\operatorname{Bin}(n,p)|binomial bernoullitrials distribution
 nCr|combinations|\\binom{n}{r}|choose combination ncr binomialcoefficient
 nPr|permutations|{}_{n}P_{r}|permutation arrange npr
-n!|factorial|n!|factorial counting`,
+n!|factorial|n!|factorial counting factorialnotation
+P(Aᶜ)|probability of complement|\\Pr(A^{\\mathrm{c}})|pcomplement complementrule
+P(A∩B)|joint probability|\\Pr(A\\cap B)|joint both pand intersectionprobability
+P(A∪B)|union probability|\\Pr(A\\cup B)|unionprob por either
+P(A∩B) = 0|mutually exclusive events|\\Pr(A\\cap B)=0|disjoint exclusive impossibleintersection
+P(A∩B) = P(A)P(B)|independence condition|\\Pr(A\\cap B)=\\Pr(A)\\Pr(B)|independencerule independentproduct
+P(X = x)|exact probability|\\Pr(X=x)|pointprobability discreteexact
+P(X ≤ x)|at or below probability|\\Pr(X\\leq x)|atmost lefttail lowerprobability cumulativeprobability
+P(X ≥ x)|at or above probability|\\Pr(X\\geq x)|atleast righttail upperprobability
+P(a ≤ X ≤ b)|interval probability|\\Pr(a\\leq X\\leq b)|between probabilityrange
+X ∼ Poi(λ)|Poisson distribution|X\\sim\\operatorname{Poi}(\\lambda)|poisson countdistribution
+X ∼ Bern(p)|Bernoulli distribution|X\\sim\\operatorname{Bern}(p)|bernoulli binarytrial
+X ∼ U(a,b)|uniform distribution|X\\sim\\operatorname{U}(a,b)|uniform continuousuniform
+Z ∼ N(0,1)|standard normal distribution|Z\\sim\\mathcal{N}(0,1)|standardnormal zdistribution
+X ∼ Lognormal(μ,σ²)|lognormal distribution|X\\sim\\operatorname{Lognormal}(\\mu,\\sigma^{2})|lognormal lognormaldistribution
+Φ(z)|standard normal CDF|\\Phi(z)|normalcdf ztable
+φ(z)|standard normal PDF|\\phi(z)|normalpdf zdensity
+ρ(X,Y)|correlation coefficient|\\rho(X,Y)|correlation rho xycorrelation
+#A|event cardinality|\\lvert A\\rvert|cardinality countoutcomes eventcount
+nʳ|ordered selections with repetition|n^{r}|orderedrepeat repetitionpermutation withreplacementpermutation
+C(n+r−1,r)|combinations with repetition|\\binom{n+r-1}{r}|multichoose starsandbars combinationwithrepetition nchr
+n!/(n₁!⋯nₖ!)|multinomial coefficient|\\frac{n!}{n_{1}!\\cdots n_{k}!}|multinomial repeateditems distinguishablepermutations
+(n−1)!|circular permutations|\\left(n-1\\right)!|circularpermutation roundtable rotations`,
   'Finance': `
 ₹|rupee|\\text{₹}|inr
 $|dollar|\\$|usd
