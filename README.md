@@ -2,7 +2,7 @@
 
 **Type the name, pick the symbol, keep writing.** Start a line with `/therefore` and press Enter for **∴**. Use it inside a math block and the same shortcut inserts `\therefore` instead. Or add your own notation once and give it a shortcut you’ll remember.
 
-Math Symbols gives you **157 built-in entries**, a **searchable symbol picker**, **custom symbols and snippets**, and tools to **turn a line or paragraph into a LaTeX equation**. It inserts notation and templates; it doesn’t calculate the answer.
+Math Symbols gives you **477 built-in entries**, a **searchable symbol picker**, **custom symbols and snippets**, and tools to **turn a line or paragraph into a LaTeX equation**. It inserts notation and templates; it doesn’t calculate the answer.
 
 - [Start here](#start-here)
 - [Add your own symbols](#add-your-own-symbols)
@@ -15,7 +15,11 @@ Math Symbols gives you **157 built-in entries**, a **searchable symbol picker**,
 
 ## Latest release
 
-[1.3.1](https://github.com/tanishdt/obsidian-math-symbols/releases/tag/1.3.1)
+[1.4.0](https://github.com/tanishdt/obsidian-math-symbols/releases/tag/1.4.0)
+
+Added 320 study-ready notation entries for financial returns, benchmarks and index calculations, time value of money, statistics, probability distributions and conditional expectations, hypothesis tests, portfolio risk and return, simulation, and regression/ANOVA. These are notation shortcuts, not a calculator or a reproduced curriculum. Try `/dbar`, `/h0`, `/ha`, `/zcrit`, `/phat`, `/yhat`, `/b1`, `/sse`, `/rsquared`, `/portfolio variance` or `/index divisor`. New defaults appear automatically on upgrade, and an existing custom entry with the same name takes precedence. Search now handles case, spacing, hyphens, underscores, Unicode glyphs and an optional LaTeX backslash in the query (`/\alpha`); exact matches and aliases rank before broader matches, and fuzzy matching is used only when there is no direct match.
+
+Previous: [1.3.1](https://github.com/tanishdt/obsidian-math-symbols/releases/tag/1.3.1)
 
 Type `/n choose k` and choose **Binomial Coefficient** to insert `C(n,k)` in plain text or `\binom{n}{k}` inside math. The existing `/ncr` shortcut is unchanged.
 
@@ -72,7 +76,7 @@ The screenshots below use the plugin’s own menus in a browser demo, not a pers
 
    ![Custom Portfolio return symbol editor with the script R glyph, LaTeX, search keywords, category and Save button](docs/screenshots/custom-symbol-editor.webp)
 
-3. Type `/portfolio return` and choose **Portfolio return**. You get **ℛ** in text, or `\mathcal{R}` inside math. Use letters, numbers, spaces or hyphens in the shortcut name if you want to type it after the slash.
+3. Type `/portfolio return` and choose **Portfolio return**. You get **ℛ** in text, or `\mathcal{R}` inside math. Use letters, numbers, spaces, underscores or hyphens in the shortcut name if you want to type it after the slash.
 4. Return to **Your symbols** to **Edit** or **Delete** an entry. That changes the shortcut, not the text you’ve already inserted in existing notes. The built-in entries stay unchanged.
 
 > For frequently typed notation, use a memorable name and short keywords. For example, `wavg` can be a keyword for a custom **Weighted average** entry.
@@ -97,7 +101,7 @@ $$
 | Create and open in one step | Click the **↗** beside the equation item in the slash dropdown. |
 | Edit an existing display equation | Put the caret inside its `$$...$$` block and click **↗** above it, or run **Math Symbols: Open equation in popup editor**. |
 
-When converting a line or selection, recognized glyphs such as **∴**, **≈**, **α**, **x̄** and **ȳ** are converted to LaTeX. The converter recognizes single Unicode symbols and the marked x/y forms; it isn’t a general converter for pasted, multi-character expressions. For those, use the shortcut directly inside math.
+When converting a line or selection, recognized glyphs such as **∴**, **≈**, **α**, **x̄** and **ȳ** are converted to LaTeX. The converter recognizes single Unicode symbols and marked Latin/Greek letters (for example x̄, d̄, p̂ and β̂); it isn’t a general converter for pasted, multi-character expressions. For those, use the shortcut directly inside math.
 
 ### Equation editor popup
 
@@ -123,7 +127,7 @@ Type LaTeX with a **live rendered preview**. The buttons below insert templates 
 
 Open a category for **every shipped entry**. Type the exact name in the first column to find that entry in the slash dropdown. The last column shows additional indexed search words; broad searches can match more than one entry. The LaTeX column shows the literal notation inserted inside math when enabled (the editor may add a separating space).
 
-**Topics:** Logic · Relations · Operators · Sets · Greek · Arrows · Geometry · Fractions and powers · Statistics · Probability · Finance
+**Topics:** Logic · Relations · Operators · Sets · Greek · Arrows · Geometry · Fractions and powers · Statistics · Probability · Finance · Hypothesis tests · Distributions · Regression · Returns and TVM · Portfolio and risk · Simulation and data
 
 <details>
 <summary><strong>Logic</strong> (12)</summary>
@@ -301,12 +305,56 @@ Open a category for **every shipped entry**. Type the exact name in the first co
 </details>
 
 <details>
-<summary><strong>Statistics</strong> (2)</summary>
+<summary><strong>Statistics</strong> (46)</summary>
 
 | Slash shortcut | Plain text | LaTeX inside math | Other search terms |
 |---|---|---|---|
 | `/x bar` | `x̄` | `\bar{x}` | `xbar`, `x-bar`, `sample`, `mean`, `average` |
 | `/y bar` | `ȳ` | `\bar{y}` | `ybar`, `y-bar`, `sample`, `mean`, `average` |
+| `/hypothesized population mean` | `μ₀` | `\mu_{0}` | `mu0`, `nullmean` |
+| `/population mean one` | `μ₁` | `\mu_{1}` | `mu1`, `mean1`, `firstmean` |
+| `/population mean two` | `μ₂` | `\mu_{2}` | `mu2`, `mean2`, `secondmean` |
+| `/sample standard deviation` | `s` | `s` | `samplestdev`, `samplestandarddeviation` |
+| `/sample variance` | `s²` | `s^{2}` | `samplevariance`, `s2` |
+| `/population variance` | `σ²` | `\sigma^{2}` | `populationvariance`, `sigmasquared` |
+| `/sample size` | `n` | `n` | `samplecount`, `numberofobservations` |
+| `/population size` | `N` | `N` | `populationcount` |
+| `/observation x sub i` | `xᵢ` | `x_{i}` | `xi`, `x-i`, `ithx` |
+| `/observation y sub i` | `yᵢ` | `y_{i}` | `yi`, `y-i`, `ithy` |
+| `/median x` | `x̃` | `\tilde{x}` | `xmedian`, `median` |
+| `/order statistic` | `x₍ₖ₎` | `x_{(k)}` | `orderstatistic`, `kthobservation` |
+| `/first quartile` | `Q₁` | `Q_{1}` | `q1`, `lowerquartile` |
+| `/second quartile` | `Q₂` | `Q_{2}` | `q2`, `medianquartile` |
+| `/third quartile` | `Q₃` | `Q_{3}` | `q3`, `upperquartile` |
+| `/interquartile range` | `IQR` | `\mathrm{IQR}` | `iqr` |
+| `/percentile k` | `Pₖ` | `P_{k}` | `percentile`, `kthpercentile` |
+| `/mean absolute deviation` | `MAD` | `\mathrm{MAD}` | `mad` |
+| `/coefficient of variation` | `CV` | `\mathrm{CV}` | `cv` |
+| `/target downside deviation` | `s_T` | `s_{T}` | `targetsemideviation`, `downsidesd`, `downsidevolatility` |
+| `/sample covariance` | `sₓᵧ` | `s_{xy}` | `sxy`, `samplecov` |
+| `/sample Pearson correlation` | `rₓᵧ` | `r_{xy}` | `rxy`, `pearson`, `linearcorrelation`, `linearassociation` |
+| `/Spearman rank correlation` | `rₛ` | `r_{s}` | `rs`, `spearman`, `rankcorrelation` |
+| `/population correlation` | `ρₓᵧ` | `\rho_{xy}` | `rhoxy`, `populationcorrelation` |
+| `/population covariance` | `σₓᵧ` | `\sigma_{xy}` | `sigmaxy`, `populationcovariance` |
+| `/observation weight` | `wᵢ` | `w_{i}` | `wi`, `weight`, `ithweight` |
+| `/arithmetic mean` | `x̄ₐ` | `\bar{x}_{A}` | `arithmeticmean` |
+| `/geometric mean` | `x̄_G` | `\bar{x}_{G}` | `geometricmean` |
+| `/harmonic mean` | `x̄ₕ` | `\bar{x}_{H}` | `harmonicmean` |
+| `/weighted mean` | `x̄w` | `\bar{x}_{w}` | `weightedmean` |
+| `/first sample mean` | `x̄₁` | `\bar{x}_{1}` | `xbar1`, `meanone` |
+| `/second sample mean` | `x̄₂` | `\bar{x}_{2}` | `xbar2`, `meantwo` |
+| `/first sample variance` | `s₁²` | `s_{1}^{2}` | `s1squared`, `varianceone` |
+| `/second sample variance` | `s₂²` | `s_{2}^{2}` | `s2squared`, `variancetwo` |
+| `/natural logarithm` | `ln(x)` | `\ln(x)` | `ln`, `natural`, `loge` |
+| `/logarithm` | `log(x)` | `\log(x)` | `log`, `logarithm` |
+| `/exponential function` | `eˣ` | `e^{x}` | `exponential`, `exponent` |
+| `/skewness` | `skew` | `\operatorname{Skew}` | `skewness` |
+| `/kurtosis` | `kurt` | `\operatorname{Kurt}` | `kurtosis` |
+| `/excess kurtosis` | `excess kurt` | `\operatorname{Kurt}-3` | `excesskurtosis` |
+| `/population mean` | `μ` | `\mu` | `populationmean`, `popmean` |
+| `/population standard deviation` | `σ` | `\sigma` | `populationstandarddeviation`, `standarddeviation`, `popstdev`, `sigma` |
+| `/hat accent` | `x̂` | `\hat{x}` | `hat`, `circumflex`, `accent`, `estimated` |
+| `/bar accent` | `x̄` | `\bar{x}` | `bar`, `overbar`, `meanaccent` |
 
 </details>
 
@@ -372,7 +420,331 @@ Open a category for **every shipped entry**. Type the exact name in the first co
 
 </details>
 
-**Useful short searches:** `/xbar` and `/ybar` find the two Statistics symbols; `/pmf`, `/pdf`, `/cdf`, `/ncr` and `/npr` find Probability entries. Related event symbols already appear under Sets (`/union`, `/intersection`, `/empty set`) or Greek (`/sample space` finds **Ω**).
+<details>
+<summary><strong>Hypothesis tests</strong> (59)</summary>
+
+| Slash shortcut | Plain text | LaTeX inside math | Other search terms |
+|---|---|---|---|
+| `/null hypothesis` | `H₀` | `H_{0}` | `h0`, `h-zero`, `nullhypothesis` |
+| `/alternative hypothesis` | `Hₐ` | `H_{a}` | `ha`, `h1`, `alternativehypothesis` |
+| `/alternative hypothesis one` | `H₁` | `H_{1}` | `hone`, `alternative1` |
+| `/significance level` | `α` | `\alpha` | `significance`, `typeone`, `typei` |
+| `/Type II error probability` | `β` | `\beta` | `typeii`, `typetwo` |
+| `/statistical power` | `1−β` | `1-\beta` | `power`, `testpower` |
+| `/p value` | `p-value` | `p\text{-value}` | `pvalue`, `significancep` |
+| `/confidence interval` | `CI` | `\mathrm{CI}` | `ci`, `confidenceinterval` |
+| `/confidence level` | `1−α` | `1-\alpha` | `confidencelevel`, `confidencecoefficient` |
+| `/standard error` | `SE` | `\mathrm{SE}` | `se`, `standarderror` |
+| `/standard error of sample mean` | `SE(x̄)` | `\operatorname{SE}(\bar{x})` | `sexbar`, `meanstandarderror` |
+| `/standard error of sample proportion` | `SE(p̂)` | `\operatorname{SE}(\hat{p})` | `sephat`, `proportionstandarderror` |
+| `/degrees of freedom` | `df` | `\mathrm{df}` | `df`, `dof`, `degreesfreedom` |
+| `/single sample degrees of freedom` | `n−1` | `n-1` | `dfonesample` |
+| `/pooled degrees of freedom` | `n₁+n₂−2` | `n_{1}+n_{2}-2` | `dfpooled` |
+| `/first sample size` | `n₁` | `n_{1}` | `n1`, `firstsample` |
+| `/second sample size` | `n₂` | `n_{2}` | `n2`, `secondsample` |
+| `/paired difference` | `dᵢ` | `d_{i}` | `di`, `pairedobservation`, `difference` |
+| `/paired mean difference` | `d̄` | `\bar{d}` | `dbar`, `pairedmean`, `meandifference` |
+| `/population paired mean difference` | `μ_d` | `\mu_{d}` | `mud`, `populationdifference` |
+| `/paired difference standard deviation` | `s_d` | `s_{d}` | `sd-d`, `sdd`, `pairedstdev` |
+| `/paired difference variance` | `s_d²` | `s_{d}^{2}` | `sdvariance`, `sd-squared` |
+| `/standard error of paired differences` | `SE(d̄)` | `\operatorname{SE}(\bar{d})` | `sedbar`, `pairedse` |
+| `/hypothesized difference` | `d₀` | `d_{0}` | `d0`, `nulldifference` |
+| `/pooled sample variance` | `sₚ²` | `s_{p}^{2}` | `sp2`, `pooledvariance` |
+| `/pooled standard deviation` | `sₚ` | `s_{p}` | `sp`, `pooledstdev` |
+| `/sample proportion` | `p̂` | `\hat{p}` | `phat`, `sampleproportion` |
+| `/hypothesized proportion` | `p₀` | `p_{0}` | `p0`, `nullproportion` |
+| `/first sample proportion` | `p̂₁` | `\hat{p}_{1}` | `phat1`, `proportionone` |
+| `/second sample proportion` | `p̂₂` | `\hat{p}_{2}` | `phat2`, `proportiontwo` |
+| `/pooled proportion` | `p̂ₚ` | `\hat{p}_{p}` | `phatp`, `pooledproportion` |
+| `/z test statistic` | `z_stat` | `z_{\mathrm{stat}}` | `zstat`, `zscore`, `z-stat` |
+| `/z critical value` | `z_crit` | `z_{\mathrm{crit}}` | `zcrit`, `z-critical` |
+| `/one sided z critical value` | `z_(1−α)` | `z_{1-\alpha}` | `zonecritical`, `criticalz` |
+| `/two sided z critical value` | `z_(1−α/2)` | `z_{1-\alpha/2}` | `ztwocritical` |
+| `/t test statistic` | `t_stat` | `t_{\mathrm{stat}}` | `tstat`, `t-score`, `t-stat` |
+| `/t critical value` | `t_crit` | `t_{\mathrm{crit}}` | `tcrit`, `t-critical` |
+| `/one sided t critical value` | `t_(1−α,df)` | `t_{1-\alpha,\mathrm{df}}` | `tonecritical` |
+| `/two sided t critical value` | `t_(1−α/2,df)` | `t_{1-\alpha/2,\mathrm{df}}` | `ttwocritical` |
+| `/chi squared statistic` | `χ²` | `\chi^{2}` | `chisquared`, `chisquare`, `chi-square` |
+| `/chi squared critical value` | `χ²_crit` | `\chi^{2}_{\mathrm{crit}}` | `chi2crit`, `chisquarecritical` |
+| `/F test statistic` | `F_stat` | `F_{\mathrm{stat}}` | `fstat`, `f-test` |
+| `/F critical value` | `F_crit` | `F_{\mathrm{crit}}` | `fcrit`, `fcritical` |
+| `/observed frequency` | `Oᵢ` | `O_{i}` | `oi`, `observedcount` |
+| `/expected frequency` | `Eᵢ` | `E_{i}` | `ei`, `expectedcount` |
+| `/rank i` | `Rᵢ` | `R_{i}` | `ri`, `rankstatistic` |
+| `/squared rank difference` | `dᵢ²` | `d_{i}^{2}` | `di2`, `rankdifference` |
+| `/Wilcoxon statistic` | `W` | `W` | `wilcoxon`, `signedrank` |
+| `/Mann Whitney statistic` | `U` | `U` | `mannwhitney`, `ranksum` |
+| `/parameter estimate` | `θ̂` | `\hat{\theta}` | `thetahat`, `estimator` |
+| `/hypothesized parameter` | `θ₀` | `\theta_{0}` | `theta0`, `nullparameter` |
+| `/margin of error` | `ME` | `\mathrm{ME}` | `marginoferror` |
+| `/observed contingency frequency` | `Oᵢⱼ` | `O_{ij}` | `oij`, `observedfrequency`, `contingency` |
+| `/expected contingency frequency` | `Eᵢⱼ` | `E_{ij}` | `eij`, `expectedfrequency`, `contingency` |
+| `/contingency degrees of freedom` | `(R−1)(C−1)` | `(R-1)(C-1)` | `dfindependence`, `contingencydf` |
+| `/variance of paired differences` | `s²_d` | `s_{d}^{2}` | `paireddifferencevariance` |
+| `/estimated sample correlation` | `r̂` | `\hat{r}` | `rhat` |
+| `/Type II error function` | `β(θ)` | `\beta(\theta)` | `betaofparameter`, `typeiierrorfunction` |
+| `/power function` | `π(θ)` | `\pi(\theta)` | `powerfunction` |
+
+</details>
+
+<details>
+<summary><strong>Distributions</strong> (24)</summary>
+
+| Slash shortcut | Plain text | LaTeX inside math | Other search terms |
+|---|---|---|---|
+| `/Student t distribution` | `T ∼ t(df)` | `T\sim t_{\mathrm{df}}` | `studentt`, `tdistribution` |
+| `/chi squared distribution` | `X ∼ χ²(df)` | `X\sim\chi^{2}_{\mathrm{df}}` | `chisquaredistribution`, `chi-square-distribution` |
+| `/F distribution` | `X ∼ F(df₁,df₂)` | `X\sim F_{\mathrm{df}_{1},\mathrm{df}_{2}}` | `fdist`, `fdistribution` |
+| `/logistic distribution` | `X ∼ Logistic(μ,s)` | `X\sim\operatorname{Logistic}(\mu,s)` | `logistic`, `logisticdistribution` |
+| `/failure probability` | `q` | `q` | `failureprobability` |
+| `/scenario probability` | `πᵢ` | `\pi_{i}` | `scenario`, `scenario`, `probabilityweight` |
+| `/prior probability` | `P(A₁)` | `\Pr(A_{1})` | `prior`, `bayesprior` |
+| `/posterior probability` | `P(A₁∣B)` | `\Pr(A_{1}\mid B)` | `posterior`, `bayesposterior` |
+| `/likelihood` | `P(B∣A₁)` | `\Pr(B\mid A_{1})` | `likelihood`, `conditional`, `likelihood` |
+| `/evidence probability` | `P(B)` | `\Pr(B)` | `evidence`, `marginalprobability` |
+| `/inverse CDF` | `F⁻¹(p)` | `F^{-1}(p)` | `inversecdf`, `quantile`, `percentilefunction` |
+| `/inverse standard normal CDF` | `Φ⁻¹(p)` | `\Phi^{-1}(p)` | `inversephi`, `normalquantile` |
+| `/Poisson period mean` | `λt` | `\lambda t` | `poissonmean` |
+| `/log transformed value` | `log X` | `\log X` | `logtransform` |
+| `/simulation draw` | `δᵢ` | `\delta_{i}` | `simulationdraw` |
+| `/resampled observation` | `X*` | `X^{*}` | `bootstrap`, `resampling` |
+| `/conditional mean` | `E(X∣Y)` | `\mathbb{E}(X\mid Y)` | `conditionalmean` |
+| `/conditional variance` | `Var(X∣Y)` | `\operatorname{Var}(X\mid Y)` | `conditionalvariance` |
+| `/conditional covariance` | `Cov(X,Y∣Z)` | `\operatorname{Cov}(X,Y\mid Z)` | `conditionalcovariance` |
+| `/joint mass function` | `p(x,y)` | `p(x,y)` | `jointpmf` |
+| `/joint density function` | `f(x,y)` | `f(x,y)` | `jointpdf` |
+| `/joint distribution function` | `F(x,y)` | `F(x,y)` | `jointcdf` |
+| `/joint CDF notation` | `F_XY` | `F_{XY}` | `fxycdf`, `jointcdfnotation` |
+| `/joint PDF notation` | `f_XY` | `f_{XY}` | `fxypdf`, `jointpdfnotation` |
+
+</details>
+
+<details>
+<summary><strong>Regression</strong> (43)</summary>
+
+| Slash shortcut | Plain text | LaTeX inside math | Other search terms |
+|---|---|---|---|
+| `/predicted dependent variable` | `ŷ` | `\hat{y}` | `yhat`, `y-hat`, `predictedvalue`, `fittedvalue` |
+| `/fitted observation` | `ŷᵢ` | `\hat{y}_{i}` | `yhati`, `fittedobservation` |
+| `/independent variable` | `Xᵢ` | `X_{i}` | `independentvariable`, `explanatoryvariable`, `predictor` |
+| `/dependent variable` | `Yᵢ` | `Y_{i}` | `dependentvariable`, `responsevariable` |
+| `/regression intercept estimate` | `b₀` | `b_{0}` | `b0`, `intercept`, `constant` |
+| `/regression slope estimate` | `b₁` | `b_{1}` | `b1`, `slope`, `slopeestimate` |
+| `/population regression intercept` | `β₀` | `\beta_{0}` | `beta0`, `populationintercept` |
+| `/population regression slope` | `β₁` | `\beta_{1}` | `beta1`, `populationslope` |
+| `/estimated beta` | `β̂` | `\hat{\beta}` | `betahat`, `coefficientestimate` |
+| `/estimated intercept beta` | `β̂₀` | `\hat{\beta}_{0}` | `betahat0` |
+| `/estimated slope beta` | `β̂₁` | `\hat{\beta}_{1}` | `betahat1` |
+| `/regression error term` | `εᵢ` | `\epsilon_{i}` | `epsiloni`, `regressionerror`, `disturbance` |
+| `/regression residual` | `eᵢ` | `e_{i}` | `residual`, `ei`, `regressionresidual` |
+| `/estimated regression error` | `ε̂ᵢ` | `\hat{\epsilon}_{i}` | `epsilonhati` |
+| `/centered x sum of squares` | `Sₓₓ` | `S_{xx}` | `sxx` |
+| `/centered y sum of squares` | `Sᵧᵧ` | `S_{yy}` | `syy` |
+| `/centered cross products` | `Sₓᵧ` | `S_{xy}` | `crossproducts` |
+| `/total sum of squares` | `SST` | `\mathrm{SST}` | `sst`, `tss` |
+| `/regression sum of squares` | `SSR` | `\mathrm{SSR}` | `ssr`, `explainedss` |
+| `/error sum of squares` | `SSE` | `\mathrm{SSE}` | `sse`, `rss`, `residualss` |
+| `/mean square regression` | `MSR` | `\mathrm{MSR}` | `msr` |
+| `/mean square error` | `MSE` | `\mathrm{MSE}` | `mse`, `residualmeansquare` |
+| `/coefficient of determination` | `R²` | `R^{2}` | `rsquared`, `r2`, `determination` |
+| `/adjusted coefficient of determination` | `R̄²` | `\bar{R}^{2}` | `adjustedrsquared`, `adjustedr2` |
+| `/standard error of estimate` | `SEE` | `\mathrm{SEE}` | `see`, `residualstdev` |
+| `/standard error of intercept` | `SE(b₀)` | `\operatorname{SE}(b_{0})` | `seb0`, `interceptse` |
+| `/standard error of slope` | `SE(b₁)` | `\operatorname{SE}(b_{1})` | `seb1`, `slopese` |
+| `/slope t statistic` | `t_b₁` | `t_{b_{1}}` | `tb1`, `slopetest` |
+| `/forecast independent variable` | `X_f` | `X_{f}` | `xf`, `forecastx` |
+| `/predicted response forecast` | `ŷ_f` | `\hat{y}_{f}` | `yhatf`, `predictedresponse` |
+| `/prediction interval` | `PI` | `\mathrm{PI}` | `piinterval`, `predictioninterval` |
+| `/forecast standard error` | `s_f` | `s_{f}` | `sf`, `forecastse` |
+| `/analysis of variance` | `ANOVA` | `\mathrm{ANOVA}` | `anova` |
+| `/ordinary least squares` | `OLS` | `\mathrm{OLS}` | `ols`, `leastsquares` |
+| `/matrix transpose` | `Xᵀ` | `X^{\mathsf{T}}` | `transpose`, `xt` |
+| `/matrix inverse` | `X⁻¹` | `X^{-1}` | `matrixinverse`, `xinverse` |
+| `/coefficient vector` | `β⃗` | `\boldsymbol{\beta}` | `betavector` |
+| `/intercept estimate with hat` | `b̂₀` | `\hat{b}_{0}` | `bhat0` |
+| `/slope estimate with hat` | `b̂₁` | `\hat{b}_{1}` | `bhat1` |
+| `/predicted uppercase dependent variable` | `Ŷ` | `\hat{Y}` | `uppercaseyhat` |
+| `/regression degrees of freedom` | `n−2` | `n-2` | `dfregression` |
+| `/residual standard deviation` | `sₑ` | `s_{e}` | `residualsd` |
+| `/error variance` | `σ_ε²` | `\sigma_{\epsilon}^{2}` | `errorvariance` |
+
+</details>
+
+<details>
+<summary><strong>Returns and TVM</strong> (78)</summary>
+
+| Slash shortcut | Plain text | LaTeX inside math | Other search terms |
+|---|---|---|---|
+| `/present value` | `PV` | `\mathrm{PV}` | `pv`, `presentvalue` |
+| `/future value` | `FV` | `\mathrm{FV}` | `fv`, `futurevalue` |
+| `/periodic payment` | `PMT` | `\mathrm{PMT}` | `pmt`, `annuity`, `cashpayment` |
+| `/cash flow at time t` | `CFₜ` | `CF_{t}` | `cft`, `cashflow` |
+| `/periodic interest rate` | `r` | `r` | `interestrate`, `discountrate` |
+| `/compounding periods per year` | `m` | `m` | `compoundingfrequency` |
+| `/effective annual rate` | `EAR` | `\mathrm{EAR}` | `ear`, `effectiverate` |
+| `/annual percentage rate` | `APR` | `\mathrm{APR}` | `apr`, `nominalrate` |
+| `/number of periods` | `N` | `N` | `numberofperiods`, `periods` |
+| `/discount factor` | `DFₜ` | `DF_{t}` | `dft`, `discountfactor` |
+| `/net present value` | `NPV` | `\mathrm{NPV}` | `npv` |
+| `/internal rate of return` | `IRR` | `\mathrm{IRR}` | `irr`, `moneyweightedreturn` |
+| `/holding period return` | `HPR` | `\mathrm{HPR}` | `hpr` |
+| `/time weighted return` | `TWR` | `\mathrm{TWR}` | `twr`, `timeweighted` |
+| `/money weighted return` | `MWR` | `\mathrm{MWR}` | `mwr`, `dollarweighted` |
+| `/period return` | `Rₜ` | `R_{t}` | `rt`, `periodreturn` |
+| `/annualized return` | `Rₐ` | `R_{A}` | `annualizedreturn` |
+| `/geometric return` | `R_G` | `R_{G}` | `geometricreturn` |
+| `/arithmetic average return` | `R̄` | `\bar{R}` | `arithmeticreturn`, `rbar` |
+| `/continuously compounded return` | `r_cc` | `r_{\mathrm{cc}}` | `rcc`, `continuousreturn`, `logreturn` |
+| `/nominal return` | `R_nom` | `R_{\mathrm{nom}}` | `nominalreturn` |
+| `/real return` | `R_real` | `R_{\mathrm{real}}` | `realreturn` |
+| `/inflation rate` | `π` | `\pi` | `inflationrate`, `inflation` |
+| `/initial price` | `P₀` | `P_{0}` | `pstart`, `price0` |
+| `/ending price` | `Pₜ` | `P_{t}` | `pt`, `priceend` |
+| `/dividend at time t` | `Dₜ` | `D_{t}` | `dividend`, `dt` |
+| `/spot rate t` | `Sₜ` | `S_{t}` | `spotrate`, `spot` |
+| `/implied forward rate` | `f_(t,T)` | `f_{t,T}` | `forwardrate`, `impliedforward` |
+| `/forward price` | `F₀` | `F_{0}` | `forwardprice` |
+| `/growth rate` | `g` | `g` | `growthrate` |
+| `/required return on equity` | `Rₑ` | `R_{e}` | `re`, `requiredreturn`, `costofequity` |
+| `/gross return` | `R_gross` | `R_{\mathrm{gross}}` | `grossreturn` |
+| `/net return` | `R_net` | `R_{\mathrm{net}}` | `netreturn` |
+| `/after tax return` | `R_AT` | `R_{\mathrm{AT}}` | `aftertaxreturn` |
+| `/excess return` | `R_excess` | `R_{\mathrm{excess}}` | `excessreturn` |
+| `/leveraged return` | `R_Lvg` | `R_{\mathrm{Lvg}}` | `leveragedreturn`, `leverage` |
+| `/tax rate` | `τ_tax` | `\tau_{\mathrm{tax}}` | `taxrate` |
+| `/initial investment value` | `V₀` | `V_{0}` | `value0`, `initialinvestment` |
+| `/investment value at time t` | `Vₜ` | `V_{t}` | `valuet`, `investmentvalue` |
+| `/base index value` | `I₀` | `I_{0}` | `indexbase` |
+| `/index level at time t` | `Iₜ` | `I_{t}` | `indexlevel`, `indext` |
+| `/index divisor` | `D_idx` | `D_{\mathrm{idx}}` | `indexdivisor`, `divisor` |
+| `/index security quantity` | `Qᵢ` | `Q_{i}` | `qi`, `indexshares` |
+| `/security price` | `Pᵢ` | `P_{i}` | `securityprice`, `indexprice` |
+| `/security market capitalization` | `Mᵢ` | `M_{i}` | `marketcapitalization` |
+| `/free float factor` | `FFᵢ` | `FF_{i}` | `freefloat`, `floatadjustment` |
+| `/index return` | `R_idx` | `R_{\mathrm{idx}}` | `indexreturn` |
+| `/price return` | `PR` | `\mathrm{PR}` | `pricereturn` |
+| `/total return index` | `TR_idx` | `\mathrm{TR}_{\mathrm{idx}}` | `totalreturnindex` |
+| `/active return` | `R_active` | `R_{\mathrm{active}}` | `activereturn` |
+| `/current dividend` | `D₀` | `D_{0}` | `d0div`, `currentdividend` |
+| `/next dividend` | `D₁` | `D_{1}` | `d1div`, `nextdividend` |
+| `/terminal value` | `Vₙ` | `V_{n}` | `terminalvalue` |
+| `/coupon payment` | `C` | `C` | `coupon`, `bondcoupon` |
+| `/bond principal` | `FV_b` | `\mathrm{FV}_{b}` | `bondprincipal`, `facevalue`, `parvalue` |
+| `/yield to maturity` | `YTM` | `\mathrm{YTM}` | `ytm`, `yield` |
+| `/periodic discount rate` | `r_p` | `r_{p}` | `periodicrate` |
+| `/current spot price` | `S₀` | `S_{0}` | `s0`, `spotprice` |
+| `/return on levered equity` | `R_lev` | `R_{\mathrm{lev}}` | `returnonleveredequity` |
+| `/debt to equity` | `D/E` | `\mathrm{D/E}` | `debttoequity`, `gearing` |
+| `/up state option value` | `Cᵤ` | `C_{u}` | `cu`, `optionup` |
+| `/down state option value` | `C_d` | `C_{d}` | `cd`, `optiondown` |
+| `/up state underlying price` | `Sᵤ` | `S_{u}` | `su`, `stockup` |
+| `/down state underlying price` | `S_d` | `S_{d}` | `sd`, `stockdown` |
+| `/risk neutral probability` | `q*` | `q^{*}` | `riskneutral`, `probabilityq` |
+| `/binomial up factor` | `u` | `u` | `upfactor`, `binomialup` |
+| `/binomial down factor` | `d` | `d` | `downfactor`, `binomialdown` |
+| `/option delta` | `Δ_option` | `\Delta_{\mathrm{option}}` | `optiondelta`, `hedgeratio` |
+| `/zero rate at maturity m` | `zₘ` | `z_{m}` | `zm`, `zeroratem` |
+| `/zero rate at maturity n` | `zₙ` | `z_{n}` | `zn`, `zeroraten` |
+| `/forward rate between maturities` | `f_(m,n)` | `f_{m,n}` | `fmn`, `forwardratemn` |
+| `/domestic per foreign spot quote` | `S_(d/f)` | `S_{d/f}` | `sdf`, `fxspot`, `exchangerate` |
+| `/domestic per foreign forward quote` | `F_(d/f)` | `F_{d/f}` | `fdf`, `fxforward` |
+| `/domestic interest rate` | `r_d` | `r_{d}` | `rd`, `domesticrate` |
+| `/foreign interest rate` | `r_f` | `r_{f}` | `foreignrate`, `rf` |
+| `/profit or loss` | `P/L` | `\mathrm{P/L}` | `profitloss`, `pnl` |
+| `/free float fraction` | `fᵢ` | `f_{i}` | `fi`, `freefloatfraction` |
+| `/volatility scaled by time` | `σ√t` | `\sigma\sqrt{t}` | `volatilityscaling` |
+
+</details>
+
+<details>
+<summary><strong>Portfolio and risk</strong> (46)</summary>
+
+| Slash shortcut | Plain text | LaTeX inside math | Other search terms |
+|---|---|---|---|
+| `/portfolio return` | `Rₚ` | `R_{p}` | `rp`, `portfolioreturn` |
+| `/expected portfolio return` | `E(Rₚ)` | `\mathbb{E}(R_{p})` | `erport`, `expectedportfolio` |
+| `/risk free rate` | `R_f` | `R_{f}` | `rf`, `riskfree` |
+| `/market return` | `Rₘ` | `R_{m}` | `rm`, `marketreturn` |
+| `/expected market return` | `E(Rₘ)` | `\mathbb{E}(R_{m})` | `erm`, `expectedmarket` |
+| `/individual asset return` | `Rᵢ` | `R_{i}` | `assetreturn`, `individualreturn` |
+| `/benchmark return` | `R_b` | `R_{b}` | `benchmarkreturn`, `benchmark` |
+| `/portfolio standard deviation` | `σₚ` | `\sigma_{p}` | `sigmap`, `portfoliorisk` |
+| `/portfolio variance` | `σₚ²` | `\sigma_{p}^{2}` | `portfolio`, `varianceport` |
+| `/market standard deviation` | `σₘ` | `\sigma_{m}` | `sigmam`, `marketrisk` |
+| `/asset standard deviation` | `σᵢ` | `\sigma_{i}` | `sigmai`, `assetstdev` |
+| `/asset variance` | `σᵢ²` | `\sigma_{i}^{2}` | `sigmai2`, `assetvariance` |
+| `/asset covariance` | `σᵢⱼ` | `\sigma_{ij}` | `sigmaij`, `assetcovariance`, `covij` |
+| `/asset correlation` | `ρᵢⱼ` | `\rho_{ij}` | `rhoij`, `assetcorrelation` |
+| `/covariance matrix` | `Σ` | `\boldsymbol{\Sigma}` | `covariancematrix` |
+| `/portfolio weight` | `wₚ` | `w_{p}` | `wp`, `portfolioweight` |
+| `/asset A weight` | `w_A` | `w_{A}` | `wa`, `assetaweight` |
+| `/asset B weight` | `w_B` | `w_{B}` | `wb`, `assetbweight` |
+| `/weight vector` | `w⃗` | `\boldsymbol{w}` | `weightvector` |
+| `/minimum variance portfolio weight` | `w_MVP` | `w_{\mathrm{MVP}}` | `mvp`, `minimumvariance` |
+| `/minimum variance portfolio` | `MVP` | `\mathrm{MVP}` | `minimumvarianceportfolio` |
+| `/capital allocation line` | `CAL` | `\mathrm{CAL}` | `cal`, `capitalallocationline` |
+| `/capital market line` | `CML` | `\mathrm{CML}` | `cml`, `capitalmarketline` |
+| `/security market line` | `SML` | `\mathrm{SML}` | `sml`, `securitymarketline` |
+| `/capital asset pricing model` | `CAPM` | `\mathrm{CAPM}` | `capm` |
+| `/asset market beta` | `βᵢ` | `\beta_{i}` | `betai`, `assetbeta` |
+| `/portfolio beta` | `βₚ` | `\beta_{p}` | `betap`, `portfoliobeta` |
+| `/portfolio alpha` | `αₚ` | `\alpha_{p}` | `alphap`, `jensenalpha` |
+| `/Sharpe ratio` | `SR` | `\mathrm{SR}` | `sharperatio`, `sharpe` |
+| `/safety first ratio` | `SF` | `\mathrm{SF}` | `safetyfirst`, `roy` |
+| `/minimum acceptable return` | `R_L` | `R_{L}` | `mar`, `minimumreturn` |
+| `/tracking error` | `TE` | `\mathrm{TE}` | `trackingerror` |
+| `/information ratio` | `IR` | `\mathrm{IR}` | `informationratio` |
+| `/Treynor ratio` | `TR` | `\mathrm{TR}` | `treynor` |
+| `/value at risk` | `VaR` | `\mathrm{VaR}` | `varrisk`, `valueatrisk` |
+| `/expected shortfall` | `ES` | `\mathrm{ES}` | `expectedshortfall`, `cvar` |
+| `/risk aversion coefficient` | `A` | `A` | `riskaversion` |
+| `/portfolio utility` | `Uₚ` | `U_{p}` | `portfolioutility`, `utility` |
+| `/risky portfolio allocation` | `y` | `y` | `riskyallocation`, `allocation` |
+| `/risk free allocation` | `1−y` | `1-y` | `riskfreeallocation` |
+| `/expected asset return` | `E(Rᵢ)` | `\mathbb{E}(R_{i})` | `expectedassetreturn` |
+| `/market risk premium` | `RPₘ` | `RP_{m}` | `riskpremium`, `marketriskpremium` |
+| `/risk free asset weight` | `w_rf` | `w_{\mathrm{rf}}` | `riskfreeweight` |
+| `/portfolio variance operator` | `V(Rₚ)` | `\operatorname{Var}(R_{p})` | `varportfolio` |
+| `/return volatility` | `σ_R` | `\sigma_{R}` | `returnvolatility` |
+| `/conditional value at risk` | `CVaR` | `\mathrm{CVaR}` | `conditionalvar` |
+
+</details>
+
+<details>
+<summary><strong>Simulation and data</strong> (26)</summary>
+
+| Slash shortcut | Plain text | LaTeX inside math | Other search terms |
+|---|---|---|---|
+| `/number of bootstrap replicates` | `B` | `B` | `replicates`, `bootstrapcount` |
+| `/number of simulations` | `M` | `M` | `simulations`, `montecarlo` |
+| `/bootstrap sample mean` | `x̄*` | `\bar{x}^{*}` | `bootstrapmean` |
+| `/random number generator` | `RNG` | `\mathrm{RNG}` | `rng`, `randomdraw` |
+| `/uniform random draw` | `U(0,1)` | `\operatorname{U}(0,1)` | `uniformdraw` |
+| `/time series observation` | `xₜ` | `x_{t}` | `xt`, `time-series` |
+| `/change in variable` | `Δx` | `\Delta x` | `deltax`, `firstdifference` |
+| `/log difference` | `Δ ln x` | `\Delta\ln x` | `logdifference` |
+| `/data matrix` | `X` | `\mathbf{X}` | `datamatrix` |
+| `/dataset` | `D` | `\mathcal{D}` | `dataset` |
+| `/identity matrix` | `I` | `\mathbf{I}` | `identitymatrix` |
+| `/horizontal ellipsis` | `⋯` | `\cdots` | `cdots`, `ellipsis` |
+| `/vertical ellipsis` | `⋮` | `\vdots` | `vdots` |
+| `/subscript zero` | `₀` | `_{0}` | `subscript0` |
+| `/subscript three` | `₃` | `_{3}` | `subscript3` |
+| `/subscript four` | `₄` | `_{4}` | `subscript4` |
+| `/subscript i` | `ᵢ` | `_{i}` | `subscripti` |
+| `/subscript j` | `ⱼ` | `_{j}` | `subscriptj` |
+| `/simulation time step` | `Δt` | `\Delta t` | `deltat`, `timestep` |
+| `/Wiener process` | `Wₜ` | `W_{t}` | `wt`, `brownian` |
+| `/Brownian increment` | `dWₜ` | `dW_{t}` | `dwt`, `wienerincrement` |
+| `/asset price increment` | `dSₜ` | `dS_{t}` | `dst`, `priceincrement` |
+| `/mean scaled by time` | `μΔt` | `\mu\Delta t` | `meandrift`, `timescale` |
+| `/volatility of time step` | `σ√Δt` | `\sigma\sqrt{\Delta t}` | `diffusion` |
+| `/standard normal random draw` | `Zᵢ` | `Z_{i}` | `zi`, `standardnormalsimulation` |
+| `/geometric Brownian motion` | `GBM` | `\mathrm{GBM}` | `gbm`, `brownianmotion` |
+
+</details>
+
+**Useful short searches:** `/xbar` and `/ybar` find the original Statistics mean symbols; `/dbar`, `/phat`, `/h0`, `/ha`, `/zcrit`, `/chisquare`, `/yhat`, `/betahat`, `/rsquared`, `/sse` find CFA Quant notation; `/pmf`, `/pdf`, `/cdf`, `/ncr` and `/npr` find Probability entries. Related event symbols already appear under Sets (`/union`, `/intersection`, `/empty set`) or Greek (`/sample space` finds **Ω**).
 
 ## Commands and hotkeys
 

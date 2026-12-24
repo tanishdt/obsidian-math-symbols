@@ -124,7 +124,51 @@ const RAW = {
 ₂|subscript two|_2|`,
   'Statistics': `
 x̄|x bar|\\bar{x}|xbar x-bar sample mean average
-ȳ|y bar|\\bar{y}|ybar y-bar sample mean average`,
+ȳ|y bar|\\bar{y}|ybar y-bar sample mean average
+μ₀|hypothesized population mean|\\mu_{0}|mu0 nullmean
+μ₁|population mean one|\\mu_{1}|mu1 mean1 firstmean
+μ₂|population mean two|\\mu_{2}|mu2 mean2 secondmean
+s|sample standard deviation|s|samplestdev samplestandarddeviation
+s²|sample variance|s^{2}|samplevariance s2
+σ²|population variance|\\sigma^{2}|populationvariance sigmasquared
+n|sample size|n|samplecount numberofobservations
+N|population size|N|populationcount
+xᵢ|observation x sub i|x_{i}|xi x-i ithx
+yᵢ|observation y sub i|y_{i}|yi y-i ithy
+x̃|median x|\\tilde{x}|xmedian median
+x₍ₖ₎|order statistic|x_{(k)}|orderstatistic kthobservation
+Q₁|first quartile|Q_{1}|q1 lowerquartile
+Q₂|second quartile|Q_{2}|q2 medianquartile
+Q₃|third quartile|Q_{3}|q3 upperquartile
+IQR|interquartile range|\\mathrm{IQR}|iqr
+Pₖ|percentile k|P_{k}|percentile kthpercentile
+MAD|mean absolute deviation|\\mathrm{MAD}|mad
+CV|coefficient of variation|\\mathrm{CV}|cv
+s_T|target downside deviation|s_{T}|targetsemideviation downsidesd downsidevolatility
+sₓᵧ|sample covariance|s_{xy}|sxy samplecov
+rₓᵧ|sample Pearson correlation|r_{xy}|rxy pearson linearcorrelation linearassociation
+rₛ|Spearman rank correlation|r_{s}|rs spearman rankcorrelation
+ρₓᵧ|population correlation|\\rho_{xy}|rhoxy populationcorrelation
+σₓᵧ|population covariance|\\sigma_{xy}|sigmaxy populationcovariance
+wᵢ|observation weight|w_{i}|wi weight ithweight
+x̄ₐ|arithmetic mean|\\bar{x}_{A}|arithmeticmean
+x̄_G|geometric mean|\\bar{x}_{G}|geometricmean
+x̄ₕ|harmonic mean|\\bar{x}_{H}|harmonicmean
+x̄w|weighted mean|\\bar{x}_{w}|weightedmean
+x̄₁|first sample mean|\\bar{x}_{1}|xbar1 meanone
+x̄₂|second sample mean|\\bar{x}_{2}|xbar2 meantwo
+s₁²|first sample variance|s_{1}^{2}|s1squared varianceone
+s₂²|second sample variance|s_{2}^{2}|s2squared variancetwo
+ln(x)|natural logarithm|\\ln(x)|ln natural loge
+log(x)|logarithm|\\log(x)|log logarithm
+eˣ|exponential function|e^{x}|exponential exponent
+skew|skewness|\\operatorname{Skew}|skewness
+kurt|kurtosis|\\operatorname{Kurt}|kurtosis
+excess kurt|excess kurtosis|\\operatorname{Kurt}-3|excesskurtosis
+μ|population mean|\\mu|populationmean popmean
+σ|population standard deviation|\\sigma|populationstandarddeviation standarddeviation popstdev sigma
+x̂|hat accent|\\hat{x}|hat circumflex accent estimated
+x̄|bar accent|\\bar{x}|bar overbar meanaccent`,
   'Probability': `
 P(A)|probability|\\Pr(A)|event chance probability notation
 P(A∣B)|conditional probability|\\Pr(A\\mid B)|conditional given pconditional
@@ -172,7 +216,289 @@ n!/(n₁!⋯nₖ!)|multinomial coefficient|\\frac{n!}{n_{1}!\\cdots n_{k}!}|mult
 $|dollar|\\$|usd
 €|euro|\\text{€}|eur
 £|pound|\\pounds|gbp
-¥|yen|\\yen|jpy yuan`
+¥|yen|\\yen|jpy yuan`,
+  'Hypothesis tests': `
+H₀|null hypothesis|H_{0}|h0 h-zero nullhypothesis
+Hₐ|alternative hypothesis|H_{a}|ha h1 alternativehypothesis
+H₁|alternative hypothesis one|H_{1}|hone alternative1
+α|significance level|\\alpha|significance typeone typei
+β|Type II error probability|\\beta|typeii typetwo
+1−β|statistical power|1-\\beta|power testpower
+p-value|p value|p\\text{-value}|pvalue significancep
+CI|confidence interval|\\mathrm{CI}|ci confidenceinterval
+1−α|confidence level|1-\\alpha|confidencelevel confidencecoefficient
+SE|standard error|\\mathrm{SE}|se standarderror
+SE(x̄)|standard error of sample mean|\\operatorname{SE}(\\bar{x})|sexbar meanstandarderror
+SE(p̂)|standard error of sample proportion|\\operatorname{SE}(\\hat{p})|sephat proportionstandarderror
+df|degrees of freedom|\\mathrm{df}|df dof degreesfreedom
+n−1|single sample degrees of freedom|n-1|dfonesample
+n₁+n₂−2|pooled degrees of freedom|n_{1}+n_{2}-2|dfpooled
+n₁|first sample size|n_{1}|n1 firstsample
+n₂|second sample size|n_{2}|n2 secondsample
+dᵢ|paired difference|d_{i}|di pairedobservation difference
+d̄|paired mean difference|\\bar{d}|dbar pairedmean meandifference
+μ_d|population paired mean difference|\\mu_{d}|mud populationdifference
+s_d|paired difference standard deviation|s_{d}|sd-d sdd pairedstdev
+s_d²|paired difference variance|s_{d}^{2}|sdvariance sd-squared
+SE(d̄)|standard error of paired differences|\\operatorname{SE}(\\bar{d})|sedbar pairedse
+d₀|hypothesized difference|d_{0}|d0 nulldifference
+sₚ²|pooled sample variance|s_{p}^{2}|sp2 pooledvariance
+sₚ|pooled standard deviation|s_{p}|sp pooledstdev
+p̂|sample proportion|\\hat{p}|phat sampleproportion
+p₀|hypothesized proportion|p_{0}|p0 nullproportion
+p̂₁|first sample proportion|\\hat{p}_{1}|phat1 proportionone
+p̂₂|second sample proportion|\\hat{p}_{2}|phat2 proportiontwo
+p̂ₚ|pooled proportion|\\hat{p}_{p}|phatp pooledproportion
+z_stat|z test statistic|z_{\\mathrm{stat}}|zstat zscore z-stat
+z_crit|z critical value|z_{\\mathrm{crit}}|zcrit z-critical
+z_(1−α)|one sided z critical value|z_{1-\\alpha}|zonecritical criticalz
+z_(1−α/2)|two sided z critical value|z_{1-\\alpha/2}|ztwocritical
+t_stat|t test statistic|t_{\\mathrm{stat}}|tstat t-score t-stat
+t_crit|t critical value|t_{\\mathrm{crit}}|tcrit t-critical
+t_(1−α,df)|one sided t critical value|t_{1-\\alpha,\\mathrm{df}}|tonecritical
+t_(1−α/2,df)|two sided t critical value|t_{1-\\alpha/2,\\mathrm{df}}|ttwocritical
+χ²|chi squared statistic|\\chi^{2}|chisquared chisquare chi-square
+χ²_crit|chi squared critical value|\\chi^{2}_{\\mathrm{crit}}|chi2crit chisquarecritical
+F_stat|F test statistic|F_{\\mathrm{stat}}|fstat f-test
+F_crit|F critical value|F_{\\mathrm{crit}}|fcrit fcritical
+Oᵢ|observed frequency|O_{i}|oi observedcount
+Eᵢ|expected frequency|E_{i}|ei expectedcount
+Rᵢ|rank i|R_{i}|ri rankstatistic
+dᵢ²|squared rank difference|d_{i}^{2}|di2 rankdifference
+W|Wilcoxon statistic|W|wilcoxon signedrank
+U|Mann Whitney statistic|U|mannwhitney ranksum
+θ̂|parameter estimate|\\hat{\\theta}|thetahat estimator
+θ₀|hypothesized parameter|\\theta_{0}|theta0 nullparameter
+ME|margin of error|\\mathrm{ME}|marginoferror
+Oᵢⱼ|observed contingency frequency|O_{ij}|oij observedfrequency contingency
+Eᵢⱼ|expected contingency frequency|E_{ij}|eij expectedfrequency contingency
+(R−1)(C−1)|contingency degrees of freedom|(R-1)(C-1)|dfindependence contingencydf
+s²_d|variance of paired differences|s_{d}^{2}|paireddifferencevariance
+r̂|estimated sample correlation|\\hat{r}|rhat
+β(θ)|Type II error function|\\beta(\\theta)|betaofparameter typeiierrorfunction
+π(θ)|power function|\\pi(\\theta)|powerfunction`,
+  'Distributions': `
+T ∼ t(df)|Student t distribution|T\\sim t_{\\mathrm{df}}|studentt tdistribution
+X ∼ χ²(df)|chi squared distribution|X\\sim\\chi^{2}_{\\mathrm{df}}|chisquaredistribution chi-square-distribution
+X ∼ F(df₁,df₂)|F distribution|X\\sim F_{\\mathrm{df}_{1},\\mathrm{df}_{2}}|fdist fdistribution
+X ∼ Logistic(μ,s)|logistic distribution|X\\sim\\operatorname{Logistic}(\\mu,s)|logistic logisticdistribution
+q|failure probability|q|failureprobability
+πᵢ|scenario probability|\\pi_{i}|scenario scenario probabilityweight
+P(A₁)|prior probability|\\Pr(A_{1})|prior bayesprior
+P(A₁∣B)|posterior probability|\\Pr(A_{1}\\mid B)|posterior bayesposterior
+P(B∣A₁)|likelihood|\\Pr(B\\mid A_{1})|likelihood conditional likelihood
+P(B)|evidence probability|\\Pr(B)|evidence marginalprobability
+F⁻¹(p)|inverse CDF|F^{-1}(p)|inversecdf quantile percentilefunction
+Φ⁻¹(p)|inverse standard normal CDF|\\Phi^{-1}(p)|inversephi normalquantile
+λt|Poisson period mean|\\lambda t|poissonmean
+log X|log transformed value|\\log X|logtransform
+δᵢ|simulation draw|\\delta_{i}|simulationdraw
+X*|resampled observation|X^{*}|bootstrap resampling
+E(X∣Y)|conditional mean|\\mathbb{E}(X\\mid Y)|conditionalmean
+Var(X∣Y)|conditional variance|\\operatorname{Var}(X\\mid Y)|conditionalvariance
+Cov(X,Y∣Z)|conditional covariance|\\operatorname{Cov}(X,Y\\mid Z)|conditionalcovariance
+p(x,y)|joint mass function|p(x,y)|jointpmf
+f(x,y)|joint density function|f(x,y)|jointpdf
+F(x,y)|joint distribution function|F(x,y)|jointcdf
+F_XY|joint CDF notation|F_{XY}|fxycdf jointcdfnotation
+f_XY|joint PDF notation|f_{XY}|fxypdf jointpdfnotation`,
+  'Regression': `
+ŷ|predicted dependent variable|\\hat{y}|yhat y-hat predictedvalue fittedvalue
+ŷᵢ|fitted observation|\\hat{y}_{i}|yhati fittedobservation
+Xᵢ|independent variable|X_{i}|independentvariable explanatoryvariable predictor
+Yᵢ|dependent variable|Y_{i}|dependentvariable responsevariable
+b₀|regression intercept estimate|b_{0}|b0 intercept constant
+b₁|regression slope estimate|b_{1}|b1 slope slopeestimate
+β₀|population regression intercept|\\beta_{0}|beta0 populationintercept
+β₁|population regression slope|\\beta_{1}|beta1 populationslope
+β̂|estimated beta|\\hat{\\beta}|betahat coefficientestimate
+β̂₀|estimated intercept beta|\\hat{\\beta}_{0}|betahat0
+β̂₁|estimated slope beta|\\hat{\\beta}_{1}|betahat1
+εᵢ|regression error term|\\epsilon_{i}|epsiloni regressionerror disturbance
+eᵢ|regression residual|e_{i}|residual ei regressionresidual
+ε̂ᵢ|estimated regression error|\\hat{\\epsilon}_{i}|epsilonhati
+Sₓₓ|centered x sum of squares|S_{xx}|sxx
+Sᵧᵧ|centered y sum of squares|S_{yy}|syy
+Sₓᵧ|centered cross products|S_{xy}|crossproducts
+SST|total sum of squares|\\mathrm{SST}|sst tss
+SSR|regression sum of squares|\\mathrm{SSR}|ssr explainedss
+SSE|error sum of squares|\\mathrm{SSE}|sse rss residualss
+MSR|mean square regression|\\mathrm{MSR}|msr
+MSE|mean square error|\\mathrm{MSE}|mse residualmeansquare
+R²|coefficient of determination|R^{2}|rsquared r2 determination
+R̄²|adjusted coefficient of determination|\\bar{R}^{2}|adjustedrsquared adjustedr2
+SEE|standard error of estimate|\\mathrm{SEE}|see residualstdev
+SE(b₀)|standard error of intercept|\\operatorname{SE}(b_{0})|seb0 interceptse
+SE(b₁)|standard error of slope|\\operatorname{SE}(b_{1})|seb1 slopese
+t_b₁|slope t statistic|t_{b_{1}}|tb1 slopetest
+X_f|forecast independent variable|X_{f}|xf forecastx
+ŷ_f|predicted response forecast|\\hat{y}_{f}|yhatf predictedresponse
+PI|prediction interval|\\mathrm{PI}|piinterval predictioninterval
+s_f|forecast standard error|s_{f}|sf forecastse
+ANOVA|analysis of variance|\\mathrm{ANOVA}|anova
+OLS|ordinary least squares|\\mathrm{OLS}|ols leastsquares
+Xᵀ|matrix transpose|X^{\\mathsf{T}}|transpose xt
+X⁻¹|matrix inverse|X^{-1}|matrixinverse xinverse
+β⃗|coefficient vector|\\boldsymbol{\\beta}|betavector
+b̂₀|intercept estimate with hat|\\hat{b}_{0}|bhat0
+b̂₁|slope estimate with hat|\\hat{b}_{1}|bhat1
+Ŷ|predicted uppercase dependent variable|\\hat{Y}|uppercaseyhat
+n−2|regression degrees of freedom|n-2|dfregression
+sₑ|residual standard deviation|s_{e}|residualsd
+σ_ε²|error variance|\\sigma_{\\epsilon}^{2}|errorvariance`,
+  'Returns and TVM': `
+PV|present value|\\mathrm{PV}|pv presentvalue
+FV|future value|\\mathrm{FV}|fv futurevalue
+PMT|periodic payment|\\mathrm{PMT}|pmt annuity cashpayment
+CFₜ|cash flow at time t|CF_{t}|cft cashflow
+r|periodic interest rate|r|interestrate discountrate
+m|compounding periods per year|m|compoundingfrequency
+EAR|effective annual rate|\\mathrm{EAR}|ear effectiverate
+APR|annual percentage rate|\\mathrm{APR}|apr nominalrate
+N|number of periods|N|numberofperiods periods
+DFₜ|discount factor|DF_{t}|dft discountfactor
+NPV|net present value|\\mathrm{NPV}|npv
+IRR|internal rate of return|\\mathrm{IRR}|irr moneyweightedreturn
+HPR|holding period return|\\mathrm{HPR}|hpr
+TWR|time weighted return|\\mathrm{TWR}|twr timeweighted
+MWR|money weighted return|\\mathrm{MWR}|mwr dollarweighted
+Rₜ|period return|R_{t}|rt periodreturn
+Rₐ|annualized return|R_{A}|annualizedreturn
+R_G|geometric return|R_{G}|geometricreturn
+R̄|arithmetic average return|\\bar{R}|arithmeticreturn rbar
+r_cc|continuously compounded return|r_{\\mathrm{cc}}|rcc continuousreturn logreturn
+R_nom|nominal return|R_{\\mathrm{nom}}|nominalreturn
+R_real|real return|R_{\\mathrm{real}}|realreturn
+π|inflation rate|\\pi|inflationrate inflation
+P₀|initial price|P_{0}|pstart price0
+Pₜ|ending price|P_{t}|pt priceend
+Dₜ|dividend at time t|D_{t}|dividend dt
+Sₜ|spot rate t|S_{t}|spotrate spot
+f_(t,T)|implied forward rate|f_{t,T}|forwardrate impliedforward
+F₀|forward price|F_{0}|forwardprice
+g|growth rate|g|growthrate
+Rₑ|required return on equity|R_{e}|re requiredreturn costofequity
+R_gross|gross return|R_{\\mathrm{gross}}|grossreturn
+R_net|net return|R_{\\mathrm{net}}|netreturn
+R_AT|after tax return|R_{\\mathrm{AT}}|aftertaxreturn
+R_excess|excess return|R_{\\mathrm{excess}}|excessreturn
+R_Lvg|leveraged return|R_{\\mathrm{Lvg}}|leveragedreturn leverage
+τ_tax|tax rate|\\tau_{\\mathrm{tax}}|taxrate
+V₀|initial investment value|V_{0}|value0 initialinvestment
+Vₜ|investment value at time t|V_{t}|valuet investmentvalue
+I₀|base index value|I_{0}|indexbase
+Iₜ|index level at time t|I_{t}|indexlevel indext
+D_idx|index divisor|D_{\\mathrm{idx}}|indexdivisor divisor
+Qᵢ|index security quantity|Q_{i}|qi indexshares
+Pᵢ|security price|P_{i}|securityprice indexprice
+Mᵢ|security market capitalization|M_{i}|marketcapitalization
+FFᵢ|free float factor|FF_{i}|freefloat floatadjustment
+R_idx|index return|R_{\\mathrm{idx}}|indexreturn
+PR|price return|\\mathrm{PR}|pricereturn
+TR_idx|total return index|\\mathrm{TR}_{\\mathrm{idx}}|totalreturnindex
+R_active|active return|R_{\\mathrm{active}}|activereturn
+D₀|current dividend|D_{0}|d0div currentdividend
+D₁|next dividend|D_{1}|d1div nextdividend
+Vₙ|terminal value|V_{n}|terminalvalue
+C|coupon payment|C|coupon bondcoupon
+FV_b|bond principal|\\mathrm{FV}_{b}|bondprincipal facevalue parvalue
+YTM|yield to maturity|\\mathrm{YTM}|ytm yield
+r_p|periodic discount rate|r_{p}|periodicrate
+S₀|current spot price|S_{0}|s0 spotprice
+R_lev|return on levered equity|R_{\\mathrm{lev}}|returnonleveredequity
+D/E|debt to equity|\\mathrm{D/E}|debttoequity gearing
+Cᵤ|up state option value|C_{u}|cu optionup
+C_d|down state option value|C_{d}|cd optiondown
+Sᵤ|up state underlying price|S_{u}|su stockup
+S_d|down state underlying price|S_{d}|sd stockdown
+q*|risk neutral probability|q^{*}|riskneutral probabilityq
+u|binomial up factor|u|upfactor binomialup
+d|binomial down factor|d|downfactor binomialdown
+Δ_option|option delta|\\Delta_{\\mathrm{option}}|optiondelta hedgeratio
+zₘ|zero rate at maturity m|z_{m}|zm zeroratem
+zₙ|zero rate at maturity n|z_{n}|zn zeroraten
+f_(m,n)|forward rate between maturities|f_{m,n}|fmn forwardratemn
+S_(d/f)|domestic per foreign spot quote|S_{d/f}|sdf fxspot exchangerate
+F_(d/f)|domestic per foreign forward quote|F_{d/f}|fdf fxforward
+r_d|domestic interest rate|r_{d}|rd domesticrate
+r_f|foreign interest rate|r_{f}|foreignrate rf
+P/L|profit or loss|\\mathrm{P/L}|profitloss pnl
+fᵢ|free float fraction|f_{i}|fi freefloatfraction
+σ√t|volatility scaled by time|\\sigma\\sqrt{t}|volatilityscaling`,
+  'Portfolio and risk': `
+Rₚ|portfolio return|R_{p}|rp portfolioreturn
+E(Rₚ)|expected portfolio return|\\mathbb{E}(R_{p})|erport expectedportfolio
+R_f|risk free rate|R_{f}|rf riskfree
+Rₘ|market return|R_{m}|rm marketreturn
+E(Rₘ)|expected market return|\\mathbb{E}(R_{m})|erm expectedmarket
+Rᵢ|individual asset return|R_{i}|assetreturn individualreturn
+R_b|benchmark return|R_{b}|benchmarkreturn benchmark
+σₚ|portfolio standard deviation|\\sigma_{p}|sigmap portfoliorisk
+σₚ²|portfolio variance|\\sigma_{p}^{2}|portfolio varianceport
+σₘ|market standard deviation|\\sigma_{m}|sigmam marketrisk
+σᵢ|asset standard deviation|\\sigma_{i}|sigmai assetstdev
+σᵢ²|asset variance|\\sigma_{i}^{2}|sigmai2 assetvariance
+σᵢⱼ|asset covariance|\\sigma_{ij}|sigmaij assetcovariance covij
+ρᵢⱼ|asset correlation|\\rho_{ij}|rhoij assetcorrelation
+Σ|covariance matrix|\\boldsymbol{\\Sigma}|covariancematrix
+wₚ|portfolio weight|w_{p}|wp portfolioweight
+w_A|asset A weight|w_{A}|wa assetaweight
+w_B|asset B weight|w_{B}|wb assetbweight
+w⃗|weight vector|\\boldsymbol{w}|weightvector
+w_MVP|minimum variance portfolio weight|w_{\\mathrm{MVP}}|mvp minimumvariance
+MVP|minimum variance portfolio|\\mathrm{MVP}|minimumvarianceportfolio
+CAL|capital allocation line|\\mathrm{CAL}|cal capitalallocationline
+CML|capital market line|\\mathrm{CML}|cml capitalmarketline
+SML|security market line|\\mathrm{SML}|sml securitymarketline
+CAPM|capital asset pricing model|\\mathrm{CAPM}|capm
+βᵢ|asset market beta|\\beta_{i}|betai assetbeta
+βₚ|portfolio beta|\\beta_{p}|betap portfoliobeta
+αₚ|portfolio alpha|\\alpha_{p}|alphap jensenalpha
+SR|Sharpe ratio|\\mathrm{SR}|sharperatio sharpe
+SF|safety first ratio|\\mathrm{SF}|safetyfirst roy
+R_L|minimum acceptable return|R_{L}|mar minimumreturn
+TE|tracking error|\\mathrm{TE}|trackingerror
+IR|information ratio|\\mathrm{IR}|informationratio
+TR|Treynor ratio|\\mathrm{TR}|treynor
+VaR|value at risk|\\mathrm{VaR}|varrisk valueatrisk
+ES|expected shortfall|\\mathrm{ES}|expectedshortfall cvar
+A|risk aversion coefficient|A|riskaversion
+Uₚ|portfolio utility|U_{p}|portfolioutility utility
+y|risky portfolio allocation|y|riskyallocation allocation
+1−y|risk free allocation|1-y|riskfreeallocation
+E(Rᵢ)|expected asset return|\\mathbb{E}(R_{i})|expectedassetreturn
+RPₘ|market risk premium|RP_{m}|riskpremium marketriskpremium
+w_rf|risk free asset weight|w_{\\mathrm{rf}}|riskfreeweight
+V(Rₚ)|portfolio variance operator|\\operatorname{Var}(R_{p})|varportfolio
+σ_R|return volatility|\\sigma_{R}|returnvolatility
+CVaR|conditional value at risk|\\mathrm{CVaR}|conditionalvar`,
+  'Simulation and data': `
+B|number of bootstrap replicates|B|replicates bootstrapcount
+M|number of simulations|M|simulations montecarlo
+x̄*|bootstrap sample mean|\\bar{x}^{*}|bootstrapmean
+RNG|random number generator|\\mathrm{RNG}|rng randomdraw
+U(0,1)|uniform random draw|\\operatorname{U}(0,1)|uniformdraw
+xₜ|time series observation|x_{t}|xt time-series
+Δx|change in variable|\\Delta x|deltax firstdifference
+Δ ln x|log difference|\\Delta\\ln x|logdifference
+X|data matrix|\\mathbf{X}|datamatrix
+D|dataset|\\mathcal{D}|dataset
+I|identity matrix|\\mathbf{I}|identitymatrix
+⋯|horizontal ellipsis|\\cdots|cdots ellipsis
+⋮|vertical ellipsis|\\vdots|vdots
+₀|subscript zero|_{0}|subscript0
+₃|subscript three|_{3}|subscript3
+₄|subscript four|_{4}|subscript4
+ᵢ|subscript i|_{i}|subscripti
+ⱼ|subscript j|_{j}|subscriptj
+Δt|simulation time step|\\Delta t|deltat timestep
+Wₜ|Wiener process|W_{t}|wt brownian
+dWₜ|Brownian increment|dW_{t}|dwt wienerincrement
+dSₜ|asset price increment|dS_{t}|dst priceincrement
+μΔt|mean scaled by time|\\mu\\Delta t|meandrift timescale
+σ√Δt|volatility of time step|\\sigma\\sqrt{\\Delta t}|diffusion
+Zᵢ|standard normal random draw|Z_{i}|zi standardnormalsimulation
+GBM|geometric Brownian motion|\\mathrm{GBM}|gbm brownianmotion`
 };
 
 function parseBuiltins() {
@@ -187,6 +513,7 @@ function parseBuiltins() {
   return out;
 }
 const BUILTINS = parseBuiltins();
+const QUANT_CATEGORIES = new Set(['Statistics', 'Hypothesis tests', 'Distributions', 'Regression', 'Returns and TVM', 'Portfolio and risk', 'Simulation and data']);
 
 const DEFAULTS = {
   trigger: '/',
@@ -201,20 +528,47 @@ const DEFAULTS = {
   recent: []
 };
 
-function score(item, query, fuzzy) {
-  const q = query.trim().toLowerCase();
-  if (!q) return 1;
-  const name = item.name.toLowerCase();
-  const words = (item.keywords || '').toLowerCase().split(/\s+/).filter(Boolean);
-  const latex = (item.latex || '').toLowerCase().replace(/^\\/, '');
-  if (name === q) return 100;
-  if (latex === q) return 95;
-  if (name.startsWith(q)) return 80;
-  if (words.some(w => w.startsWith(q) || w.startsWith(q.replace(/\s+/g, '')))) return 70;
-  if (latex.startsWith(q)) return 60;
-  if (name.includes(q) || name.replace(/\s/g, '').startsWith(q)) return 50;
-  if (item.symbol === query.trim()) return 90;
-  if (fuzzy && q.length >= 3) { const r = fuzzy(name); if (r) return 10; }
+// Cache normalized lookup fields for built-in and custom entry objects.
+const searchIndex = new WeakMap();
+function normalizeSearch(value) {
+  return String(value || '').normalize('NFKC').toLowerCase().replace(/\\/g, '')
+    .replace(/[^\p{L}\p{N}\p{M}]+/gu, ' ').trim();
+}
+const compact = value => value.replace(/\s+/g, '');
+function indexed(item) {
+  let entry = searchIndex.get(item);
+  const signature = [item.name, item.keywords, item.latex, item.symbol].join('\u0000');
+  if (!entry || entry.signature !== signature) {
+    const name = normalizeSearch(item.name);
+    const aliases = (item.keywords || '').split(/\s+/).filter(Boolean).map(normalizeSearch).filter(Boolean);
+    const latex = normalizeSearch(item.latex);
+    entry = { signature, name, nameCompact: compact(name), aliases, latex,
+      latexCompact: compact(latex), tokens: [...name.split(' '), ...aliases, ...latex.split(' ')].filter(Boolean) };
+    searchIndex.set(item, entry);
+  }
+  return entry;
+}
+function score(item, query, fuzzy, prepared) {
+  const raw = prepared ? prepared.raw : query.trim();
+  if (!raw) return 1;
+  const q = prepared ? prepared.q : normalizeSearch(raw), c = prepared ? prepared.c : compact(q);
+  const i = indexed(item);
+  if (q && i.name === q) return 130;
+  if (item.symbol.normalize('NFC') === raw.normalize('NFC')) return 125;
+  if (!q) return 0;
+  if (i.latex && i.latex === q) return 120;
+  if (i.nameCompact === c) return 115;
+  const exactAlias = i.aliases.some(word => compact(word) === c);
+  if (exactAlias && QUANT_CATEGORIES.has(item.category)) return 108;
+  if (i.name.startsWith(q) || i.nameCompact.startsWith(c)) return 100;
+  if (exactAlias) return 94;
+  if (i.latexCompact && i.latexCompact === c) return 92;
+  if (i.aliases.some(word => compact(word).startsWith(c))) return 88;
+  if (i.latex.startsWith(q) || i.latexCompact.startsWith(c)) return 82;
+  const words = q.split(' ');
+  if (words.length > 1 && words.every(word => i.tokens.some(token => token.startsWith(word)))) return 76;
+  if (c.length >= 3 && (i.name.includes(q) || i.nameCompact.includes(c))) return 60;
+  if (fuzzy && c.length >= 4 && fuzzy(item.name.toLowerCase())) return 10;
   return 0;
 }
 
@@ -235,12 +589,18 @@ const COMPARISONS = new Map([['<', '≤'], ['<=', '≤'], ['≤', '≤'], ['>', 
 const ROOT_ALIASES = new Set(['sqrt', 'root', '√']);
 
 function matchTrigger(before, trigger) {
-  const esc = trigger.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-  const comparison = before.match(new RegExp('(?:^|\\s|\\$)' + esc + '([<>]=?|[≤≥])$'));
-  const root = before.match(new RegExp('(?:^|\\s|\\$)' + esc + '(sqrt|root|√)$', 'i'));
-  const m = comparison || root || before.match(new RegExp('(?:^|\\s)' + esc + '([A-Za-z0-9][A-Za-z0-9 \\-]{0,48}|)$'));
-  if (!m) return null;
-  return { query: m[1], startCh: before.length - m[1].length - trigger.length };
+  if (!trigger) return null;
+  const startCh = before.lastIndexOf(trigger);
+  if (startCh < 0 || (startCh > 0 && !/[\s$]/.test(before[startCh - 1]))) return null;
+  const query = before.slice(startCh + trigger.length);
+  if (query.length > 80 || query.includes('\n')) return null;
+  // A leading LaTeX backslash is optional in the search, not an additional
+  // trigger. Only recognized literal glyphs and word queries are accepted.
+  const word = /^(?:\\?[\p{L}\p{N}\p{M}][\p{L}\p{N}\p{M} _-]{0,79}|\\)?$/u;
+  const literal = COMPARISONS.has(query) || ROOT_ALIASES.has(query.toLowerCase()) ||
+    BUILTINS.some(item => item.symbol === query);
+  if (!word.test(query) && !literal) return null;
+  return { query, startCh };
 }
 
 // ---------- Equation blocks ----------
@@ -269,8 +629,9 @@ function toLatex(text, symbols) {
   }
   // % starts a comment in LaTeX and a lone $ would break the block
   t = t.replace(/(?<!\\)([%$])/g, '\\$1');
-  // x̄ has no precomposed Unicode character; also accept a decomposed ȳ.
-  t = t.replace(/([xy])\u0304/g, (_, variable) => '\\bar{' + variable + '}');
+  // Marked Latin and Greek letters have no single-codepoint representation in many fonts.
+  t = t.replace(/([A-Za-zα-ωΑ-Ω])\u0304/g, (_, variable) => '\\bar{' + variable + '}');
+  t = t.replace(/([A-Za-zα-ωΑ-Ω])\u0302/g, (_, variable) => '\\hat{' + variable + '}');
   const chars = Array.from(t);
   return chars.map((c, n) => {
     const latex = map.get(c);
@@ -762,19 +1123,29 @@ class MathSymbolsPlugin extends Plugin {
     if (at > 0) { list.splice(at, 1); list.unshift(this.suggest); }
   }
 
-  allSymbols() { return this.settings.custom.concat(BUILTINS); }
+  allSymbols() {
+    // New built-ins are live defaults on upgrade. A pre-existing custom shortcut
+    // with the same name remains untouched and takes precedence.
+    const customNames = new Set(this.settings.custom.map(item => item.name.toLowerCase()));
+    return this.settings.custom.concat(BUILTINS.filter(item => !customNames.has(item.name.toLowerCase())));
+  }
 
   search(query) {
     const comparison = COMPARISONS.get(query.trim());
     if (comparison) return BUILTINS.filter(item => item.category === 'Relations' && item.symbol === comparison);
     if (ROOT_ALIASES.has(query.trim().toLowerCase())) return BUILTINS.filter(item => item.symbol === '√');
-    const fuzzy = query.trim() && prepareFuzzySearch ? prepareFuzzySearch(query.trim()) : null;
+    const all = this.allSymbols();
+    const raw = query.trim(), q = normalizeSearch(raw), prepared = { raw, q, c: compact(q) };
     const recent = this.settings.recent;
-    const boost = i => { const at = recent.indexOf(i.name); return at < 0 ? 0 : (20 - at) / 4; };
-    return this.allSymbols()
-      .map((item, order) => ({ item, order, s: score(item, query, fuzzy) }))
-      .filter(x => x.s > 0)
-      .sort((a, b) => (b.s + boost(b.item)) - (a.s + boost(a.item)) || a.order - b.order)
+    const boost = i => { const at = recent.indexOf(i.name); return at < 0 ? 0 : (20 - at) / 8; };
+    let matches = all.map((item, order) => ({ item, order, s: score(item, query, null, prepared) })).filter(x => x.s > 0);
+    // Fuzzy matching is a fallback, not noise mixed with relevant results.
+    if (!matches.length && q.length >= 4 && prepareFuzzySearch) {
+      const fuzzy = prepareFuzzySearch(query.trim());
+      matches = all.map((item, order) => ({item, order, s: score(item, query, fuzzy, prepared)}))
+        .filter(x => x.s > 0);
+    }
+    return matches.sort((a,b) => (b.s + boost(b.item)) - (a.s + boost(a.item)) || a.order - b.order)
       .map(x => x.item);
   }
 
