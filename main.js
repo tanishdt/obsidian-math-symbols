@@ -145,8 +145,8 @@ Pₖ|percentile k|P_{k}|percentile kthpercentile
 MAD|mean absolute deviation|\\mathrm{MAD}|mad
 CV|coefficient of variation|\\mathrm{CV}|cv
 s_T|target downside deviation|s_{T}|targetsemideviation downsidesd downsidevolatility
-sₓᵧ|sample covariance|s_{xy}|sxy samplecov
-rₓᵧ|sample Pearson correlation|r_{xy}|rxy pearson linearcorrelation linearassociation
+sₓᵧ|sample covariance|s_{xy}|sxy samplecov regressioncovariance
+rₓᵧ|sample Pearson correlation|r_{xy}|rxy pearson linearcorrelation linearassociation regressioncorrelation
 rₛ|Spearman rank correlation|r_{s}|rs spearman rankcorrelation
 ρₓᵧ|population correlation|\\rho_{xy}|rhoxy populationcorrelation
 σₓᵧ|population covariance|\\sigma_{xy}|sigmaxy populationcovariance
@@ -231,7 +231,7 @@ SE|standard error|\\mathrm{SE}|se standarderror
 SE(x̄)|standard error of sample mean|\\operatorname{SE}(\\bar{x})|sexbar meanstandarderror
 SE(p̂)|standard error of sample proportion|\\operatorname{SE}(\\hat{p})|sephat proportionstandarderror
 df|degrees of freedom|\\mathrm{df}|df dof degreesfreedom
-n−1|single sample degrees of freedom|n-1|dfonesample
+n−1|single sample degrees of freedom|n-1|dfonesample totaldf anovatotaldf
 n₁+n₂−2|pooled degrees of freedom|n_{1}+n_{2}-2|dfpooled
 n₁|first sample size|n_{1}|n1 firstsample
 n₂|second sample size|n_{2}|n2 secondsample
@@ -253,14 +253,14 @@ z_stat|z test statistic|z_{\\mathrm{stat}}|zstat zscore z-stat
 z_crit|z critical value|z_{\\mathrm{crit}}|zcrit z-critical
 z_(1−α)|one sided z critical value|z_{1-\\alpha}|zonecritical criticalz
 z_(1−α/2)|two sided z critical value|z_{1-\\alpha/2}|ztwocritical
-t_stat|t test statistic|t_{\\mathrm{stat}}|tstat t-score t-stat
-t_crit|t critical value|t_{\\mathrm{crit}}|tcrit t-critical
+t_stat|t test statistic|t_{\\mathrm{stat}}|tstat t-score t-stat regressionttest regressiontstatistic
+t_crit|t critical value|t_{\\mathrm{crit}}|tcrit t-critical regressiontcritical slopecriticalt
 t_(1−α,df)|one sided t critical value|t_{1-\\alpha,\\mathrm{df}}|tonecritical
 t_(1−α/2,df)|two sided t critical value|t_{1-\\alpha/2,\\mathrm{df}}|ttwocritical
 χ²|chi squared statistic|\\chi^{2}|chisquared chisquare chi-square
 χ²_crit|chi squared critical value|\\chi^{2}_{\\mathrm{crit}}|chi2crit chisquarecritical
-F_stat|F test statistic|F_{\\mathrm{stat}}|fstat f-test
-F_crit|F critical value|F_{\\mathrm{crit}}|fcrit fcritical
+F_stat|F test statistic|F_{\\mathrm{stat}}|fstat f-test regressionftest regressionfstatistic anovafstatistic
+F_crit|F critical value|F_{\\mathrm{crit}}|fcrit fcritical regressionfcritical anovafcritical
 Oᵢ|observed frequency|O_{i}|oi observedcount
 Eᵢ|expected frequency|E_{i}|ei expectedcount
 Rᵢ|rank i|R_{i}|ri rankstatistic
@@ -303,49 +303,72 @@ F(x,y)|joint distribution function|F(x,y)|jointcdf
 F_XY|joint CDF notation|F_{XY}|fxycdf jointcdfnotation
 f_XY|joint PDF notation|f_{XY}|fxypdf jointpdfnotation`,
   'Regression': `
-ŷ|predicted dependent variable|\\hat{y}|yhat y-hat predictedvalue fittedvalue
-ŷᵢ|fitted observation|\\hat{y}_{i}|yhati fittedobservation
-Xᵢ|independent variable|X_{i}|independentvariable explanatoryvariable predictor
-Yᵢ|dependent variable|Y_{i}|dependentvariable responsevariable
-b₀|regression intercept estimate|b_{0}|b0 intercept constant
-b₁|regression slope estimate|b_{1}|b1 slope slopeestimate
+ŷ|predicted dependent variable|\\hat{y}|yhat y-hat predictedvalue fittedvalue predictedy fittedy regressionprediction
+ŷᵢ|fitted observation|\\hat{y}_{i}|yhati fittedobservation fittedobs predictedi yhat_i
+Xᵢ|independent variable|X_{i}|independentvariable explanatoryvariable predictor regressionpredictor regressor
+Yᵢ|dependent variable|Y_{i}|dependentvariable responsevariable regressionresponse outcomevariable
+b₀|regression intercept estimate|b_{0}|b0 intercept constant sampleintercept olsintercept
+b₁|regression slope estimate|b_{1}|b1 slope slopeestimate sampleslope olsslope
 β₀|population regression intercept|\\beta_{0}|beta0 populationintercept
 β₁|population regression slope|\\beta_{1}|beta1 populationslope
 β̂|estimated beta|\\hat{\\beta}|betahat coefficientestimate
 β̂₀|estimated intercept beta|\\hat{\\beta}_{0}|betahat0
 β̂₁|estimated slope beta|\\hat{\\beta}_{1}|betahat1
-εᵢ|regression error term|\\epsilon_{i}|epsiloni regressionerror disturbance
-eᵢ|regression residual|e_{i}|residual ei regressionresidual
+εᵢ|regression error term|\\epsilon_{i}|epsiloni regressionerror disturbance errorterm regressiondisturbance
+eᵢ|regression residual|e_{i}|residual ei regressionresidual actualresidual fittedresidual
 ε̂ᵢ|estimated regression error|\\hat{\\epsilon}_{i}|epsilonhati
-Sₓₓ|centered x sum of squares|S_{xx}|sxx
-Sᵧᵧ|centered y sum of squares|S_{yy}|syy
-Sₓᵧ|centered cross products|S_{xy}|crossproducts
-SST|total sum of squares|\\mathrm{SST}|sst tss
-SSR|regression sum of squares|\\mathrm{SSR}|ssr explainedss
-SSE|error sum of squares|\\mathrm{SSE}|sse rss residualss
-MSR|mean square regression|\\mathrm{MSR}|msr
-MSE|mean square error|\\mathrm{MSE}|mse residualmeansquare
-R²|coefficient of determination|R^{2}|rsquared r2 determination
+Sₓₓ|centered x sum of squares|S_{xx}|sxx predictorsumsquares xss
+Sᵧᵧ|centered y sum of squares|S_{yy}|syy responsesumsquares yss
+Sₓᵧ|centered cross products|S_{xy}|crossproducts centeredcrossproducts
+SST|total sum of squares|\\mathrm{SST}|sst tss totalss totalsumsquares
+SSR|regression sum of squares|\\mathrm{SSR}|ssr explainedss explainedsumsquares explainedsumofsquares modelsumsquares
+SSE|error sum of squares|\\mathrm{SSE}|sse rss residualss residualsumsquares residualsumofsquares sumofsquarederrors
+MSR|mean square regression|\\mathrm{MSR}|msr regressionmeansquare explainedmeansquare
+MSE|mean square error|\\mathrm{MSE}|mse residualmeansquare meansquareresidual errormeansquare
+R²|coefficient of determination|R^{2}|rsquared r2 determination goodnessoffit coefficientdetermination
 R̄²|adjusted coefficient of determination|\\bar{R}^{2}|adjustedrsquared adjustedr2
-SEE|standard error of estimate|\\mathrm{SEE}|see residualstdev
-SE(b₀)|standard error of intercept|\\operatorname{SE}(b_{0})|seb0 interceptse
-SE(b₁)|standard error of slope|\\operatorname{SE}(b_{1})|seb1 slopese
-t_b₁|slope t statistic|t_{b_{1}}|tb1 slopetest
-X_f|forecast independent variable|X_{f}|xf forecastx
-ŷ_f|predicted response forecast|\\hat{y}_{f}|yhatf predictedresponse
-PI|prediction interval|\\mathrm{PI}|piinterval predictioninterval
-s_f|forecast standard error|s_{f}|sf forecastse
+SEE|standard error of estimate|\\mathrm{SEE}|see residualstdev regressionstandarderror residualstandarderror standarderrorofregression
+SE(b₀)|standard error of intercept|\\operatorname{SE}(b_{0})|seb0 interceptse interceptstandarderror
+SE(b₁)|standard error of slope|\\operatorname{SE}(b_{1})|seb1 slopese slopestandarderror
+t_b₁|slope t statistic|t_{b_{1}}|tb1 slopetest slopetstat tstatisticforslope regressionslopetest
+X_f|forecast independent variable|X_{f}|xf forecastx forecastpredictor forecastxvalue
+ŷ_f|predicted response forecast|\\hat{y}_{f}|yhatf predictedresponse forecastvalue forecasty forecastprediction forecast
+PI|prediction interval|\\mathrm{PI}|piinterval predictioninterval forecastinterval predictionband
+s_f|forecast standard error|s_{f}|sf forecastse predictionstandarderror standarderrorofforecast
 ANOVA|analysis of variance|\\mathrm{ANOVA}|anova
-OLS|ordinary least squares|\\mathrm{OLS}|ols leastsquares
+OLS|ordinary least squares|\\mathrm{OLS}|ols leastsquares olsregression leastsquaresestimator
 Xᵀ|matrix transpose|X^{\\mathsf{T}}|transpose xt
 X⁻¹|matrix inverse|X^{-1}|matrixinverse xinverse
 β⃗|coefficient vector|\\boldsymbol{\\beta}|betavector
 b̂₀|intercept estimate with hat|\\hat{b}_{0}|bhat0
 b̂₁|slope estimate with hat|\\hat{b}_{1}|bhat1
 Ŷ|predicted uppercase dependent variable|\\hat{Y}|uppercaseyhat
-n−2|regression degrees of freedom|n-2|dfregression
-sₑ|residual standard deviation|s_{e}|residualsd
-σ_ε²|error variance|\\sigma_{\\epsilon}^{2}|errorvariance`,
+n−2|regression degrees of freedom|n-2|dfregression residualdf errordf regressiondenominatordf
+sₑ|residual standard deviation|s_{e}|residualsd residualstandarddeviation
+σ_ε²|error variance|\\sigma_{\\epsilon}^{2}|errorvariance
+Yᵢ = β₀ + β₁Xᵢ + εᵢ|simple linear regression model|Y_{i}=\\beta_{0}+\\beta_{1}X_{i}+\\epsilon_{i}|regressionmodel populationregression populationmodel linearregression regression
+ŷᵢ = b₀ + b₁Xᵢ|fitted regression equation|\\hat{y}_{i}=b_{0}+b_{1}X_{i}|regressionequation fittedline estimatedregression fittedregression regressionequationformula
+eᵢ = Yᵢ − ŷᵢ|residual calculation|e_{i}=Y_{i}-\\hat{y}_{i}|residualformula residualcalculation actualminusfitted
+s_b₀|intercept standard error subscript notation|s_{b_{0}}|sb0 interceptstderrnotation
+s_b₁|slope standard error subscript notation|s_{b_{1}}|sb1 slopestderrnotation
+t_b₀|intercept t statistic|t_{b_{0}}|tb0 intercepttest tintercept
+F(1,n−2)|simple regression F distribution|F_{1,n-2}|regressionfdistribution anovafdistribution regressionfdf
+SST = SSR + SSE|ANOVA sum of squares identity|\\mathrm{SST}=\\mathrm{SSR}+\\mathrm{SSE}|sstidentity anovaidentity sumsquaresdecomposition
+F = MSR/MSE|regression F ratio|F=\\frac{\\mathrm{MSR}}{\\mathrm{MSE}}|regressionfratio anovafratio fstatformula
+R² = SSR/SST|regression R squared identity|R^{2}=\\frac{\\mathrm{SSR}}{\\mathrm{SST}}|r2formula rsquaredformula determinationformula
+SEE = √(SSE/(n−2))|standard error of estimate formula|\\mathrm{SEE}=\\sqrt{\\frac{\\mathrm{SSE}}{n-2}}|seeformula regressionstandarderrorformula
+ŷ_f = b₀ + b₁X_f|regression forecast equation|\\hat{y}_{f}=b_{0}+b_{1}X_{f}|forecastformula predictresponse forecastresponseformula
+ŷ_f ± t_crit·s_f|regression prediction interval formula|\\hat{y}_{f}\\pm t_{\\mathrm{crit}}s_{f}|forecastintervalformula predictionintervalformula predictionlimits
+bⱼ ± t_crit·SE(bⱼ)|regression coefficient confidence interval|b_{j}\\pm t_{\\mathrm{crit}}\\operatorname{SE}(b_{j})|coefficientinterval regressioncoefficientci slopeconfidenceinterval interceptconfidenceinterval
+ln Yᵢ = β₀ + β₁Xᵢ + εᵢ|log-linear regression model|\\ln Y_{i}=\\beta_{0}+\\beta_{1}X_{i}+\\epsilon_{i}|loglinear semilogresponse logdependentvariable loglin
+Yᵢ = β₀ + β₁ ln Xᵢ + εᵢ|linear-log regression model|Y_{i}=\\beta_{0}+\\beta_{1}\\ln X_{i}+\\epsilon_{i}|linearlog semilogpredictor logindependentvariable linlog
+ln Yᵢ = β₀ + β₁ ln Xᵢ + εᵢ|log-log regression model|\\ln Y_{i}=\\beta_{0}+\\beta_{1}\\ln X_{i}+\\epsilon_{i}|loglog doublelog elasticitymodel
+E(εᵢ∣Xᵢ) = 0|regression zero conditional error mean|\\mathbb{E}(\\epsilon_{i}\\mid X_{i})=0|zeroconditionalmean regressionzeromean exogeneity
+Var(εᵢ∣Xᵢ) = σ_ε²|constant conditional error variance|\\operatorname{Var}(\\epsilon_{i}\\mid X_{i})=\\sigma_{\\epsilon}^{2}|homoskedasticity homoscedasticity constantvariance
+Cov(εᵢ,εⱼ) = 0, i ≠ j|uncorrelated regression errors|\\operatorname{Cov}(\\epsilon_{i},\\epsilon_{j})=0,\\quad i\\ne j|uncorrelatederrors noautocorrelation serialuncorrelated regressionerrorcovariance
+εᵢ ∼ N(0,σ_ε²)|normal regression error distribution|\\epsilon_{i}\\sim\\mathcal{N}(0,\\sigma_{\\epsilon}^{2})|normalerrors regressionnormality normalresiduals
+Rᵢ = αᵢ + βᵢRₘ + εᵢ|market model regression|R_{i}=\\alpha_{i}+\\beta_{i}R_{m}+\\epsilon_{i}|marketmodel singleindexmodel marketregression
+Rᵢ − R_f = αᵢ + βᵢ(Rₘ − R_f) + εᵢ|excess-return market regression|R_{i}-R_{f}=\\alpha_{i}+\\beta_{i}(R_{m}-R_{f})+\\epsilon_{i}|capmregression jensenregression excessreturnmodel`,
   'Returns and TVM': `
 PV|present value|\\mathrm{PV}|pv presentvalue
 FV|future value|\\mathrm{FV}|fv futurevalue
@@ -451,7 +474,7 @@ CAL|capital allocation line|\\mathrm{CAL}|cal capitalallocationline
 CML|capital market line|\\mathrm{CML}|cml capitalmarketline
 SML|security market line|\\mathrm{SML}|sml securitymarketline
 CAPM|capital asset pricing model|\\mathrm{CAPM}|capm
-βᵢ|asset market beta|\\beta_{i}|betai assetbeta
+βᵢ|asset market beta|\\beta_{i}|betai assetbeta marketmodelbeta
 βₚ|portfolio beta|\\beta_{p}|betap portfoliobeta
 αₚ|portfolio alpha|\\alpha_{p}|alphap jensenalpha
 SR|Sharpe ratio|\\mathrm{SR}|sharperatio sharpe

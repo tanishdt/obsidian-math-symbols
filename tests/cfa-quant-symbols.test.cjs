@@ -51,7 +51,7 @@ test('CFA Quant default catalogue preserves unique names and all new entries ins
   plugin.settings=defaults();
   plugin.remember=()=>{};
   const categories=['Statistics','Hypothesis tests','Distributions','Regression','Returns and TVM','Portfolio and risk','Simulation and data'];
-  assert.equal(BUILTINS.length,477);
+  assert.equal(BUILTINS.length,500);
   assert.equal(new Set(BUILTINS.map(x=>x.name.toLowerCase())).size,BUILTINS.length);
   for (const item of BUILTINS.filter(x=>categories.includes(x.category))) {
     await select(plugin,item.name,item.name,item.symbol,item.latex,'',true);
@@ -153,4 +153,55 @@ test('configurable trigger, repeated same-line shortcuts, boundaries and Unicode
   assert.equal(matchTrigger('math \\beta','\\').query,'beta');
   assert.equal(matchTrigger('text /χ²','/').query,'χ²');
   for(const q of ['URL https://example.test/alpha','path/beta','/<=x','/<<','/>=='])assert.equal(matchTrigger(q,'/'),null,q);
+});
+test('linear regression lookup handles core CFA notation, model forms, assumptions and inference',async()=>{
+  const p=new Plugin();p.settings=defaults();p.remember=()=>{};
+  const cases=[
+    ['regression','simple linear regression model','Yᵢ = β₀ + β₁Xᵢ + εᵢ','Y_{i}=\\beta_{0}+\\beta_{1}X_{i}+\\epsilon_{i}'],
+    ['linear regression','simple linear regression model','Yᵢ = β₀ + β₁Xᵢ + εᵢ','Y_{i}=\\beta_{0}+\\beta_{1}X_{i}+\\epsilon_{i}'],
+    ['fitted line','fitted regression equation','ŷᵢ = b₀ + b₁Xᵢ','\\hat{y}_{i}=b_{0}+b_{1}X_{i}'],
+    ['residual formula','residual calculation','eᵢ = Yᵢ − ŷᵢ','e_{i}=Y_{i}-\\hat{y}_{i}'],
+    ['sb0','intercept standard error subscript notation','s_b₀','s_{b_{0}}'],
+    ['s_b1','slope standard error subscript notation','s_b₁','s_{b_{1}}'],
+    ['tb0','intercept t statistic','t_b₀','t_{b_{0}}'],
+    ['tb1','slope t statistic','t_b₁','t_{b_{1}}'],
+    ['regressionfdf','simple regression F distribution','F(1,n−2)','F_{1,n-2}'],
+    ['regression f statistic','F test statistic','F_stat','F_{\\mathrm{stat}}'],
+    ['anova','analysis of variance','ANOVA','\\mathrm{ANOVA}'],
+    ['anovaidentity','ANOVA sum of squares identity','SST = SSR + SSE','\\mathrm{SST}=\\mathrm{SSR}+\\mathrm{SSE}'],
+    ['residual sum of squares','error sum of squares','SSE','\\mathrm{SSE}'],
+    ['regression standard error','standard error of estimate','SEE','\\mathrm{SEE}'],
+    ['regressionfratio','regression F ratio','F = MSR/MSE','F=\\frac{\\mathrm{MSR}}{\\mathrm{MSE}}'],
+    ['r2formula','regression R squared identity','R² = SSR/SST','R^{2}=\\frac{\\mathrm{SSR}}{\\mathrm{SST}}'],
+    ['seeformula','standard error of estimate formula','SEE = √(SSE/(n−2))','\\mathrm{SEE}=\\sqrt{\\frac{\\mathrm{SSE}}{n-2}}'],
+    ['forecast','predicted response forecast','ŷ_f','\\hat{y}_{f}'],
+    ['yhat_f','predicted response forecast','ŷ_f','\\hat{y}_{f}'],
+    ['s_f','forecast standard error','s_f','s_{f}'],
+    ['forecast interval','prediction interval','PI','\\mathrm{PI}'],
+    ['forecastformula','regression forecast equation','ŷ_f = b₀ + b₁X_f','\\hat{y}_{f}=b_{0}+b_{1}X_{f}'],
+    ['forecast interval formula','regression prediction interval formula','ŷ_f ± t_crit·s_f','\\hat{y}_{f}\\pm t_{\\mathrm{crit}}s_{f}'],
+    ['slope confidence interval','regression coefficient confidence interval','bⱼ ± t_crit·SE(bⱼ)','b_{j}\\pm t_{\\mathrm{crit}}\\operatorname{SE}(b_{j})'],
+    ['log linear','log-linear regression model','ln Yᵢ = β₀ + β₁Xᵢ + εᵢ','\\ln Y_{i}=\\beta_{0}+\\beta_{1}X_{i}+\\epsilon_{i}'],
+    ['linear-log','linear-log regression model','Yᵢ = β₀ + β₁ ln Xᵢ + εᵢ','Y_{i}=\\beta_{0}+\\beta_{1}\\ln X_{i}+\\epsilon_{i}'],
+    ['log log','log-log regression model','ln Yᵢ = β₀ + β₁ ln Xᵢ + εᵢ','\\ln Y_{i}=\\beta_{0}+\\beta_{1}\\ln X_{i}+\\epsilon_{i}'],
+    ['zero conditional mean','regression zero conditional error mean','E(εᵢ∣Xᵢ) = 0','\\mathbb{E}(\\epsilon_{i}\\mid X_{i})=0'],
+    ['homoscedasticity','constant conditional error variance','Var(εᵢ∣Xᵢ) = σ_ε²','\\operatorname{Var}(\\epsilon_{i}\\mid X_{i})=\\sigma_{\\epsilon}^{2}'],
+    ['no autocorrelation','uncorrelated regression errors','Cov(εᵢ,εⱼ) = 0, i ≠ j','\\operatorname{Cov}(\\epsilon_{i},\\epsilon_{j})=0,\\quad i\\ne j'],
+    ['normal errors','normal regression error distribution','εᵢ ∼ N(0,σ_ε²)','\\epsilon_{i}\\sim\\mathcal{N}(0,\\sigma_{\\epsilon}^{2})'],
+    ['market model','market model regression','Rᵢ = αᵢ + βᵢRₘ + εᵢ','R_{i}=\\alpha_{i}+\\beta_{i}R_{m}+\\epsilon_{i}'],
+    ['capm regression','excess-return market regression','Rᵢ − R_f = αᵢ + βᵢ(Rₘ − R_f) + εᵢ','R_{i}-R_{f}=\\alpha_{i}+\\beta_{i}(R_{m}-R_{f})+\\epsilon_{i}'],
+    ['capm','capital asset pricing model','CAPM','\\mathrm{CAPM}']
+  ];
+  assert.equal(BUILTINS.filter(i=>i.category==='Regression').length,66);
+  for(const [q,name,plain,latex] of cases)for(const [prefix,prefer] of [['',true],['Sentence: ',true],['$a + ',true],['$$\na + ',true],['$a + ',false]]) await select(p,q,name,plain,latex,prefix,prefer);
+  assert.ok(p.search('regression').some(i=>i.name==='regression slope estimate'));
+  assert.ok(p.search('forecast').some(i=>i.name==='forecast standard error'));
+});
+test('custom regression snippets survive a 1.4.1 upgrade and override same-name defaults',()=>{
+  const p=new Plugin();p.settings=defaults();
+  const custom={name:'market model regression',symbol:'my market notation',latex:'M',keywords:'my market model',category:'Personal'};
+  p.settings.custom=[custom];
+  assert.equal(p.search('market model regression')[0],custom);
+  assert.equal(p.allSymbols().filter(x=>x.name==='market model regression').length,1);
+  assert.equal(p.settings.custom[0],custom);
 });

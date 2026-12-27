@@ -2,7 +2,7 @@
 
 **Type the name, pick the symbol, keep writing.** Start a line with `/therefore` and press Enter for **∴**. Use it inside a math block and the same shortcut inserts `\therefore` instead. Or add your own notation once and give it a shortcut you’ll remember.
 
-Math Symbols gives you **477 built-in entries**, a **searchable symbol picker**, **custom symbols and snippets**, and tools to **turn a line or paragraph into a LaTeX equation**. It inserts notation and templates; it doesn’t calculate the answer.
+Math Symbols gives you **500 built-in entries**, a **searchable symbol picker**, **custom symbols and snippets**, and tools to **turn a line or paragraph into a LaTeX equation**. It inserts notation and templates; it doesn’t calculate the answer.
 
 - [Start here](#start-here)
 - [Add your own symbols](#add-your-own-symbols)
@@ -15,7 +15,11 @@ Math Symbols gives you **477 built-in entries**, a **searchable symbol picker**,
 
 ## Latest release
 
-[1.4.0](https://github.com/tanishdt/obsidian-math-symbols/releases/tag/1.4.0)
+[1.4.1](https://github.com/tanishdt/obsidian-math-symbols/releases/tag/1.4.1)
+
+Added 23 distinct regression notation and model templates (500 built-ins total), plus search aliases for regression fit, ANOVA, inference, prediction, error assumptions, and market-model notation. Try `/linear regression`, `/fitted line`, `/sb1`, `/log linear`, `/linear log`, `/log log`, `/forecast interval formula`, and `/market model`. Existing shortcuts, custom symbols and insertion behavior are preserved.
+
+Previous: [1.4.0](https://github.com/tanishdt/obsidian-math-symbols/releases/tag/1.4.0)
 
 Added 320 study-ready notation entries for financial returns, benchmarks and index calculations, time value of money, statistics, probability distributions and conditional expectations, hypothesis tests, portfolio risk and return, simulation, and regression/ANOVA. These are notation shortcuts, not a calculator or a reproduced curriculum. Try `/dbar`, `/h0`, `/ha`, `/zcrit`, `/phat`, `/yhat`, `/b1`, `/sse`, `/rsquared`, `/portfolio variance` or `/index divisor`. New defaults appear automatically on upgrade, and an existing custom entry with the same name takes precedence. Search now handles case, spacing, hyphens, underscores, Unicode glyphs and an optional LaTeX backslash in the query (`/\alpha`); exact matches and aliases rank before broader matches, and fuzzy matching is used only when there is no direct match.
 
@@ -331,8 +335,8 @@ Open a category for **every shipped entry**. Type the exact name in the first co
 | `/mean absolute deviation` | `MAD` | `\mathrm{MAD}` | `mad` |
 | `/coefficient of variation` | `CV` | `\mathrm{CV}` | `cv` |
 | `/target downside deviation` | `s_T` | `s_{T}` | `targetsemideviation`, `downsidesd`, `downsidevolatility` |
-| `/sample covariance` | `sₓᵧ` | `s_{xy}` | `sxy`, `samplecov` |
-| `/sample Pearson correlation` | `rₓᵧ` | `r_{xy}` | `rxy`, `pearson`, `linearcorrelation`, `linearassociation` |
+| `/sample covariance` | `sₓᵧ` | `s_{xy}` | `sxy`, `samplecov`, `regressioncovariance` |
+| `/sample Pearson correlation` | `rₓᵧ` | `r_{xy}` | `rxy`, `pearson`, `linearcorrelation`, `linearassociation`, `regressioncorrelation` |
 | `/Spearman rank correlation` | `rₛ` | `r_{s}` | `rs`, `spearman`, `rankcorrelation` |
 | `/population correlation` | `ρₓᵧ` | `\rho_{xy}` | `rhoxy`, `populationcorrelation` |
 | `/population covariance` | `σₓᵧ` | `\sigma_{xy}` | `sigmaxy`, `populationcovariance` |
@@ -438,7 +442,7 @@ Open a category for **every shipped entry**. Type the exact name in the first co
 | `/standard error of sample mean` | `SE(x̄)` | `\operatorname{SE}(\bar{x})` | `sexbar`, `meanstandarderror` |
 | `/standard error of sample proportion` | `SE(p̂)` | `\operatorname{SE}(\hat{p})` | `sephat`, `proportionstandarderror` |
 | `/degrees of freedom` | `df` | `\mathrm{df}` | `df`, `dof`, `degreesfreedom` |
-| `/single sample degrees of freedom` | `n−1` | `n-1` | `dfonesample` |
+| `/single sample degrees of freedom` | `n−1` | `n-1` | `dfonesample`, `totaldf`, `anovatotaldf` |
 | `/pooled degrees of freedom` | `n₁+n₂−2` | `n_{1}+n_{2}-2` | `dfpooled` |
 | `/first sample size` | `n₁` | `n_{1}` | `n1`, `firstsample` |
 | `/second sample size` | `n₂` | `n_{2}` | `n2`, `secondsample` |
@@ -460,14 +464,14 @@ Open a category for **every shipped entry**. Type the exact name in the first co
 | `/z critical value` | `z_crit` | `z_{\mathrm{crit}}` | `zcrit`, `z-critical` |
 | `/one sided z critical value` | `z_(1−α)` | `z_{1-\alpha}` | `zonecritical`, `criticalz` |
 | `/two sided z critical value` | `z_(1−α/2)` | `z_{1-\alpha/2}` | `ztwocritical` |
-| `/t test statistic` | `t_stat` | `t_{\mathrm{stat}}` | `tstat`, `t-score`, `t-stat` |
-| `/t critical value` | `t_crit` | `t_{\mathrm{crit}}` | `tcrit`, `t-critical` |
+| `/t test statistic` | `t_stat` | `t_{\mathrm{stat}}` | `tstat`, `t-score`, `t-stat`, `regressionttest`, `regressiontstatistic` |
+| `/t critical value` | `t_crit` | `t_{\mathrm{crit}}` | `tcrit`, `t-critical`, `regressiontcritical`, `slopecriticalt` |
 | `/one sided t critical value` | `t_(1−α,df)` | `t_{1-\alpha,\mathrm{df}}` | `tonecritical` |
 | `/two sided t critical value` | `t_(1−α/2,df)` | `t_{1-\alpha/2,\mathrm{df}}` | `ttwocritical` |
 | `/chi squared statistic` | `χ²` | `\chi^{2}` | `chisquared`, `chisquare`, `chi-square` |
 | `/chi squared critical value` | `χ²_crit` | `\chi^{2}_{\mathrm{crit}}` | `chi2crit`, `chisquarecritical` |
-| `/F test statistic` | `F_stat` | `F_{\mathrm{stat}}` | `fstat`, `f-test` |
-| `/F critical value` | `F_crit` | `F_{\mathrm{crit}}` | `fcrit`, `fcritical` |
+| `/F test statistic` | `F_stat` | `F_{\mathrm{stat}}` | `fstat`, `f-test`, `regressionftest`, `regressionfstatistic`, `anovafstatistic` |
+| `/F critical value` | `F_crit` | `F_{\mathrm{crit}}` | `fcrit`, `fcritical`, `regressionfcritical`, `anovafcritical` |
 | `/observed frequency` | `Oᵢ` | `O_{i}` | `oi`, `observedcount` |
 | `/expected frequency` | `Eᵢ` | `E_{i}` | `ei`, `expectedcount` |
 | `/rank i` | `Rᵢ` | `R_{i}` | `ri`, `rankstatistic` |
@@ -520,53 +524,76 @@ Open a category for **every shipped entry**. Type the exact name in the first co
 </details>
 
 <details>
-<summary><strong>Regression</strong> (43)</summary>
+<summary><strong>Regression</strong> (66)</summary>
 
 | Slash shortcut | Plain text | LaTeX inside math | Other search terms |
 |---|---|---|---|
-| `/predicted dependent variable` | `ŷ` | `\hat{y}` | `yhat`, `y-hat`, `predictedvalue`, `fittedvalue` |
-| `/fitted observation` | `ŷᵢ` | `\hat{y}_{i}` | `yhati`, `fittedobservation` |
-| `/independent variable` | `Xᵢ` | `X_{i}` | `independentvariable`, `explanatoryvariable`, `predictor` |
-| `/dependent variable` | `Yᵢ` | `Y_{i}` | `dependentvariable`, `responsevariable` |
-| `/regression intercept estimate` | `b₀` | `b_{0}` | `b0`, `intercept`, `constant` |
-| `/regression slope estimate` | `b₁` | `b_{1}` | `b1`, `slope`, `slopeestimate` |
+| `/predicted dependent variable` | `ŷ` | `\hat{y}` | `yhat`, `y-hat`, `predictedvalue`, `fittedvalue`, `predictedy`, `fittedy`, `regressionprediction` |
+| `/fitted observation` | `ŷᵢ` | `\hat{y}_{i}` | `yhati`, `fittedobservation`, `fittedobs`, `predictedi`, `yhat_i` |
+| `/independent variable` | `Xᵢ` | `X_{i}` | `independentvariable`, `explanatoryvariable`, `predictor`, `regressionpredictor`, `regressor` |
+| `/dependent variable` | `Yᵢ` | `Y_{i}` | `dependentvariable`, `responsevariable`, `regressionresponse`, `outcomevariable` |
+| `/regression intercept estimate` | `b₀` | `b_{0}` | `b0`, `intercept`, `constant`, `sampleintercept`, `olsintercept` |
+| `/regression slope estimate` | `b₁` | `b_{1}` | `b1`, `slope`, `slopeestimate`, `sampleslope`, `olsslope` |
 | `/population regression intercept` | `β₀` | `\beta_{0}` | `beta0`, `populationintercept` |
 | `/population regression slope` | `β₁` | `\beta_{1}` | `beta1`, `populationslope` |
 | `/estimated beta` | `β̂` | `\hat{\beta}` | `betahat`, `coefficientestimate` |
 | `/estimated intercept beta` | `β̂₀` | `\hat{\beta}_{0}` | `betahat0` |
 | `/estimated slope beta` | `β̂₁` | `\hat{\beta}_{1}` | `betahat1` |
-| `/regression error term` | `εᵢ` | `\epsilon_{i}` | `epsiloni`, `regressionerror`, `disturbance` |
-| `/regression residual` | `eᵢ` | `e_{i}` | `residual`, `ei`, `regressionresidual` |
+| `/regression error term` | `εᵢ` | `\epsilon_{i}` | `epsiloni`, `regressionerror`, `disturbance`, `errorterm`, `regressiondisturbance` |
+| `/regression residual` | `eᵢ` | `e_{i}` | `residual`, `ei`, `regressionresidual`, `actualresidual`, `fittedresidual` |
 | `/estimated regression error` | `ε̂ᵢ` | `\hat{\epsilon}_{i}` | `epsilonhati` |
-| `/centered x sum of squares` | `Sₓₓ` | `S_{xx}` | `sxx` |
-| `/centered y sum of squares` | `Sᵧᵧ` | `S_{yy}` | `syy` |
-| `/centered cross products` | `Sₓᵧ` | `S_{xy}` | `crossproducts` |
-| `/total sum of squares` | `SST` | `\mathrm{SST}` | `sst`, `tss` |
-| `/regression sum of squares` | `SSR` | `\mathrm{SSR}` | `ssr`, `explainedss` |
-| `/error sum of squares` | `SSE` | `\mathrm{SSE}` | `sse`, `rss`, `residualss` |
-| `/mean square regression` | `MSR` | `\mathrm{MSR}` | `msr` |
-| `/mean square error` | `MSE` | `\mathrm{MSE}` | `mse`, `residualmeansquare` |
-| `/coefficient of determination` | `R²` | `R^{2}` | `rsquared`, `r2`, `determination` |
+| `/centered x sum of squares` | `Sₓₓ` | `S_{xx}` | `sxx`, `predictorsumsquares`, `xss` |
+| `/centered y sum of squares` | `Sᵧᵧ` | `S_{yy}` | `syy`, `responsesumsquares`, `yss` |
+| `/centered cross products` | `Sₓᵧ` | `S_{xy}` | `crossproducts`, `centeredcrossproducts` |
+| `/total sum of squares` | `SST` | `\mathrm{SST}` | `sst`, `tss`, `totalss`, `totalsumsquares` |
+| `/regression sum of squares` | `SSR` | `\mathrm{SSR}` | `ssr`, `explainedss`, `explainedsumsquares`, `explainedsumofsquares`, `modelsumsquares` |
+| `/error sum of squares` | `SSE` | `\mathrm{SSE}` | `sse`, `rss`, `residualss`, `residualsumsquares`, `residualsumofsquares`, `sumofsquarederrors` |
+| `/mean square regression` | `MSR` | `\mathrm{MSR}` | `msr`, `regressionmeansquare`, `explainedmeansquare` |
+| `/mean square error` | `MSE` | `\mathrm{MSE}` | `mse`, `residualmeansquare`, `meansquareresidual`, `errormeansquare` |
+| `/coefficient of determination` | `R²` | `R^{2}` | `rsquared`, `r2`, `determination`, `goodnessoffit`, `coefficientdetermination` |
 | `/adjusted coefficient of determination` | `R̄²` | `\bar{R}^{2}` | `adjustedrsquared`, `adjustedr2` |
-| `/standard error of estimate` | `SEE` | `\mathrm{SEE}` | `see`, `residualstdev` |
-| `/standard error of intercept` | `SE(b₀)` | `\operatorname{SE}(b_{0})` | `seb0`, `interceptse` |
-| `/standard error of slope` | `SE(b₁)` | `\operatorname{SE}(b_{1})` | `seb1`, `slopese` |
-| `/slope t statistic` | `t_b₁` | `t_{b_{1}}` | `tb1`, `slopetest` |
-| `/forecast independent variable` | `X_f` | `X_{f}` | `xf`, `forecastx` |
-| `/predicted response forecast` | `ŷ_f` | `\hat{y}_{f}` | `yhatf`, `predictedresponse` |
-| `/prediction interval` | `PI` | `\mathrm{PI}` | `piinterval`, `predictioninterval` |
-| `/forecast standard error` | `s_f` | `s_{f}` | `sf`, `forecastse` |
+| `/standard error of estimate` | `SEE` | `\mathrm{SEE}` | `see`, `residualstdev`, `regressionstandarderror`, `residualstandarderror`, `standarderrorofregression` |
+| `/standard error of intercept` | `SE(b₀)` | `\operatorname{SE}(b_{0})` | `seb0`, `interceptse`, `interceptstandarderror` |
+| `/standard error of slope` | `SE(b₁)` | `\operatorname{SE}(b_{1})` | `seb1`, `slopese`, `slopestandarderror` |
+| `/slope t statistic` | `t_b₁` | `t_{b_{1}}` | `tb1`, `slopetest`, `slopetstat`, `tstatisticforslope`, `regressionslopetest` |
+| `/forecast independent variable` | `X_f` | `X_{f}` | `xf`, `forecastx`, `forecastpredictor`, `forecastxvalue` |
+| `/predicted response forecast` | `ŷ_f` | `\hat{y}_{f}` | `yhatf`, `predictedresponse`, `forecastvalue`, `forecasty`, `forecastprediction`, `forecast` |
+| `/prediction interval` | `PI` | `\mathrm{PI}` | `piinterval`, `predictioninterval`, `forecastinterval`, `predictionband` |
+| `/forecast standard error` | `s_f` | `s_{f}` | `sf`, `forecastse`, `predictionstandarderror`, `standarderrorofforecast` |
 | `/analysis of variance` | `ANOVA` | `\mathrm{ANOVA}` | `anova` |
-| `/ordinary least squares` | `OLS` | `\mathrm{OLS}` | `ols`, `leastsquares` |
+| `/ordinary least squares` | `OLS` | `\mathrm{OLS}` | `ols`, `leastsquares`, `olsregression`, `leastsquaresestimator` |
 | `/matrix transpose` | `Xᵀ` | `X^{\mathsf{T}}` | `transpose`, `xt` |
 | `/matrix inverse` | `X⁻¹` | `X^{-1}` | `matrixinverse`, `xinverse` |
 | `/coefficient vector` | `β⃗` | `\boldsymbol{\beta}` | `betavector` |
 | `/intercept estimate with hat` | `b̂₀` | `\hat{b}_{0}` | `bhat0` |
 | `/slope estimate with hat` | `b̂₁` | `\hat{b}_{1}` | `bhat1` |
 | `/predicted uppercase dependent variable` | `Ŷ` | `\hat{Y}` | `uppercaseyhat` |
-| `/regression degrees of freedom` | `n−2` | `n-2` | `dfregression` |
-| `/residual standard deviation` | `sₑ` | `s_{e}` | `residualsd` |
+| `/regression degrees of freedom` | `n−2` | `n-2` | `dfregression`, `residualdf`, `errordf`, `regressiondenominatordf` |
+| `/residual standard deviation` | `sₑ` | `s_{e}` | `residualsd`, `residualstandarddeviation` |
 | `/error variance` | `σ_ε²` | `\sigma_{\epsilon}^{2}` | `errorvariance` |
+| `/simple linear regression model` | `Yᵢ = β₀ + β₁Xᵢ + εᵢ` | `Y_{i}=\beta_{0}+\beta_{1}X_{i}+\epsilon_{i}` | `regressionmodel`, `populationregression`, `populationmodel`, `linearregression`, `regression` |
+| `/fitted regression equation` | `ŷᵢ = b₀ + b₁Xᵢ` | `\hat{y}_{i}=b_{0}+b_{1}X_{i}` | `regressionequation`, `fittedline`, `estimatedregression`, `fittedregression`, `regressionequationformula` |
+| `/residual calculation` | `eᵢ = Yᵢ − ŷᵢ` | `e_{i}=Y_{i}-\hat{y}_{i}` | `residualformula`, `residualcalculation`, `actualminusfitted` |
+| `/intercept standard error subscript notation` | `s_b₀` | `s_{b_{0}}` | `sb0`, `interceptstderrnotation` |
+| `/slope standard error subscript notation` | `s_b₁` | `s_{b_{1}}` | `sb1`, `slopestderrnotation` |
+| `/intercept t statistic` | `t_b₀` | `t_{b_{0}}` | `tb0`, `intercepttest`, `tintercept` |
+| `/simple regression F distribution` | `F(1,n−2)` | `F_{1,n-2}` | `regressionfdistribution`, `anovafdistribution`, `regressionfdf` |
+| `/ANOVA sum of squares identity` | `SST = SSR + SSE` | `\mathrm{SST}=\mathrm{SSR}+\mathrm{SSE}` | `sstidentity`, `anovaidentity`, `sumsquaresdecomposition` |
+| `/regression F ratio` | `F = MSR/MSE` | `F=\frac{\mathrm{MSR}}{\mathrm{MSE}}` | `regressionfratio`, `anovafratio`, `fstatformula` |
+| `/regression R squared identity` | `R² = SSR/SST` | `R^{2}=\frac{\mathrm{SSR}}{\mathrm{SST}}` | `r2formula`, `rsquaredformula`, `determinationformula` |
+| `/standard error of estimate formula` | `SEE = √(SSE/(n−2))` | `\mathrm{SEE}=\sqrt{\frac{\mathrm{SSE}}{n-2}}` | `seeformula`, `regressionstandarderrorformula` |
+| `/regression forecast equation` | `ŷ_f = b₀ + b₁X_f` | `\hat{y}_{f}=b_{0}+b_{1}X_{f}` | `forecastformula`, `predictresponse`, `forecastresponseformula` |
+| `/regression prediction interval formula` | `ŷ_f ± t_crit·s_f` | `\hat{y}_{f}\pm t_{\mathrm{crit}}s_{f}` | `forecastintervalformula`, `predictionintervalformula`, `predictionlimits` |
+| `/regression coefficient confidence interval` | `bⱼ ± t_crit·SE(bⱼ)` | `b_{j}\pm t_{\mathrm{crit}}\operatorname{SE}(b_{j})` | `coefficientinterval`, `regressioncoefficientci`, `slopeconfidenceinterval`, `interceptconfidenceinterval` |
+| `/log-linear regression model` | `ln Yᵢ = β₀ + β₁Xᵢ + εᵢ` | `\ln Y_{i}=\beta_{0}+\beta_{1}X_{i}+\epsilon_{i}` | `loglinear`, `semilogresponse`, `logdependentvariable`, `loglin` |
+| `/linear-log regression model` | `Yᵢ = β₀ + β₁ ln Xᵢ + εᵢ` | `Y_{i}=\beta_{0}+\beta_{1}\ln X_{i}+\epsilon_{i}` | `linearlog`, `semilogpredictor`, `logindependentvariable`, `linlog` |
+| `/log-log regression model` | `ln Yᵢ = β₀ + β₁ ln Xᵢ + εᵢ` | `\ln Y_{i}=\beta_{0}+\beta_{1}\ln X_{i}+\epsilon_{i}` | `loglog`, `doublelog`, `elasticitymodel` |
+| `/regression zero conditional error mean` | `E(εᵢ∣Xᵢ) = 0` | `\mathbb{E}(\epsilon_{i}\mid X_{i})=0` | `zeroconditionalmean`, `regressionzeromean`, `exogeneity` |
+| `/constant conditional error variance` | `Var(εᵢ∣Xᵢ) = σ_ε²` | `\operatorname{Var}(\epsilon_{i}\mid X_{i})=\sigma_{\epsilon}^{2}` | `homoskedasticity`, `homoscedasticity`, `constantvariance` |
+| `/uncorrelated regression errors` | `Cov(εᵢ,εⱼ) = 0, i ≠ j` | `\operatorname{Cov}(\epsilon_{i},\epsilon_{j})=0,\quad i\ne j` | `uncorrelatederrors`, `noautocorrelation`, `serialuncorrelated`, `regressionerrorcovariance` |
+| `/normal regression error distribution` | `εᵢ ∼ N(0,σ_ε²)` | `\epsilon_{i}\sim\mathcal{N}(0,\sigma_{\epsilon}^{2})` | `normalerrors`, `regressionnormality`, `normalresiduals` |
+| `/market model regression` | `Rᵢ = αᵢ + βᵢRₘ + εᵢ` | `R_{i}=\alpha_{i}+\beta_{i}R_{m}+\epsilon_{i}` | `marketmodel`, `singleindexmodel`, `marketregression` |
+| `/excess-return market regression` | `Rᵢ − R_f = αᵢ + βᵢ(Rₘ − R_f) + εᵢ` | `R_{i}-R_{f}=\alpha_{i}+\beta_{i}(R_{m}-R_{f})+\epsilon_{i}` | `capmregression`, `jensenregression`, `excessreturnmodel` |
 
 </details>
 
@@ -686,7 +713,7 @@ Open a category for **every shipped entry**. Type the exact name in the first co
 | `/capital market line` | `CML` | `\mathrm{CML}` | `cml`, `capitalmarketline` |
 | `/security market line` | `SML` | `\mathrm{SML}` | `sml`, `securitymarketline` |
 | `/capital asset pricing model` | `CAPM` | `\mathrm{CAPM}` | `capm` |
-| `/asset market beta` | `βᵢ` | `\beta_{i}` | `betai`, `assetbeta` |
+| `/asset market beta` | `βᵢ` | `\beta_{i}` | `betai`, `assetbeta`, `marketmodelbeta` |
 | `/portfolio beta` | `βₚ` | `\beta_{p}` | `betap`, `portfoliobeta` |
 | `/portfolio alpha` | `αₚ` | `\alpha_{p}` | `alphap`, `jensenalpha` |
 | `/Sharpe ratio` | `SR` | `\mathrm{SR}` | `sharperatio`, `sharpe` |
