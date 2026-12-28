@@ -51,7 +51,7 @@ test('CFA Quant default catalogue preserves unique names and all new entries ins
   plugin.settings=defaults();
   plugin.remember=()=>{};
   const categories=['Statistics','Hypothesis tests','Distributions','Regression','Returns and TVM','Portfolio and risk','Simulation and data'];
-  assert.equal(BUILTINS.length,500);
+  assert.equal(BUILTINS.length,574);
   assert.equal(new Set(BUILTINS.map(x=>x.name.toLowerCase())).size,BUILTINS.length);
   for (const item of BUILTINS.filter(x=>categories.includes(x.category))) {
     await select(plugin,item.name,item.name,item.symbol,item.latex,'',true);
@@ -192,7 +192,7 @@ test('linear regression lookup handles core CFA notation, model forms, assumptio
     ['capm regression','excess-return market regression','Rᵢ − R_f = αᵢ + βᵢ(Rₘ − R_f) + εᵢ','R_{i}-R_{f}=\\alpha_{i}+\\beta_{i}(R_{m}-R_{f})+\\epsilon_{i}'],
     ['capm','capital asset pricing model','CAPM','\\mathrm{CAPM}']
   ];
-  assert.equal(BUILTINS.filter(i=>i.category==='Regression').length,66);
+  assert.equal(BUILTINS.filter(i=>i.category==='Regression').length,139);
   for(const [q,name,plain,latex] of cases)for(const [prefix,prefer] of [['',true],['Sentence: ',true],['$a + ',true],['$$\na + ',true],['$a + ',false]]) await select(p,q,name,plain,latex,prefix,prefer);
   assert.ok(p.search('regression').some(i=>i.name==='regression slope estimate'));
   assert.ok(p.search('forecast').some(i=>i.name==='forecast standard error'));
@@ -204,4 +204,489 @@ test('custom regression snippets survive a 1.4.1 upgrade and override same-name 
   assert.equal(p.search('market model regression')[0],custom);
   assert.equal(p.allSymbols().filter(x=>x.name==='market model regression').length,1);
   assert.equal(p.settings.custom[0],custom);
+});
+
+test('source-audited regression entries: exact first alias inserts in all editor contexts', async()=>{
+ const p=new Plugin();p.settings=defaults();p.remember=()=>{};
+ const rows=[
+  [
+    "capitalxbar",
+    "uppercase x bar",
+    "X̄",
+    "\\bar{X}"
+  ],
+  [
+    "capitalybar",
+    "uppercase y bar",
+    "Ȳ",
+    "\\bar{Y}"
+  ],
+  [
+    "capitalyhati",
+    "uppercase fitted observation",
+    "Ŷᵢ",
+    "\\hat{Y}_{i}"
+  ],
+  [
+    "capitalyhatf",
+    "uppercase response forecast",
+    "Ŷ_f",
+    "\\hat{Y}_{f}"
+  ],
+  [
+    "eisquared",
+    "squared regression residual",
+    "eᵢ²",
+    "e_{i}^{2}"
+  ],
+  [
+    "sumifrom1ton",
+    "regression bounded summation",
+    "∑ᵢ₌₁ⁿ",
+    "\\sum_{i=1}^{n}"
+  ],
+  [
+    "sigmaxcomma",
+    "CFA covariance X Y",
+    "σ_X,Y",
+    "\\sigma_{X,Y}"
+  ],
+  [
+    "sigmaxsquared",
+    "CFA variance of X",
+    "σ_X²",
+    "\\sigma_{X}^{2}"
+  ],
+  [
+    "sxsquared",
+    "sample predictor variance",
+    "s_X²",
+    "s_{X}^{2}"
+  ],
+  [
+    "sesquared",
+    "residual variance estimate",
+    "sₑ²",
+    "s_{e}^{2}"
+  ],
+  [
+    "sfsquared",
+    "forecast error variance",
+    "s_f²",
+    "s_{f}^{2}"
+  ],
+  [
+    "sbhat0",
+    "CFA intercept standard error",
+    "s_b̂₀",
+    "s_{\\hat{b}_{0}}"
+  ],
+  [
+    "sbhat1",
+    "CFA slope standard error",
+    "s_b̂₁",
+    "s_{\\hat{b}_{1}}"
+  ],
+  [
+    "capitalb0",
+    "hypothesized intercept value",
+    "B₀",
+    "B_{0}"
+  ],
+  [
+    "capitalb1",
+    "hypothesized slope value",
+    "B₁",
+    "B_{1}"
+  ],
+  [
+    "epsilonvariant",
+    "lunate epsilon",
+    "ϵ",
+    "\\epsilon"
+  ],
+  [
+    "lunatesubiepsilon",
+    "CFA epsilon error term",
+    "ϵᵢ",
+    "\\epsilon_{i}"
+  ],
+  [
+    "epsiloni2",
+    "squared regression error term",
+    "ϵᵢ²",
+    "\\epsilon_{i}^{2}"
+  ],
+  [
+    "predictorcount",
+    "number of predictors",
+    "k",
+    "k"
+  ],
+  [
+    "dfregressiongeneral",
+    "general regression residual degrees of freedom",
+    "n−k−1",
+    "n-k-1"
+  ],
+  [
+    "correlationr",
+    "Pearson r",
+    "r",
+    "r"
+  ],
+  [
+    "pearsonrsquared",
+    "squared sample correlation",
+    "r²",
+    "r^{2}"
+  ],
+  [
+    "regressiontvariable",
+    "regression t statistic variable",
+    "t",
+    "t"
+  ],
+  [
+    "regressionfvariable",
+    "regression F statistic variable",
+    "F",
+    "F"
+  ],
+  [
+    "regressioncriticaltalphaover2",
+    "two-sided regression t critical notation",
+    "t_crit,α/2",
+    "t_{\\mathrm{crit},\\alpha/2}"
+  ],
+  [
+    "lnoperator",
+    "natural log operator",
+    "ln",
+    "\\ln"
+  ],
+  [
+    "deltayhat",
+    "forecast log response change",
+    "ΔŶ",
+    "\\Delta\\hat{Y}"
+  ],
+  [
+    "logresponsepercentchange",
+    "log response percentage change",
+    "e^(ΔŶ)−1",
+    "e^{\\Delta\\hat{Y}}-1"
+  ],
+  [
+    "dummyindicator",
+    "CFA dummy indicator function",
+    "I(A)",
+    "I(A)"
+  ],
+  [
+    "xfi",
+    "indexed forecast predictor",
+    "X_f,i",
+    "X_{f,i}"
+  ],
+  [
+    "rit",
+    "asset return at time t",
+    "r_i,t",
+    "r_{i,t}"
+  ],
+  [
+    "rmt",
+    "market return at time t",
+    "r_m,t",
+    "r_{m,t}"
+  ],
+  [
+    "rft",
+    "risk free rate at time t",
+    "r_f,t",
+    "r_{f,t}"
+  ],
+  [
+    "zit",
+    "asset excess return at time t",
+    "Z_i,t",
+    "Z_{i,t}"
+  ],
+  [
+    "zmt",
+    "market excess return at time t",
+    "Z_m,t",
+    "Z_{m,t}"
+  ],
+  [
+    "erit",
+    "expected asset return at time t",
+    "E[r_i,t]",
+    "\\mathbb{E}[r_{i,t}]"
+  ],
+  [
+    "ermt",
+    "expected market return at time t",
+    "E[r_m,t]",
+    "\\mathbb{E}[r_{m,t}]"
+  ],
+  [
+    "betahatvector",
+    "estimated coefficient vector",
+    "𝛃̂",
+    "\\hat{\\boldsymbol{\\beta}}"
+  ],
+  [
+    "yvector",
+    "response vector",
+    "𝐲",
+    "\\mathbf{y}"
+  ],
+  [
+    "yhatvector",
+    "fitted response vector",
+    "𝐲̂",
+    "\\hat{\\mathbf{y}}"
+  ],
+  [
+    "epsilonvector",
+    "regression error vector",
+    "𝛜",
+    "\\boldsymbol{\\epsilon}"
+  ],
+  [
+    "inversextx",
+    "inverse regression crossproduct matrix",
+    "(XᵀX)⁻¹",
+    "(\\mathbf{X}^{\\mathsf{T}}\\mathbf{X})^{-1}"
+  ],
+  [
+    "subscriptn",
+    "subscript n",
+    "ₙ",
+    "_{n}"
+  ],
+  [
+    "subscriptt",
+    "subscript t",
+    "ₜ",
+    "_{t}"
+  ],
+  [
+    "subscriptk",
+    "subscript k",
+    "ₖ",
+    "_{k}"
+  ],
+  [
+    "subscripte",
+    "subscript e",
+    "ₑ",
+    "_{e}"
+  ],
+  [
+    "subscriptx",
+    "subscript x",
+    "ₓ",
+    "_{x}"
+  ],
+  [
+    "subscripty",
+    "subscript y",
+    "ᵧ",
+    "_{y}"
+  ],
+  [
+    "subscriptm",
+    "subscript m",
+    "ₘ",
+    "_{m}"
+  ],
+  [
+    "powernegativeone",
+    "inverse superscript",
+    "⁻¹",
+    "^{-1}"
+  ],
+  [
+    "subscriptf",
+    "subscript f",
+    "_{f}",
+    "_{f}"
+  ],
+  [
+    "subscriptit",
+    "time indexed subscript",
+    "_{i,t}",
+    "_{i,t}"
+  ],
+  [
+    "minus",
+    "minus sign",
+    "−",
+    "-"
+  ],
+  [
+    "equals",
+    "mathematical equality sign",
+    "=",
+    "="
+  ],
+  [
+    "epsilon1",
+    "first regression error",
+    "ϵ₁",
+    "\\epsilon_{1}"
+  ],
+  [
+    "epsilon2",
+    "second regression error",
+    "ϵ₂",
+    "\\epsilon_{2}"
+  ],
+  [
+    "epsilon3",
+    "third regression error",
+    "ϵ₃",
+    "\\epsilon_{3}"
+  ],
+  [
+    "epsilonn",
+    "last regression error",
+    "ϵₙ",
+    "\\epsilon_{n}"
+  ],
+  [
+    "cfainterceptformula",
+    "CFA regression intercept equation",
+    "b̂₀ = Ȳ − b̂₁X̄",
+    "\\hat{b}_{0}=\\bar{Y}-\\hat{b}_{1}\\bar{X}"
+  ],
+  [
+    "cfaslopeformula",
+    "CFA regression slope equation",
+    "b̂₁ = σ_X,Y/σ_X²",
+    "\\hat{b}_{1}=\\frac{\\sigma_{X,Y}}{\\sigma_{X}^{2}}"
+  ],
+  [
+    "cfafittedline",
+    "CFA fitted regression equation",
+    "Ŷᵢ = b̂₀ + b̂₁Xᵢ",
+    "\\hat{Y}_{i}=\\hat{b}_{0}+\\hat{b}_{1}X_{i}"
+  ],
+  [
+    "cfaforecastformula",
+    "CFA forecast regression equation",
+    "Ŷ_f = b̂₀ + b̂₁X_f",
+    "\\hat{Y}_{f}=\\hat{b}_{0}+\\hat{b}_{1}X_{f}"
+  ],
+  [
+    "residualsumzero",
+    "OLS residual sum zero",
+    "∑eᵢ = 0",
+    "\\sum_{i=1}^{n}e_i=0"
+  ],
+  [
+    "slopenullhypothesis",
+    "regression slope null hypothesis",
+    "H₀: b₁ = 0",
+    "H_0:b_1=0"
+  ],
+  [
+    "slopealternativehypothesis",
+    "regression slope alternative hypothesis",
+    "Hₐ: b₁ ≠ 0",
+    "H_a:b_1\\ne0"
+  ],
+  [
+    "ftsquared",
+    "simple regression F t identity",
+    "F = t²",
+    "F=t^2"
+  ],
+  [
+    "correlationsquaredidentity",
+    "simple regression correlation squared identity",
+    "r² = R²",
+    "r^2=R^2"
+  ],
+  [
+    "cfaseeformula",
+    "CFA standard error of estimate identity",
+    "s_e = √MSE",
+    "s_e=\\sqrt{\\mathrm{MSE}}"
+  ],
+  [
+    "capmreturnformula",
+    "CAPM expected return equation",
+    "E[r_i,t] = r_f,t + βᵢ(E[r_m,t]−r_f,t)",
+    "\\mathbb{E}[r_{i,t}]=r_{f,t}+\\beta_i(\\mathbb{E}[r_{m,t}]-r_{f,t})"
+  ],
+  [
+    "capmexcessformula",
+    "CAPM excess expected return equation",
+    "E[r_i,t]−r_f,t = βᵢ(E[r_m,t]−r_f,t)",
+    "\\mathbb{E}[r_{i,t}]-r_{f,t}=\\beta_i(\\mathbb{E}[r_{m,t}]-r_{f,t})"
+  ],
+  [
+    "cfaempiricalcapm",
+    "CFA empirical excess return regression",
+    "Z_i,t = b₀ + b₁Z_m,t + εᵢ",
+    "Z_{i,t}=b_0+b_1Z_{m,t}+\\epsilon_i"
+  ],
+  [
+    "matrixols",
+    "matrix OLS coefficient estimator",
+    "𝛃̂ = (XᵀX)⁻¹Xᵀ𝐲",
+    "\\hat{\\boldsymbol{\\beta}}=(\\mathbf{X}^{\\mathsf{T}}\\mathbf{X})^{-1}\\mathbf{X}^{\\mathsf{T}}\\mathbf{y}"
+  ],
+  [
+    "capitalha",
+    "uppercase alternative hypothesis",
+    "H_A",
+    "H_{A}"
+  ],
+  [
+    "superscriptt",
+    "transpose superscript",
+    "ᵀ",
+    "^{\\mathsf{T}}"
+  ]
+];
+ for(const [q,name,sym,latex] of rows)for(const [prefix,prefer] of [['',true],['Sentence: ',true],['$a + ',true],['$$\na + ',true],['$a + ',false]])await select(p,q,name,sym,latex,prefix,prefer);
+ const extra=[
+  ['capital yhat','predicted uppercase dependent variable','Ŷ','\\hat{Y}'],
+  ['capital xbar','uppercase x bar','X̄','\\bar{X}'],
+  ['capital ybar','uppercase y bar','Ȳ','\\bar{Y}'],
+  ['capital b1','hypothesized slope value','B₁','B_{1}'],
+  ['y hat','predicted dependent variable','ŷ','\\hat{y}'],
+  ['x bar','x bar','x̄','\\bar{x}'],
+  ['y bar','y bar','ȳ','\\bar{y}'],
+  ['indicator','event indicator','𝟙(A)','\\mathbf{1}_{A}'],
+  ['regression','simple linear regression model','Yᵢ = β₀ + β₁Xᵢ + εᵢ','Y_{i}=\\beta_{0}+\\beta_{1}X_{i}+\\epsilon_{i}'],
+  ['B₁','hypothesized slope value','B₁','B_{1}'],
+  ['Ŷ','predicted uppercase dependent variable','Ŷ','\\hat{Y}'],
+  ['Ŷᵢ','uppercase fitted observation','Ŷᵢ','\\hat{Y}_{i}'],
+  ['σ_X,Y','CFA covariance X Y','σ_X,Y','\\sigma_{X,Y}'],
+  ['sf2','forecast error variance','s_f²','s_{f}^{2}']
+ ];
+ for(const [q,name,sym,latex] of extra)await select(p,q,name,sym,latex,'$a + ',true);
+ assert.equal(p.search('ln')[0].name,'natural logarithm');
+ assert.equal(p.search('equal')[0].name,'approximately');
+ assert.equal(p.search('change')[0].name,'change in variable');
+ assert.equal(toLatex('Ŷ + X̄ + Ȳ',BUILTINS),'\\hat{Y} + \\bar{X} + \\bar{Y}');
+});
+test('actual picker search and selection use CFA regression glyph and insert it in math',()=>{
+ const {PickerModal}=Plugin._test;
+ const p=new Plugin();p.settings=defaults();p.remember=()=>{};
+ let value='$x + ',cursor=value.length,focused=false;
+ const editor={getCursor:()=>({line:0,ch:cursor}),getRange:(a,b)=>value.slice(a.ch,b.ch),replaceRange:(s,a,b)=>{value=value.slice(0,a.ch)+s+value.slice(b.ch);},posToOffset:p=>p.ch,offsetToPos:ch=>({line:0,ch}),setCursor:p=>cursor=p.ch,focus:()=>focused=true};
+ const picker=new PickerModal(p,editor);
+ picker.close=()=>{};picker.input={value:'capital yhat',focus(){}};
+ const element=()=>({children:[],empty(){this.children=[];},createEl(tag,attrs){const el={attrs,classList:{toggle(){}},scrollIntoView(){}};this.children.push(el);return el;}});
+ picker.tabs=element();picker.grid=element();picker.hint={setText(){}};
+ picker.draw();assert.equal(picker.items[0].name,'predicted uppercase dependent variable');
+ assert.equal(picker.grid.children[0].attrs.text,'Ŷ');
+ picker.grid.children[0].onclick();assert.equal(value,'$x + \\hat{Y}');assert.equal(focused,true);assert.equal(cursor,value.length);
 });

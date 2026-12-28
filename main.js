@@ -123,8 +123,8 @@ const RAW = {
 ₁|subscript one|_1|
 ₂|subscript two|_2|`,
   'Statistics': `
-x̄|x bar|\\bar{x}|xbar x-bar sample mean average
-ȳ|y bar|\\bar{y}|ybar y-bar sample mean average
+x̄|x bar|\\bar{x}|xbar x-bar sample mean average meanx xwithbar xbarlowercase
+ȳ|y bar|\\bar{y}|ybar y-bar sample mean average meany ywithbar ybarlowercase
 μ₀|hypothesized population mean|\\mu_{0}|mu0 nullmean
 μ₁|population mean one|\\mu_{1}|mu1 mean1 firstmean
 μ₂|population mean two|\\mu_{2}|mu2 mean2 secondmean
@@ -303,17 +303,17 @@ F(x,y)|joint distribution function|F(x,y)|jointcdf
 F_XY|joint CDF notation|F_{XY}|fxycdf jointcdfnotation
 f_XY|joint PDF notation|f_{XY}|fxypdf jointpdfnotation`,
   'Regression': `
-ŷ|predicted dependent variable|\\hat{y}|yhat y-hat predictedvalue fittedvalue predictedy fittedy regressionprediction
-ŷᵢ|fitted observation|\\hat{y}_{i}|yhati fittedobservation fittedobs predictedi yhat_i
+ŷ|predicted dependent variable|\\hat{y}|yhat y-hat predictedvalue fittedvalue predictedy fittedy regressionprediction yhatlowercase yhataccent ywithhat y-hat-symbol
+ŷᵢ|fitted observation|\\hat{y}_{i}|yhati fittedobservation fittedobs predictedi yhat_i yhatlowercasei
 Xᵢ|independent variable|X_{i}|independentvariable explanatoryvariable predictor regressionpredictor regressor
 Yᵢ|dependent variable|Y_{i}|dependentvariable responsevariable regressionresponse outcomevariable
-b₀|regression intercept estimate|b_{0}|b0 intercept constant sampleintercept olsintercept
-b₁|regression slope estimate|b_{1}|b1 slope slopeestimate sampleslope olsslope
+b₀|regression intercept estimate|b_{0}|b0 intercept constant sampleintercept olsintercept populationb0 unaccentedb0
+b₁|regression slope estimate|b_{1}|b1 slope slopeestimate sampleslope olsslope populationb1 unaccentedb1
 β₀|population regression intercept|\\beta_{0}|beta0 populationintercept
 β₁|population regression slope|\\beta_{1}|beta1 populationslope
 β̂|estimated beta|\\hat{\\beta}|betahat coefficientestimate
-β̂₀|estimated intercept beta|\\hat{\\beta}_{0}|betahat0
-β̂₁|estimated slope beta|\\hat{\\beta}_{1}|betahat1
+β̂₀|estimated intercept beta|\\hat{\\beta}_{0}|betahat0 beta0hat hatbeta0
+β̂₁|estimated slope beta|\\hat{\\beta}_{1}|betahat1 beta1hat hatbeta1
 εᵢ|regression error term|\\epsilon_{i}|epsiloni regressionerror disturbance errorterm regressiondisturbance
 eᵢ|regression residual|e_{i}|residual ei regressionresidual actualresidual fittedresidual
 ε̂ᵢ|estimated regression error|\\hat{\\epsilon}_{i}|epsilonhati
@@ -331,7 +331,7 @@ SEE|standard error of estimate|\\mathrm{SEE}|see residualstdev regressionstandar
 SE(b₀)|standard error of intercept|\\operatorname{SE}(b_{0})|seb0 interceptse interceptstandarderror
 SE(b₁)|standard error of slope|\\operatorname{SE}(b_{1})|seb1 slopese slopestandarderror
 t_b₁|slope t statistic|t_{b_{1}}|tb1 slopetest slopetstat tstatisticforslope regressionslopetest
-X_f|forecast independent variable|X_{f}|xf forecastx forecastpredictor forecastxvalue
+X_f|forecast independent variable|X_{f}|xf forecastx forecastpredictor forecastxvalue forecastxnotation
 ŷ_f|predicted response forecast|\\hat{y}_{f}|yhatf predictedresponse forecastvalue forecasty forecastprediction forecast
 PI|prediction interval|\\mathrm{PI}|piinterval predictioninterval forecastinterval predictionband
 s_f|forecast standard error|s_{f}|sf forecastse predictionstandarderror standarderrorofforecast
@@ -339,13 +339,13 @@ ANOVA|analysis of variance|\\mathrm{ANOVA}|anova
 OLS|ordinary least squares|\\mathrm{OLS}|ols leastsquares olsregression leastsquaresestimator
 Xᵀ|matrix transpose|X^{\\mathsf{T}}|transpose xt
 X⁻¹|matrix inverse|X^{-1}|matrixinverse xinverse
-β⃗|coefficient vector|\\boldsymbol{\\beta}|betavector
-b̂₀|intercept estimate with hat|\\hat{b}_{0}|bhat0
-b̂₁|slope estimate with hat|\\hat{b}_{1}|bhat1
-Ŷ|predicted uppercase dependent variable|\\hat{Y}|uppercaseyhat
+β⃗|coefficient vector|\\boldsymbol{\\beta}|betavector boldbeta regressioncoefficientvector
+b̂₀|intercept estimate with hat|\\hat{b}_{0}|bhat0 hatb0 cfainterceptestimate
+b̂₁|slope estimate with hat|\\hat{b}_{1}|bhat1 hatb1 cfaslopeestimate
+Ŷ|predicted uppercase dependent variable|\\hat{Y}|uppercaseyhat capitalyhat yhatcapital yhatuppercase
 n−2|regression degrees of freedom|n-2|dfregression residualdf errordf regressiondenominatordf
-sₑ|residual standard deviation|s_{e}|residualsd residualstandarddeviation
-σ_ε²|error variance|\\sigma_{\\epsilon}^{2}|errorvariance
+sₑ|residual standard deviation|s_{e}|residualsd residualstandarddeviation residualstandarderrornotation
+σ_ε²|error variance|\\sigma_{\\epsilon}^{2}|errorvariance sigmaepsilon2 sigmaepsilonsquared
 Yᵢ = β₀ + β₁Xᵢ + εᵢ|simple linear regression model|Y_{i}=\\beta_{0}+\\beta_{1}X_{i}+\\epsilon_{i}|regressionmodel populationregression populationmodel linearregression regression
 ŷᵢ = b₀ + b₁Xᵢ|fitted regression equation|\\hat{y}_{i}=b_{0}+b_{1}X_{i}|regressionequation fittedline estimatedregression fittedregression regressionequationformula
 eᵢ = Yᵢ − ŷᵢ|residual calculation|e_{i}=Y_{i}-\\hat{y}_{i}|residualformula residualcalculation actualminusfitted
@@ -364,11 +364,84 @@ ln Yᵢ = β₀ + β₁Xᵢ + εᵢ|log-linear regression model|\\ln Y_{i}=\\bet
 Yᵢ = β₀ + β₁ ln Xᵢ + εᵢ|linear-log regression model|Y_{i}=\\beta_{0}+\\beta_{1}\\ln X_{i}+\\epsilon_{i}|linearlog semilogpredictor logindependentvariable linlog
 ln Yᵢ = β₀ + β₁ ln Xᵢ + εᵢ|log-log regression model|\\ln Y_{i}=\\beta_{0}+\\beta_{1}\\ln X_{i}+\\epsilon_{i}|loglog doublelog elasticitymodel
 E(εᵢ∣Xᵢ) = 0|regression zero conditional error mean|\\mathbb{E}(\\epsilon_{i}\\mid X_{i})=0|zeroconditionalmean regressionzeromean exogeneity
-Var(εᵢ∣Xᵢ) = σ_ε²|constant conditional error variance|\\operatorname{Var}(\\epsilon_{i}\\mid X_{i})=\\sigma_{\\epsilon}^{2}|homoskedasticity homoscedasticity constantvariance
+Var(εᵢ∣Xᵢ) = σ_ε²|constant conditional error variance|\\operatorname{Var}(\\epsilon_{i}\\mid X_{i})=\\sigma_{\\epsilon}^{2}|homoskedasticity homoscedasticity constantvariance homoskedasticity
 Cov(εᵢ,εⱼ) = 0, i ≠ j|uncorrelated regression errors|\\operatorname{Cov}(\\epsilon_{i},\\epsilon_{j})=0,\\quad i\\ne j|uncorrelatederrors noautocorrelation serialuncorrelated regressionerrorcovariance
 εᵢ ∼ N(0,σ_ε²)|normal regression error distribution|\\epsilon_{i}\\sim\\mathcal{N}(0,\\sigma_{\\epsilon}^{2})|normalerrors regressionnormality normalresiduals
 Rᵢ = αᵢ + βᵢRₘ + εᵢ|market model regression|R_{i}=\\alpha_{i}+\\beta_{i}R_{m}+\\epsilon_{i}|marketmodel singleindexmodel marketregression
-Rᵢ − R_f = αᵢ + βᵢ(Rₘ − R_f) + εᵢ|excess-return market regression|R_{i}-R_{f}=\\alpha_{i}+\\beta_{i}(R_{m}-R_{f})+\\epsilon_{i}|capmregression jensenregression excessreturnmodel`,
+Rᵢ − R_f = αᵢ + βᵢ(Rₘ − R_f) + εᵢ|excess-return market regression|R_{i}-R_{f}=\\alpha_{i}+\\beta_{i}(R_{m}-R_{f})+\\epsilon_{i}|capmregression jensenregression excessreturnmodel
+X̄|uppercase x bar|\\bar{X}|capitalxbar uppercasexbar meanpredictor
+Ȳ|uppercase y bar|\\bar{Y}|capitalybar uppercaseybar meanresponse
+Ŷᵢ|uppercase fitted observation|\\hat{Y}_{i}|capitalyhati uppercaseyhati fittedyi
+Ŷ_f|uppercase response forecast|\\hat{Y}_{f}|capitalyhatf uppercaseyhatf cfaforecasty
+eᵢ²|squared regression residual|e_{i}^{2}|eisquared squaredresidual esquaredi
+∑ᵢ₌₁ⁿ|regression bounded summation|\\sum_{i=1}^{n}|sumifrom1ton summationlimits boundedsum
+σ_X,Y|CFA covariance X Y|\\sigma_{X,Y}|sigmaxcomma sigmaxycomma cfacovariance
+σ_X²|CFA variance of X|\\sigma_{X}^{2}|sigmaxsquared predictorvariance cfavariancex
+s_X²|sample predictor variance|s_{X}^{2}|sxsquared sx2 samplevariancex
+sₑ²|residual variance estimate|s_{e}^{2}|sesquared se2 residualvariance estimatederrorvariance
+s_f²|forecast error variance|s_{f}^{2}|sfsquared sf2 predictionerrorvariance forecastvariance
+s_b̂₀|CFA intercept standard error|s_{\\hat{b}_{0}}|sbhat0 interceptstderrhat
+s_b̂₁|CFA slope standard error|s_{\\hat{b}_{1}}|sbhat1 slopestderrhat
+B₀|hypothesized intercept value|B_{0}|capitalb0 hypothesizedintercept nullintercept
+B₁|hypothesized slope value|B_{1}|capitalb1 hypothesizedslope nullslope
+ϵ|lunate epsilon|\\epsilon|epsilonvariant lunateepsilon variantepsilon
+ϵᵢ|CFA epsilon error term|\\epsilon_{i}|lunatesubiepsilon cfaepsilonerror
+ϵᵢ²|squared regression error term|\\epsilon_{i}^{2}|epsiloni2 squarederror epsilonsquaredi
+k|number of predictors|k|predictorcount regressork explanatoryvariablecount
+n−k−1|general regression residual degrees of freedom|n-k-1|dfregressiongeneral generalresidualdf
+r²|squared sample correlation|r^{2}|pearsonrsquared correlationrsquared lowercasersquared
+t|regression t statistic variable|t|regressiontvariable slopetvariable
+F|regression F statistic variable|F|regressionfvariable anovafvariable
+t_crit,α/2|two-sided regression t critical notation|t_{\\mathrm{crit},\\alpha/2}|regressioncriticaltalphaover2 tcriticalalphaover2
+ln|natural log operator|\\ln|lnoperator naturallogoperator bareln
+ΔŶ|forecast log response change|\\Delta\\hat{Y}|deltayhat logresponsechange
+e^(ΔŶ)−1|log response percentage change|e^{\\Delta\\hat{Y}}-1|logresponsepercentchange exponentialchange backtransformchange
+I(A)|CFA dummy indicator function|I(A)|dummyindicator indicatoria eventindicatoria
+X_f,i|indexed forecast predictor|X_{f,i}|xfi indexedpredictorforecast
+r_i,t|asset return at time t|r_{i,t}|rit assetreturnattime assetreturnindexed
+r_m,t|market return at time t|r_{m,t}|rmt marketreturnattime marketreturnindexed
+r_f,t|risk free rate at time t|r_{f,t}|rft riskfreerateattime riskfreeindexed
+Z_i,t|asset excess return at time t|Z_{i,t}|zit assetexcessreturnindexed
+Z_m,t|market excess return at time t|Z_{m,t}|zmt marketexcessreturnindexed
+E[r_i,t]|expected asset return at time t|\\mathbb{E}[r_{i,t}]|erit expectedassetreturnattime
+E[r_m,t]|expected market return at time t|\\mathbb{E}[r_{m,t}]|ermt expectedmarketreturnattime
+𝛃̂|estimated coefficient vector|\\hat{\\boldsymbol{\\beta}}|betahatvector coefficientestimatevector
+𝐲|response vector|\\mathbf{y}|yvector responsecolumnvector
+𝐲̂|fitted response vector|\\hat{\\mathbf{y}}|yhatvector fittedvector
+𝛜|regression error vector|\\boldsymbol{\\epsilon}|epsilonvector disturbancevector
+(XᵀX)⁻¹|inverse regression crossproduct matrix|(\\mathbf{X}^{\\mathsf{T}}\\mathbf{X})^{-1}|inversextx xtxinverse
+ₙ|subscript n|_{n}|subscriptn
+ₜ|subscript t|_{t}|subscriptt
+ₖ|subscript k|_{k}|subscriptk
+ₑ|subscript e|_{e}|subscripte
+ₓ|subscript x|_{x}|subscriptx
+ᵧ|subscript y|_{y}|subscripty
+ₘ|subscript m|_{m}|subscriptm
+⁻¹|inverse superscript|^{-1}|powernegativeone inversesuperscript
+_{f}|subscript f|_{f}|subscriptf
+_{i,t}|time indexed subscript|_{i,t}|subscriptit timeindexedsubscript
+−|minus sign|-|minus subtraction negativesign
+=|mathematical equality sign|=|equals equality
+ϵ₁|first regression error|\\epsilon_{1}|epsilon1 firsterror
+ϵ₂|second regression error|\\epsilon_{2}|epsilon2 seconderror
+ϵ₃|third regression error|\\epsilon_{3}|epsilon3 thirderror
+ϵₙ|last regression error|\\epsilon_{n}|epsilonn lasterror
+b̂₀ = Ȳ − b̂₁X̄|CFA regression intercept equation|\\hat{b}_{0}=\\bar{Y}-\\hat{b}_{1}\\bar{X}|cfainterceptformula olsinterceptformula
+b̂₁ = σ_X,Y/σ_X²|CFA regression slope equation|\\hat{b}_{1}=\\frac{\\sigma_{X,Y}}{\\sigma_{X}^{2}}|cfaslopeformula olsslopeformula
+Ŷᵢ = b̂₀ + b̂₁Xᵢ|CFA fitted regression equation|\\hat{Y}_{i}=\\hat{b}_{0}+\\hat{b}_{1}X_{i}|cfafittedline cfafittedregression
+Ŷ_f = b̂₀ + b̂₁X_f|CFA forecast regression equation|\\hat{Y}_{f}=\\hat{b}_{0}+\\hat{b}_{1}X_{f}|cfaforecastformula
+∑eᵢ = 0|OLS residual sum zero|\\sum_{i=1}^{n}e_i=0|residualsumzero
+H₀: b₁ = 0|regression slope null hypothesis|H_0:b_1=0|slopenullhypothesis
+Hₐ: b₁ ≠ 0|regression slope alternative hypothesis|H_a:b_1\\ne0|slopealternativehypothesis
+F = t²|simple regression F t identity|F=t^2|ftsquared ftidentity
+r² = R²|simple regression correlation squared identity|r^2=R^2|correlationsquaredidentity
+s_e = √MSE|CFA standard error of estimate identity|s_e=\\sqrt{\\mathrm{MSE}}|cfaseeformula
+E[r_i,t] = r_f,t + βᵢ(E[r_m,t]−r_f,t)|CAPM expected return equation|\\mathbb{E}[r_{i,t}]=r_{f,t}+\\beta_i(\\mathbb{E}[r_{m,t}]-r_{f,t})|capmreturnformula capmexpectation
+E[r_i,t]−r_f,t = βᵢ(E[r_m,t]−r_f,t)|CAPM excess expected return equation|\\mathbb{E}[r_{i,t}]-r_{f,t}=\\beta_i(\\mathbb{E}[r_{m,t}]-r_{f,t})|capmexcessformula capmexcessexpectedreturn
+Z_i,t = b₀ + b₁Z_m,t + εᵢ|CFA empirical excess return regression|Z_{i,t}=b_0+b_1Z_{m,t}+\\epsilon_i|cfaempiricalcapm empiricalexcessreturnmodel
+𝛃̂ = (XᵀX)⁻¹Xᵀ𝐲|matrix OLS coefficient estimator|\\hat{\\boldsymbol{\\beta}}=(\\mathbf{X}^{\\mathsf{T}}\\mathbf{X})^{-1}\\mathbf{X}^{\\mathsf{T}}\\mathbf{y}|matrixols normalequation matrixolsestimator
+H_A|uppercase alternative hypothesis|H_{A}|capitalha uppercaseha cfaalternativehypothesis
+ᵀ|transpose superscript|^{\\mathsf{T}}|superscriptt transposepower`,
   'Returns and TVM': `
 PV|present value|\\mathrm{PV}|pv presentvalue
 FV|future value|\\mathrm{FV}|fv futurevalue
@@ -474,7 +547,7 @@ CAL|capital allocation line|\\mathrm{CAL}|cal capitalallocationline
 CML|capital market line|\\mathrm{CML}|cml capitalmarketline
 SML|security market line|\\mathrm{SML}|sml securitymarketline
 CAPM|capital asset pricing model|\\mathrm{CAPM}|capm
-βᵢ|asset market beta|\\beta_{i}|betai assetbeta marketmodelbeta
+βᵢ|asset market beta|\\beta_{i}|betai assetbeta marketmodelbeta capmbeta
 βₚ|portfolio beta|\\beta_{p}|betap portfoliobeta
 αₚ|portfolio alpha|\\alpha_{p}|alphap jensenalpha
 SR|Sharpe ratio|\\mathrm{SR}|sharperatio sharpe
@@ -494,7 +567,8 @@ RPₘ|market risk premium|RP_{m}|riskpremium marketriskpremium
 w_rf|risk free asset weight|w_{\\mathrm{rf}}|riskfreeweight
 V(Rₚ)|portfolio variance operator|\\operatorname{Var}(R_{p})|varportfolio
 σ_R|return volatility|\\sigma_{R}|returnvolatility
-CVaR|conditional value at risk|\\mathrm{CVaR}|conditionalvar`,
+CVaR|conditional value at risk|\\mathrm{CVaR}|conditionalvar
+r|Pearson r|r|correlationr regressionr pairwisecorrelation`,
   'Simulation and data': `
 B|number of bootstrap replicates|B|replicates bootstrapcount
 M|number of simulations|M|simulations montecarlo
@@ -504,7 +578,7 @@ U(0,1)|uniform random draw|\\operatorname{U}(0,1)|uniformdraw
 xₜ|time series observation|x_{t}|xt time-series
 Δx|change in variable|\\Delta x|deltax firstdifference
 Δ ln x|log difference|\\Delta\\ln x|logdifference
-X|data matrix|\\mathbf{X}|datamatrix
+X|data matrix|\\mathbf{X}|datamatrix designmatrix regressormatrix
 D|dataset|\\mathcal{D}|dataset
 I|identity matrix|\\mathbf{I}|identitymatrix
 ⋯|horizontal ellipsis|\\cdots|cdots ellipsis
@@ -577,6 +651,8 @@ function score(item, query, fuzzy, prepared) {
   const q = prepared ? prepared.q : normalizeSearch(raw), c = prepared ? prepared.c : compact(q);
   const i = indexed(item);
   if (q && i.name === q) return 130;
+  // Keep the legacy /ln shortcut (ln(x)); /lnoperator inserts just the operator.
+  if (raw.toLowerCase() === 'ln' && item.name === 'natural logarithm') return 126;
   if (item.symbol.normalize('NFC') === raw.normalize('NFC')) return 125;
   if (!q) return 0;
   if (i.latex && i.latex === q) return 120;
@@ -621,7 +697,7 @@ function matchTrigger(before, trigger) {
   // trigger. Only recognized literal glyphs and word queries are accepted.
   const word = /^(?:\\?[\p{L}\p{N}\p{M}][\p{L}\p{N}\p{M} _-]{0,79}|\\)?$/u;
   const literal = COMPARISONS.has(query) || ROOT_ALIASES.has(query.toLowerCase()) ||
-    BUILTINS.some(item => item.symbol === query);
+    BUILTINS.some(item => item.symbol.normalize('NFC') === query.normalize('NFC'));
   if (!word.test(query) && !literal) return null;
   return { query, startCh };
 }
@@ -643,7 +719,7 @@ function parsePrefix(line) {
 }
 
 function toLatex(text, symbols) {
-  let t = text.trim();
+  let t = text.trim().replace(/Ŷ/g, 'Y\u0302');
   const wrapped = t.match(/^\$([^$]+)\$$/);
   if (wrapped) t = wrapped[1].trim();
   const map = new Map();
@@ -1258,4 +1334,4 @@ class MathSymbolsPlugin extends Plugin {
 }
 
 module.exports = MathSymbolsPlugin;
-module.exports._test = { BUILTINS, score, inMath, matchTrigger, SymbolSuggest, toLatex, findEquation, formatEquation, equationArrow };
+module.exports._test = { BUILTINS, score, inMath, matchTrigger, SymbolSuggest, PickerModal, toLatex, findEquation, formatEquation, equationArrow };
